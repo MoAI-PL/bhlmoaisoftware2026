@@ -127,3 +127,12 @@ export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   return `${(bytes / 1024).toFixed(1).replace('.', ',')} KB`;
 }
+
+/** Polska odmiana: plural(5, ['zgłoszenie', 'zgłoszenia', 'zgłoszeń']) -> "5 zgłoszeń" */
+export function plural(n: number, [one, few, many]: [string, string, string]): string {
+  const word =
+    n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+  return `${n} ${word}`;
+}
+
+export const REPORTS: [string, string, string] = ['zgłoszenie', 'zgłoszenia', 'zgłoszeń'];

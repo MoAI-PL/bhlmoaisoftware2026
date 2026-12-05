@@ -89,9 +89,9 @@
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T30a | P1 | **Kurier QR, transport**: paczka zdarzeń → kompresja → animowana seria kodów QR; skan kamerą na drugim telefonie → odtworzona paczka + licznik bajtów. Działa bez żadnej sieci | T04 | 🟡 | Zuzia | 13:42 | |
+| T30a | P1 | **Kurier QR, transport**: paczka zdarzeń → kompresja → animowana seria kodów QR; skan kamerą na drugim telefonie → odtworzona paczka + licznik bajtów. Działa bez żadnej sieci | T04 | ✅ | Zuzia | 13:42 | 13:46 |
 | T30b | P1 | Kurier QR, integracja: paczka z outboxa, scalenie odebranych zdarzeń z bazą lokalną (idempotentnie, z wykrywaniem konfliktów) | T30a, T11, T13 | ⛔ | | | |
-| T30c | P1 | **Potwierdzenie doręczenia QR**: odbiorca pokazuje kod zwrotny, telefon kuriera oznacza zgłoszenia jako „dostarczone do sztabu” (pętla zwrotna bez sieci) | T30a | ⛔ | | | |
+| T30c | P1 | **Potwierdzenie doręczenia QR**: odbiorca pokazuje kod zwrotny, telefon kuriera oznacza zgłoszenia jako „dostarczone do sztabu” (pętla zwrotna bez sieci) | T30a | 🟢 | | | |
 | T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | ⛔ | | | |
 | T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | 🟢 | | | |
 | T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | ⛔ | | | |

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { HealthResponse } from '@moai/shared';
+import { Icon } from './components/Icon';
 import { ResourceMap } from './map/ResourceMap';
 import { demoResources } from './map/demoResources';
 import { apiUrl } from './api';
@@ -29,6 +30,10 @@ export function App() {
         </span>
       </header>
       <ResourceMap resources={resources} />
+      <a className="btn btn--block" href="#kurier">
+        <Icon name="qr-code" />
+        Kurier QR: przenieś zgłoszenia bez sieci
+      </a>
     </main>
   );
 }
