@@ -126,11 +126,64 @@ final class MeshCoordinator: ObservableObject {
     // MARK: - Bliscy
 
     func addFollowed(_ person: FollowedPerson) {
-        followed.removeAll { $0.id == person.id }
-        followed.append(person)
+        let now = Clock.now
+        let newIds = Self.knownIds(of: person, now: now)
+
+        // osoba z sekretem obejmuje wszystkie swoje tokeny, więc stare tokeny tej osoby są zbędne
+        if person.secretBase64 != nil {
+            let dropped = followed.filter { $0.secretBase64 == nil && !newIds.isDisjoint(with: $0.rescueTokens ?? []) }
+            followed.removeAll { old in dropped.contains { $0.id == old.id } }
+        }
+
+        // ta sama osoba już jest: podmieniamy ją w tym samym miejscu listy
+        if let index = followed.firstIndex(where: { $0.id == person.id || Self.isSamePerson($0, person, newIds: newIds, now: now) }) {
+            let old = followed[index]
+            if old.secretBase64 != nil && person.secretBase64 == nil {
+                addLog(.info, "\(old.name) już jest w Bliskich, token pominięty")
+                return
+            }
+            followed[index] = Self.merged(old, person)
+            addLog(.info, "Zaktualizowano bliską osobę: \(person.name)")
+        } else {
+            followed.append(person)
+            addLog(.info, "Dodano bliską osobę: \(person.name)")
+        }
         saveFollowed()
         rebuildMatchIndex(force: true)
-        addLog(.info, "Dodano bliską osobę: \(person.name)")
+    }
+
+    // Hashe, po których rozpoznajemy osobę: z sekretu albo z tokenu (demo daje oba rozmiary okna)
+    private static func knownIds(of person: FollowedPerson, now: Int) -> Set<String> {
+        var ids = Set(person.rescueTokens ?? [])
+        if let base64 = person.secretBase64, let secret = CryptoEngine.secret(fromBase64URL: base64) {
+            ids.formUnion(CryptoEngine.candidateBeaconIds(secret: secret, now: now, demo: true))
+        }
+        return ids
+    }
+
+    private static func isSamePerson(_ old: FollowedPerson, _ new: FollowedPerson, newIds: Set<String>, now: Int) -> Bool {
+        if let a = old.secretBase64, let b = new.secretBase64 { return a == b }
+        return !knownIds(of: old, now: now).isDisjoint(with: newIds)
+    }
+
+    // Sekret wygrywa z tokenem; dwa tokeny tej samej osoby łączymy w jeden
+    private static func merged(_ old: FollowedPerson, _ new: FollowedPerson) -> FollowedPerson {
+        if new.secretBase64 != nil { return FollowedPerson(id: old.id, name: new.name, secretBase64: new.secretBase64) }
+        var person = old
+        person.name = new.name
+        person.rescueTokens = Array(Set(old.rescueTokens ?? []).union(new.rescueTokens ?? [])).sorted()
+        person.expiresAt = max(old.expiresAt ?? 0, new.expiresAt ?? 0)
+        return person
+    }
+
+    // Osoby dodane tylko z tokenu znikają, gdy token wygaśnie, bo nie da się ich już rozpoznać
+    private func removeExpiredTokens() {
+        let now = Clock.now
+        let expired = followed.filter { $0.secretBase64 == nil && ($0.expiresAt ?? .max) <= now }
+        guard !expired.isEmpty else { return }
+        followed.removeAll { person in expired.contains { $0.id == person.id } }
+        saveFollowed()
+        for person in expired { addLog(.info, "Token ratownika wygasł, usunięto: \(person.name)") }
     }
 
     func removeFollowed(id: String) {
@@ -151,6 +204,7 @@ final class MeshCoordinator: ObservableObject {
     }
 
     private func rebuildMatchIndex(force: Bool) {
+        removeExpiredTokens()
         let window = CryptoEngine.windowIndex(unixSeconds: Clock.now, windowSeconds: Proto.windowSeconds(demo: profile.demoMode))
         guard force || window != matchIndexWindow else { return }
         matchIndexWindow = window
