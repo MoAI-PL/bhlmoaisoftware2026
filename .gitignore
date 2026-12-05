@@ -1,37 +1,37 @@
-# Dependencies
+# Zależności
 node_modules/
 .pnpm-store/
 __pycache__/
 .venv/
 venv/
 
-# Build output
+# Wyniki budowania
 dist/
 build/
 .next/
 coverage/
 
-# Environment
+# Zmienne środowiskowe
 .env
 .env.*
 !.env.example
 
-# Local databases
+# Lokalne bazy danych
 *.sqlite
 *.sqlite3
 *.db
 
-# Logs
+# Logi
 *.log
 npm-debug.log*
 
-# OS / editors
+# System i edytory
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 
-# Local tooling and notes
+# Lokalne narzędzia i notatki
 CLAUDE.md
 .claude/
 AGENTS.md
