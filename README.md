@@ -38,3 +38,17 @@ npm run dev
 | `npm run start` | serwer bez trybu watch |
 | `npm run lint` | ESLint dla całego repo |
 | `npm run typecheck` | sprawdzenie typów TypeScript we wszystkich częściach |
+| `npm test` | testy automatyczne (na razie: endpointy sync serwera) |
+
+## API serwera (sync)
+
+Szczegóły protokołu: [docs/data-model.md](docs/data-model.md).
+
+| Metoda | Ścieżka | Działanie |
+|---|---|---|
+| `GET` | `/health` | czy serwer żyje |
+| `POST` | `/sync/push` | przyjmuje paczkę zdarzeń z outboxa; znane `id` są pomijane (idempotencja) |
+| `GET` | `/sync/pull?since=<seq>&limit=<n>` | zdarzenia nowsze niż kursor, z `hasMore` do stronicowania |
+| `GET` | `/state` | aktualny stan encji po LWW per pole (podgląd, reset demo) |
+
+Baza: SQLite przez wbudowany moduł `node:sqlite` (bez kompilacji natywnej). Plik domyślnie w `server/data/`, ścieżkę zmienia zmienna `DB_PATH`.

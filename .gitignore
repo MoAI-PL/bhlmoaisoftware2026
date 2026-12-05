@@ -19,6 +19,8 @@ coverage/
 # Lokalne bazy danych
 *.sqlite
 *.sqlite3
+*.sqlite-wal
+*.sqlite-shm
 *.db
 
 # Logi

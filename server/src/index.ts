@@ -1,19 +1,13 @@
-import Fastify from 'fastify';
-import cors from '@fastify/cors';
-import type { HealthResponse } from '@moai/shared';
+import { buildApp } from './app';
+import { openDb } from './db';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const HOST = process.env.HOST ?? '0.0.0.0';
+// Plik bazy; *.sqlite jest w .gitignore. Na hostingu ustaw DB_PATH na trwały dysk.
+const DB_PATH = process.env.DB_PATH ?? 'data/cyfrowa-tarcza.sqlite';
 
-const app = Fastify({ logger: true });
-
-// Front w trybie dev idzie przez proxy Vite, ale po deployu (T40/T41) to osobne domeny.
-await app.register(cors, { origin: true });
-
-app.get('/health', async (): Promise<HealthResponse> => ({
-  ok: true,
-  serverTime: Date.now(),
-}));
+const db = openDb(DB_PATH);
+const app = await buildApp(db, { logger: true });
 
 try {
   await app.listen({ port: PORT, host: HOST });
