@@ -60,6 +60,8 @@ Podgląd design systemu: dopisz `#design` do adresu, np. http://localhost:5173/#
 
 Szczegóły protokołu: [docs/data-model.md](docs/data-model.md).
 
+Jaki problem rozwiązujemy i czego brakuje obecnym rozwiązaniom: [docs/problem.md](docs/problem.md).
+
 | Metoda | Ścieżka | Działanie |
 |---|---|---|
 | `GET` | `/health` | czy serwer żyje |
