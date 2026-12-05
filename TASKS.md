@@ -1,5 +1,8 @@
 # 📋 Tablica zadań
 
+**Drużyna:** Moai Software (Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny)  
+**Koncept (T01):** jeden system z „drabiną łączności”: rdzeń offline-first (zgłoszenie → weryfikacja → reakcja) + transport QR/SMS + symulator przetrwania obiektu.
+
 > Dzielimy pracę na **zadania**, nie na role. Każdy bierze to, co jest 🟢 wolne.
 
 ## Jak to działa
@@ -49,11 +52,11 @@
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T01 | P0 | Wybór pomysłu, nazwy projektu, scenariusza demo (15 min, cała trójka) | – | 🟢 | | | |
-| T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Nazwa drużyny]` | – | 🟢 | | | |
-| T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | ⛔ | | | |
-| T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | ⛔ | | | |
-| T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | ⛔ | | | |
+| T01 | P0 | Wybór pomysłu, nazwy projektu, scenariusza demo (15 min, cała trójka) | – | ✅ | Kamila, Zuzia, Łukasz | 12:30 | 12:47 |
+| T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Moai Software]` | – | 🟡 | Kamila | 12:47 | |
+| T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | 🟢 | | | |
+| T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | 🟢 | | | |
+| T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | 🟢 | | | |
 | T06 | P1 | Dane seed scenariusza: dzielnica Warszawy, ~30 punktów (woda, agregaty, apteki, schrony, szpitale), ekipy, 20 zgłoszeń (w tym duplikaty i fałszywki) | T04 | ⛔ | | | |
 
 ## Faza 1: Rdzeń offline-first (sob 14:00–20:00)
@@ -106,7 +109,7 @@
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | ⛔ | | | |
 | T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | ⛔ | | | |
 | T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | ⛔ | | | |
-| T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | ⛔ | | | |
+| T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | 🟢 | | | |
 | T49 | P0 | Nagranie wideo demo (1:30–2:00) jako plan B, gdyby demo na żywo padło | T43 | ⛔ | | | |
 | T50 | P0 | Próba prezentacji ×3 ze stoperem + lista 10 pytań jury z odpowiedziami | T48 | ⛔ | | | |
 | T51 | P0 | Przegląd kodu na głos: każde z nas umie wyjaśnić każdy moduł (jury robi rozmowy techniczne, §3.2b) | T43 | ⛔ | | | |
