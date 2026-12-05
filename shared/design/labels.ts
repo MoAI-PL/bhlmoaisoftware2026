@@ -2,6 +2,10 @@
 import type {
   Channel,
   IncidentStatus,
+  MedicalDevice,
+  Supply,
+  VisitOutcome,
+  VisitStatus,
   ReportCategory,
   ResourceCategory,
   ResourceStatus,
@@ -24,6 +28,7 @@ export const ICON_NAMES = [
   'clock', 'truck', 'ban',
   'wifi', 'wifi-off', 'refresh-cw', 'qr-code', 'message-square',
   'map-pin', 'send', 'users',
+  'wind', 'activity', 'plug', 'battery-low', 'phone', 'ambulance', 'user', 'navigation',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
@@ -144,3 +149,36 @@ export function plural(n: number, [one, few, many]: [string, string, string]): s
 }
 
 export const REPORTS: [string, string, string] = ['zgłoszenie', 'zgłoszenia', 'zgłoszeń'];
+
+// Oddech
+
+export const DEVICE_ORDER: MedicalDevice[] = ['oxygen', 'ventilator', 'suction', 'feeding_pump', 'other'];
+
+export const DEVICE_LABEL: Record<MedicalDevice, Label> = {
+  oxygen: { label: 'Koncentrator tlenu', icon: 'wind' },
+  ventilator: { label: 'Respirator', icon: 'activity' },
+  suction: { label: 'Ssak', icon: 'heart-pulse' },
+  feeding_pump: { label: 'Pompa żywieniowa', icon: 'pill' },
+  other: { label: 'Inny sprzęt na prąd', icon: 'plug' },
+};
+
+export const SUPPLY_LABEL: Record<Supply, Label> = {
+  battery: { label: 'Zapasowa bateria', icon: 'battery-charging' },
+  oxygen: { label: 'Butla tlenowa', icon: 'wind' },
+  generator: { label: 'Agregat', icon: 'zap' },
+  transport: { label: 'Transport do szpitala', icon: 'ambulance' },
+};
+
+export const VISIT_STATUS_LABEL: Record<VisitStatus, Label & { variant: BadgeVariant }> = {
+  assigned: { label: 'Ratownik wyznaczony', icon: 'user', variant: 'primary' },
+  en_route: { label: 'Ratownik jedzie', icon: 'ambulance', variant: 'primary' },
+  on_site: { label: 'Ratownik na miejscu', icon: 'map-pin', variant: 'ok' },
+  done: { label: 'Pomoc udzielona', icon: 'circle-check', variant: 'ok' },
+  cancelled: { label: 'Odwołana', icon: 'circle-x', variant: 'unknown' },
+};
+
+export const VISIT_OUTCOME_LABEL: Record<VisitOutcome, Label> = {
+  powered: { label: 'Sprzęt podłączony do prądu', icon: 'plug' },
+  battery_swapped: { label: 'Nowa bateria albo butla', icon: 'battery-charging' },
+  hospital: { label: 'Przewieziony do szpitala', icon: 'hospital' },
+};

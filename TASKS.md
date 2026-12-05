@@ -108,14 +108,14 @@ Po rozmowie z mentorem zawężamy projekt do jednej grupy: osoby, które w domu 
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T60 | P0 | Model danych: `Patient` (profil sprzętu + stan na żywo), `Visit` (wizyta ratownika), `Outage` (obszar blackoutu); liczenie minut do końca baterii i „zdąży czy nie” w `shared/patients/` z testami | – | w trakcie | Zuzia | 16:40 | |
-| T61 | P0 | Ekran pacjenta lub opiekuna `#pacjent`: profil sprzętu w 3 krokach, duży przycisk „Prąd zgasł”, odliczanie baterii, odczyt % baterii, „Pilne” z linkiem do 112, „Prąd wrócił” | T60 | zablokowane | | | |
+| T60 | P0 | Model danych: `Patient` (profil sprzętu + stan na żywo), `Visit` (wizyta ratownika), `Outage` (obszar blackoutu); liczenie minut do końca baterii i „zdąży czy nie” w `shared/patients/` z testami | – | gotowe | Zuzia | 16:40 | 16:58 |
+| T61 | P0 | Ekran pacjenta lub opiekuna `#pacjent`: profil sprzętu w 3 krokach, duży przycisk „Prąd zgasł”, odliczanie baterii, odczyt % baterii, „Pilne” z linkiem do 112, „Prąd wrócił” | T60 | w trakcie | Zuzia | 16:58 | |
 | T62 | P0 | Status pomocy u pacjenta: „szukamy ratownika” → „ratownik X jedzie, będzie ok. 18:05, wiezie baterię” → „na miejscu” → „pomoc udzielona” | T61 | zablokowane | | | |
-| T63 | P0 | Sztab `#sztab`: kolejka osób według minut do końca baterii (pilne pierwsze), szacunek dla tych, którzy się nie odezwali, a są w obszarze blackoutu; ekipa z czasem dojazdu i „zdąży / nie zdąży”, co zabrać, najbliższy punkt z prądem, przycisk „Wyślij”; mapa pacjentów. Stary dashboard incydentów pod `#incydenty` | T60 | zablokowane | | | |
-| T64 | P0 | Ekran ratownika `#ratownik`: wybór ekipy, lista wizyt, adres i wskazówki (piętro, domofon), co zabrać, przyciski „Jadę”, „Na miejscu”, „Pomoc udzielona” z wynikiem (podłączony prąd, nowa bateria lub butla, transport do szpitala) | T60 | zablokowane | | | |
-| T65 | P0 | Scenariusz demo: blackout na Pradze od 1,5 h, 12 osób na sprzęcie (różne baterie, kilka bez kontaktu, jedna pilna, jeden ratownik w drodze), ekipy z bateriami, butlami i agregatem; `docs/scenario.md` | T60 | zablokowane | | | |
+| T63 | P0 | Sztab `#sztab`: kolejka osób według minut do końca baterii (pilne pierwsze), szacunek dla tych, którzy się nie odezwali, a są w obszarze blackoutu; ekipa z czasem dojazdu i „zdąży / nie zdąży”, co zabrać, najbliższy punkt z prądem, przycisk „Wyślij”; mapa pacjentów. Stary dashboard incydentów pod `#incydenty` | T60 | do wzięcia | | | |
+| T64 | P0 | Ekran ratownika `#ratownik`: wybór ekipy, lista wizyt, adres i wskazówki (piętro, domofon), co zabrać, przyciski „Jadę”, „Na miejscu”, „Pomoc udzielona” z wynikiem (podłączony prąd, nowa bateria lub butla, transport do szpitala) | T60 | do wzięcia | | | |
+| T65 | P0 | Scenariusz demo: blackout na Pradze od 1,5 h, 12 osób na sprzęcie (różne baterie, kilka bez kontaktu, jedna pilna, jeden ratownik w drodze), ekipy z bateriami, butlami i agregatem; `docs/scenario.md` | T60 | do wzięcia | | | |
 | T66 | P0 | Strona główna: nazwa Oddech, trzy wejścia (pacjent, ratownik, sztab), stare funkcje pod „Inne zgłoszenia” | T61 | zablokowane | | | |
-| T67 | P0 | README i `docs/problem.md` pod nowy kierunek: prawdziwe przypadki, liczby, czym różnimy się od emPOWER (USA) i rejestrów u dostawców prądu | T60 | zablokowane | | | |
+| T67 | P0 | README i `docs/problem.md` pod nowy kierunek: prawdziwe przypadki, liczby, czym różnimy się od emPOWER (USA) i rejestrów u dostawców prądu | T60 | do wzięcia | | | |
 | T68 | P0 | Dokument Word z opisem aplikacji dla mentorów i jury (`docs/oddech-opis.docx`) | – | do wzięcia | | | |
 
 ## Faza 4: Jakość, wdrożenie, prezentacja (ndz 00:00–11:45)

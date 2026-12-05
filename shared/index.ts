@@ -11,3 +11,4 @@ export * from './sync/merge';
 export * from './incidents/dispatch';
 export * from './incidents/silence';
 export * from './sync/wire';
+export * from './patients/battery';

@@ -1,6 +1,9 @@
 import type { IconName } from '@moai/shared';
 import {
+  Activity,
+  Ambulance,
   Ban,
+  BatteryLow,
   BatteryCharging,
   CircleCheck,
   CircleHelp,
@@ -18,6 +21,9 @@ import {
   Info,
   MapPin,
   MessageSquare,
+  Navigation,
+  Phone,
+  Plug,
   Pill,
   QrCode,
   RefreshCw,
@@ -25,9 +31,11 @@ import {
   ShieldAlert,
   TriangleAlert,
   Truck,
+  User,
   Users,
   Utensils,
   Waves,
+  Wind,
   Wifi,
   WifiOff,
   Zap,
@@ -69,6 +77,14 @@ const ICONS: Record<IconName, LucideIcon> = {
   'map-pin': MapPin,
   send: Send,
   users: Users,
+  wind: Wind,
+  activity: Activity,
+  plug: Plug,
+  'battery-low': BatteryLow,
+  phone: Phone,
+  ambulance: Ambulance,
+  user: User,
+  navigation: Navigation,
 };
 
 interface IconProps {

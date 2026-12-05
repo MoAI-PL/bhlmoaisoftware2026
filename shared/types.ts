@@ -136,6 +136,8 @@ export interface Team {
   status: TeamStatus;
   location: GeoPoint;
   members: number;
+  /** co ekipa ma ze sobą dla osób na sprzęcie medycznym */
+  supplies?: Supply[];
 }
 
 // „Jestem bezpieczny”
@@ -154,6 +156,70 @@ export interface Checkin {
   channel: Channel;
 }
 
+// Oddech: osoby, które w domu żyją dzięki sprzętowi na prąd
+
+export type MedicalDevice = 'oxygen' | 'ventilator' | 'suction' | 'feeding_pump' | 'other';
+
+/**
+ * Profil i stan osoby na sprzęcie. Id = deviceId telefonu pacjenta albo opiekuna.
+ * Profil wpisuje sama osoba, stan (prąd, bateria) zmienia się w trakcie blackoutu.
+ */
+export interface Patient {
+  id: Id;
+  /** jak zwracać się do osoby, np. „Pan Jan” */
+  name: string;
+  address: string;
+  location: GeoPoint;
+  /** piętro, domofon, kto otworzy */
+  access: string;
+  device: MedicalDevice;
+  /** ile minut sprzęt działa na pełnej baterii, według instrukcji; 0 = bez baterii */
+  batteryMin: number;
+  /** zapas poza baterią (butla tlenowa, druga bateria) w minutach */
+  backupMin: number;
+  /** kiedy zgasł prąd; null, gdy prąd jest */
+  powerOffAt: Millis | null;
+  /** ostatni odczyt baterii z wyświetlacza sprzętu */
+  batteryPct: number | null;
+  batteryAt: Millis | null;
+  /** duszność albo sprzęt przestał działać */
+  urgent: boolean;
+  /** ostatni znak życia z telefonu */
+  lastSeenAt: Millis;
+  registeredAt: Millis;
+}
+
+/** Co ratownik wiezie do pacjenta. */
+export type Supply = 'battery' | 'oxygen' | 'generator' | 'transport';
+
+export type VisitStatus = 'assigned' | 'en_route' | 'on_site' | 'done' | 'cancelled';
+
+export type VisitOutcome = 'powered' | 'battery_swapped' | 'hospital';
+
+/** Wizyta konkretnej ekipy u konkretnej osoby. Widzą ją sztab, ratownik i pacjent. */
+export interface Visit {
+  id: Id;
+  patientId: Id;
+  teamId: Id;
+  status: VisitStatus;
+  bring: Supply[];
+  /** przewidywany przyjazd */
+  etaAt: Millis;
+  outcome: VisitOutcome | null;
+  createdAt: Millis;
+  updatedAt: Millis;
+}
+
+/** Obszar bez prądu, np. z komunikatu operatora sieci. */
+export interface Outage {
+  id: Id;
+  name: string;
+  center: GeoPoint;
+  radiusM: number;
+  startedAt: Millis;
+  endedAt: Millis | null;
+}
+
 // Synchronizacja
 
 export interface EntityMap {
@@ -163,6 +229,9 @@ export interface EntityMap {
   incident: Incident;
   team: Team;
   checkin: Checkin;
+  patient: Patient;
+  visit: Visit;
+  outage: Outage;
 }
 
 export type EntityName = keyof EntityMap;
@@ -195,6 +264,7 @@ export interface StoredEvent extends SyncEvent {
 export const CRITICAL_FIELDS: { [E in EntityName]?: (keyof EntityMap[E])[] } = {
   resource: ['status', 'level'],
   incident: ['status', 'teamId'],
+  visit: ['status', 'teamId'],
 };
 
 /** Encja na urządzeniu + HLC ostatniej zmiany każdego pola (do LWW per pole). */

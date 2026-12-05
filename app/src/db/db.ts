@@ -1,6 +1,6 @@
 // Lokalna baza (IndexedDB przez Dexie) — źródło prawdy na urządzeniu, UI czyta tylko stąd.
 //
-// resource/report/vote/incident/team/checkin  encje + HLC każdego pola (do LWW)
+// resource/report/vote/incident/team/checkin/patient/visit/outage  encje + HLC każdego pola (do LWW)
 // outbox                              zdarzenia czekające na wysłanie
 // seen                                id już zastosowanych zdarzeń (żeby QR + internet nie dublowały)
 // conflicts                           konflikty pól krytycznych (T14)
@@ -35,6 +35,9 @@ export class LocalDb extends Dexie {
   incident!: EntityTable<EntityRow<'incident'>, 'id'>;
   team!: EntityTable<EntityRow<'team'>, 'id'>;
   checkin!: EntityTable<EntityRow<'checkin'>, 'id'>;
+  patient!: EntityTable<EntityRow<'patient'>, 'id'>;
+  visit!: EntityTable<EntityRow<'visit'>, 'id'>;
+  outage!: EntityTable<EntityRow<'outage'>, 'id'>;
   outbox!: EntityTable<OutboxRow, 'seq'>;
   seen!: EntityTable<{ id: Id }, 'id'>;
   conflicts!: EntityTable<FieldConflict, 'id'>;
@@ -55,6 +58,7 @@ export class LocalDb extends Dexie {
       meta: 'key',
     });
     this.version(2).stores({ checkin: 'id' });
+    this.version(3).stores({ patient: 'id', visit: 'id, data.patientId, data.teamId', outage: 'id' });
   }
 
   entityTable<E extends EntityName>(entity: E): EntityTable<EntityRow<E>, 'id'> {

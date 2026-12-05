@@ -2,6 +2,8 @@
 // przygaszona przerywana obwódka = stare dane. Kolor nigdy nie występuje sam.
 import L from 'leaflet';
 import {
+  Activity,
+  Ambulance,
   BatteryCharging,
   CircleCheck,
   CircleHelp,
@@ -16,9 +18,11 @@ import {
   House,
   Info,
   Pill,
+  Plug,
   TriangleAlert,
   Utensils,
   Waves,
+  Wind,
   Zap,
   ZapOff,
   type IconNode,
@@ -52,6 +56,10 @@ const PIN_ICONS: Partial<Record<IconName, IconNode>> = {
   'zap-off': ZapOff,
   construction: Construction,
   info: Info,
+  wind: Wind,
+  activity: Activity,
+  plug: Plug,
+  ambulance: Ambulance,
 };
 
 export const PIN_SIZE = 48;

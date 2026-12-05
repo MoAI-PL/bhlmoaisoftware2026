@@ -12,6 +12,9 @@
 | **Incydent** (`Incident`) | `incident` | sztab | Wynik deduplikacji: wiele zgłoszeń, jeden incydent. Ma status i przypisaną ekipę. |
 | **Ekipa** (`Team`) | `team` | sztab | Kto może pojechać: medyczna, straż, logistyka, wolontariusze. |
 | **Meldunek** (`Checkin`) | `checkin` | mieszkaniec | „Jestem bezpieczny”: ile osób i gdzie. Id = deviceId, więc nowy meldunek z telefonu nadpisuje stary. Z meldunków i zgłoszeń liczymy też mapę ciszy (`shared/incidents/silence.ts`). |
+| **Pacjent** (`Patient`) | `patient` | pacjent albo opiekun | Oddech: profil sprzętu (rodzaj, ile działa na baterii, zapas), adres i wskazówki dojścia, a w trakcie blackoutu stan na żywo: kiedy zgasł prąd, odczyt baterii, „pilne”, ostatni znak życia. Id = deviceId telefonu. |
+| **Wizyta** (`Visit`) | `visit` | sztab, ratownik | Która ekipa jedzie do kogo, co wiezie, kiedy będzie i czym się skończyło. Status `assigned → en_route → on_site → done` widzą sztab, ratownik i pacjent. Pola krytyczne: `status`, `teamId`. |
+| **Blackout** (`Outage`) | `outage` | sztab | Obszar bez prądu (środek + promień), np. z komunikatu operatora sieci. Kto mieszka w obszarze i się nie odezwał, dostaje szacunek czasu od początku awarii. |
 
 Wiarygodność i priorytet (`IncidentScore`) **nie są przechowywane ani synchronizowane**. Liczymy je na bieżąco ze zgłoszeń i głosów, więc nie mogą się „rozjechać” między urządzeniami.
 
@@ -36,6 +39,14 @@ Zgłaszający widzi status incydentu, do którego trafiło jego zgłoszenie (`Re
 | `power` brak prądu | P | infrastruktura | 2 |
 | `blocked_road` nieprzejezdna droga | R | infrastruktura | 2 |
 | `other` inne | O | informacja | 1 |
+
+### Ile czasu zostało (`shared/patients/battery.ts`)
+
+- Prąd zgasł o `powerOffAt`: zostało `batteryMin + backupMin − minuty od zgaśnięcia`.
+- Jest odczyt z wyświetlacza (`batteryPct` o `batteryAt`): zostało `batteryPct% × batteryMin + backupMin − minuty od odczytu`.
+- Brak sygnału, ale adres w obszarze blackoutu: liczymy od `Outage.startedAt` i oznaczamy jako szacunek.
+- Dojazd ekipy: 5 min na wyjazd + odległość przy 20 km/h. „Zdąży”, gdy dojazd ≤ czas − 15 min; „na styk”, gdy ≤ czas; inaczej „nie zdąży” i ekipa bierze transport do szpitala.
+- Kolejka sztabu: najpierw „pilne”, potem najmniej czasu; zabezpieczeni i osoby z prądem na końcu.
 
 ## 2. Zdarzenia (dziennik zmian)
 
