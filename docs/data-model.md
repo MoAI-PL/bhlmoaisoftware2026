@@ -103,7 +103,7 @@ Każdy rekord lokalny (`LocalRecord`) pamięta znacznik HLC ostatniej zmiany **k
 
 ## 6. Formaty kompaktowe (szczeble drabiny łączności)
 
-- **Słabe łącze / QR:** te same `SyncEvent`, serializowane MessagePackiem i kompresowane (T19, T30).
+- **Słabe łącze / QR:** te same `SyncEvent`, serializowane MessagePackiem i kompresowane deflate ([`shared/sync/wire.ts`](../shared/sync/wire.ts), [`shared/courier/packet.ts`](../shared/courier/packet.ts)). Telefon wysyła `/sync/push` jako `application/x-ct-pack` i prosi o ten format nagłówkiem `Accept`; bez nagłówka serwer odpowiada w JSON. Pełny scenariusz demo: 27 KB w JSON, 4,7 KB w paczce.
 - **SMS:** jedno zgłoszenie w ≤ 160 znakach: kod kategorii (tabela wyżej), współrzędne, liczba osób, flaga osób narażonych, opis ≤ 100 znaków. Dokładny format ustala T31.
 
 ## 7. Prywatność

@@ -42,7 +42,7 @@ flowchart TD
 | Szczebel | Jak działa | Stan |
 |---|---|---|
 | 1. Internet | push kolejki, potem pull zmian od kursora; auto-sync po powrocie sieci; backoff 2 s → 60 s | gotowe |
-| 2. Słabe łącze | kompaktowy format (MessagePack + kompresja), najpierw SOS i medyczne | format działa w kurierze QR, w zwykłym sync planowany (T19, T36) |
+| 2. Słabe łącze | sync w formacie MessagePack + deflate zamiast JSON: scenariusz demo 27 KB → 4,7 KB, jedno zgłoszenie 415 B → 255 B | gotowe; kolejność „najpierw SOS” planowana (T36) |
 | 3. SMS | jedno zgłoszenie w ≤ 160 znakach, parser w sztabie | planowany (T31), opis ≤ 100 znaków już wymuszony w formularzu |
 | 4. Kurier QR | paczka zmian jako seria kodów QR, skan kamerą drugiego telefonu, potwierdzenie doręczenia kodem zwrotnym | gotowe |
 
@@ -94,8 +94,8 @@ Wszystkie zależności to otwarte biblioteki na licencjach pozwalających na uż
 | [Lucide](https://lucide.dev) (`lucide`, `lucide-react`) | ikony | ISC |
 | [qrcode](https://github.com/soldair/node-qrcode) | generowanie kodów QR | MIT |
 | [jsQR](https://github.com/cozmo/jsQR) | odczyt kodów QR z kamery | Apache-2.0 |
-| [@msgpack/msgpack](https://github.com/msgpack/msgpack-javascript) | kompaktowy format paczek | ISC |
-| [fflate](https://github.com/101arrowz/fflate) | kompresja paczek | MIT |
+| [@msgpack/msgpack](https://github.com/msgpack/msgpack-javascript) | kompaktowy format paczek (sync i kurier QR) | ISC |
+| [fflate](https://github.com/101arrowz/fflate) | kompresja paczek (sync i kurier QR) | MIT |
 | [Fastify](https://fastify.dev) + `@fastify/cors` | API serwera | MIT |
 | `node:sqlite` (wbudowany w Node.js 22) | baza serwera | Node.js: MIT, SQLite: domena publiczna |
 | [tsx](https://tsx.is) | uruchamianie TypeScriptu i testów | MIT |
@@ -147,14 +147,14 @@ Test samego service workera lokalnie (nie działa w `npm run dev`): `npm run bui
 
 - **Offline:** aplikacja, mapa i dane w telefonie; każda zmiana trafia najpierw do lokalnej bazy i kolejki.
 - **Niestabilne łącze:** tylko delty od kursora, paczki po 100 zdarzeń, kursor zapisywany dopiero po zastosowaniu zdarzeń (przerwany transfer niczego nie gubi), ponawianie z rosnącym odstępem i losowym rozrzutem.
-- **Minimalizacja transferu:** pasek pokazuje bajty wysłane i odebrane; zdarzenia `update` niosą tylko zmienione pola.
+- **Minimalizacja transferu:** sync w formacie MessagePack + deflate (ok. 6 razy mniej niż JSON na pełnym stanie), tylko delty od kursora, zdarzenia `update` niosą tylko zmienione pola; pasek pokazuje prawdziwe bajty i ile zajęłoby to w JSON.
 - **Synchronizacja i konflikty:** HLC + LWW per pole, ręczne rozstrzyganie pól krytycznych, idempotentne zdarzenia.
 - **Awaria serwera:** dane żyją w telefonach i wracają na serwer same po jego restarcie.
 - **Energia:** sync tylko co 15 s i po zmianach, przy błędach coraz rzadziej; GPS tylko na żądanie, bez śledzenia w tle; design system ma ciemny motyw oszczędny na ekrany OLED (przełącznik w aplikacji: T34).
 
 ## Ograniczenia i plan wdrożenia
 
-**Czego jeszcze nie ma:** kanał SMS i kompresja w zwykłym sync; brak logowania i uprawnień (każdy może otworzyć widok sztabu); pseudonimowy `deviceId` zamiast kont, więc odporność na spam opiera się na wiarygodności i zaprzeczeniach, a nie na tożsamości; mapa offline obejmuje tylko obszar demo (Praga-Północ).
+**Czego jeszcze nie ma:** kanał SMS; brak logowania i uprawnień (każdy może otworzyć widok sztabu); pseudonimowy `deviceId` zamiast kont, więc odporność na spam opiera się na wiarygodności i zaprzeczeniach, a nie na tożsamości; mapa offline obejmuje tylko obszar demo (Praga-Północ).
 
 **Jak to wdrożyć w gminie:**
 1. Gmina lub powiatowe centrum zarządzania kryzysowego uruchamia serwer i wgrywa swoje punkty (wodociągi, agregaty, apteki, szkoły jako schronienia), a mapę offline przygotowuje dla swojego obszaru jedną komendą.

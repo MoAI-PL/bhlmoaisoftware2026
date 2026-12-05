@@ -1,7 +1,16 @@
 // Jeden cykl synchronizacji z serwerem: najpierw push outboxa, potem pull delt
 // od kursora (docs/data-model.md §5). Każdy krok jest bezpieczny do powtórzenia:
 // serwer ignoruje znane id zdarzeń, a my ignorujemy zdarzenia już widziane.
-import type { DemoResetResponse, PullResponse, PushRequest, PushResponse } from '@moai/shared';
+import {
+  jsonSize,
+  PACKED_TYPE,
+  packBody,
+  unpackBody,
+  type DemoResetResponse,
+  type PullResponse,
+  type PushRequest,
+  type PushResponse,
+} from '@moai/shared';
 import { apiUrl } from '../api';
 import {
   ackOutbox,
@@ -50,10 +59,7 @@ async function pushOutbox(): Promise<number> {
 
     let res: PushResponse;
     try {
-      res = await request<PushResponse>('/sync/push', {
-        method: 'POST',
-        body: JSON.stringify({ deviceId, events } satisfies PushRequest),
-      });
+      res = await request<PushResponse>('/sync/push', { deviceId, events } satisfies PushRequest);
     } catch (err) {
       await markOutboxAttempt(ids);
       throw err;
@@ -109,20 +115,44 @@ async function adoptServerDb(res: PullResponse, cursor: number): Promise<boolean
  * następny pull uzna to za reset i wyczyści telefon jeszcze raz.
  */
 export async function resetDemo(): Promise<DemoResetResponse> {
-  const res = await request<DemoResetResponse>('/demo/reset', { method: 'POST' });
+  const res = await request<DemoResetResponse>('/demo/reset', null);
   await clearLocalData();
   return res;
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const body = typeof init.body === 'string' ? init.body : '';
+let serverTakesPacked = true;
+
+/**
+ * GET bez `body`, POST z `body` (null = puste). W obie strony idzie MessagePack + deflate,
+ * a licznik w pasku pokazuje prawdziwe bajty i dla porównania rozmiar w JSON.
+ */
+async function request<T>(path: string, body?: unknown): Promise<T> {
+  let sendBody: Uint8Array | undefined;
+  if (body !== undefined && body !== null) {
+    sendBody = serverTakesPacked ? packBody(body) : new TextEncoder().encode(JSON.stringify(body));
+  }
   const res = await fetch(apiUrl(path), {
-    ...init,
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    method: body === undefined ? 'GET' : 'POST',
+    headers: {
+      Accept: PACKED_TYPE,
+      ...(sendBody ? { 'Content-Type': serverTakesPacked ? PACKED_TYPE : 'application/json' } : {}),
+    },
+    body: sendBody as BodyInit | undefined,
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
-  const text = await res.text();
-  addTransferredBytes(new Blob([body]).size, new Blob([text]).size);
-  if (!res.ok) throw new Error(`Serwer odpowiedział ${res.status}`);
-  return JSON.parse(text) as T;
+  // Starszy serwer nie zna paczek (415): od teraz wysyłamy mu JSON.
+  if (res.status === 415 && serverTakesPacked) {
+    serverTakesPacked = false;
+    return request<T>(path, body);
+  }
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  if (!res.ok) {
+    addTransferredBytes(sendBody?.length ?? 0, bytes.length);
+    throw new Error(`Serwer odpowiedział ${res.status}`);
+  }
+
+  const packed = res.headers.get('content-type')?.startsWith(PACKED_TYPE);
+  const data = packed ? unpackBody<T>(bytes) : (JSON.parse(new TextDecoder().decode(bytes)) as T);
+  addTransferredBytes(sendBody?.length ?? 0, bytes.length, sendBody ? jsonSize(body) : 0, jsonSize(data));
+  return data;
 }

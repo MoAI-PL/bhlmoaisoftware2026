@@ -19,7 +19,7 @@ Brak sieci symulowaliśmy w przeglądarce: `navigator.onLine = false`, zdarzenie
 
 ## Do poprawy
 
-- **Duży transfer po odtworzeniu bazy serwera.** Odesłanie całego stanu to ok. 28 KB w górę, a potem ok. 29 KB w dół, bo telefon pobiera z powrotem własne zdarzenia od kursora 0. W czasie testu stało się to dwa razy (Render restartował serwer). Kandydat do T19: kompresja paczek i pomijanie przy pobieraniu zdarzeń, które telefon już ma.
+- **Duży transfer po odtworzeniu bazy serwera.** Odesłanie całego stanu to ok. 28 KB w górę, a potem ok. 29 KB w dół, bo telefon pobiera z powrotem własne zdarzenia od kursora 0. W czasie testu stało się to dwa razy (Render restartował serwer). Po T19 (MessagePack + deflate) ten sam stan to ok. 4,7 KB zamiast 27 KB. Zostaje pomysł na później: nie pobierać z powrotem zdarzeń, które telefon właśnie odesłał.
 - **Punkty w tym samym miejscu zasłaniają się na mapie.** Przy Dworcu Wileńskim pinezka wody leży na pinezce agregatu, więc dotknięcie agregatu otwiera wodę. Z filtrem „Agregat” działa poprawnie. Na pokaz wystarczy filtr; docelowo lekkie przesunięcie pinezek albo lista punktów pod dotknięciem.
 
 ## Czego nie dało się sprawdzić automatycznie

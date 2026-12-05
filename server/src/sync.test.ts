@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { PullResponse, PushResponse, SyncEvent } from '@moai/shared';
+import { PACKED_TYPE, packBody, unpackBody, type PullResponse, type PushResponse, type SyncEvent } from '@moai/shared';
 import { buildApp } from './app';
 import { openDb } from './db';
 
@@ -123,5 +123,35 @@ test('złe zapytania dostają 400', async () => {
   assert.equal((await pull(app, 'since=-1')).status, 400);
   assert.equal((await pull(app, 'since=abc')).status, 400);
   const res = await app.inject({ method: 'POST', url: '/sync/push', payload: { events: 'nie' } });
+  assert.equal(res.statusCode, 400);
+});
+
+test('paczki MessagePack + deflate w obie strony, JSON dalej działa', async () => {
+  const app = await setup();
+  const events = [ev(1000, { status: 'available' }), ev(2000, { level: 80 })];
+
+  const pushed = await app.inject({
+    method: 'POST',
+    url: '/sync/push',
+    headers: { 'content-type': PACKED_TYPE, accept: PACKED_TYPE },
+    payload: Buffer.from(packBody({ deviceId: 'devA', events })),
+  });
+  assert.equal(pushed.statusCode, 200);
+  assert.ok(pushed.headers['content-type']?.toString().startsWith(PACKED_TYPE));
+  assert.equal(unpackBody<PushResponse>(pushed.rawPayload).accepted.length, 2);
+
+  const packed = await app.inject({ method: 'GET', url: '/sync/pull?since=0', headers: { accept: PACKED_TYPE } });
+  const json = await app.inject({ method: 'GET', url: '/sync/pull?since=0' });
+  assert.deepEqual(unpackBody<PullResponse>(packed.rawPayload).events, (json.json() as PullResponse).events);
+});
+
+test('uszkodzona paczka to 400, nie awaria serwera', async () => {
+  const app = await setup();
+  const res = await app.inject({
+    method: 'POST',
+    url: '/sync/push',
+    headers: { 'content-type': PACKED_TYPE },
+    payload: Buffer.from('to nie jest paczka'),
+  });
   assert.equal(res.statusCode, 400);
 });

@@ -33,6 +33,7 @@ export function ConnectionBar() {
       {transferred > 0 && (
         <span className="conn-bar__detail">
           ↑ {formatBytes(status.bytesSent)} ↓ {formatBytes(status.bytesReceived)}
+          {status.jsonBytes > transferred && <> zamiast {formatBytes(status.jsonBytes)}</>}
         </span>
       )}
       {status.phase === 'error' && (

@@ -1,7 +1,16 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import type { DatabaseSync } from 'node:sqlite';
-import type { DemoResetResponse, HealthResponse, PullResponse, PushRequest, PushResponse } from '@moai/shared';
+import {
+  PACKED_TYPE,
+  packBody,
+  unpackBody,
+  type DemoResetResponse,
+  type HealthResponse,
+  type PullResponse,
+  type PushRequest,
+  type PushResponse,
+} from '@moai/shared';
 import { resetDemo } from './demo';
 import {
   DEFAULT_PULL_LIMIT,
@@ -19,6 +28,23 @@ export async function buildApp(db: DatabaseSync, opts: { logger?: boolean } = {}
 
   // Po deployu front i API są na różnych domenach.
   await app.register(cors, { origin: true });
+
+  // Paczki MessagePack + deflate od telefonów (T19). JSON działa dalej.
+  app.addContentTypeParser(PACKED_TYPE, { parseAs: 'buffer' }, (_req, body, done) => {
+    try {
+      done(null, unpackBody(body as Buffer));
+    } catch {
+      done(Object.assign(new Error('Nieczytelna paczka'), { statusCode: 400 }), undefined);
+    }
+  });
+
+  // Odpowiedź w formacie, o który prosi telefon (nagłówek Accept). Błędy zostają w JSON.
+  app.addHook('onSend', async (req, reply, payload) => {
+    const isJson = String(reply.getHeader('content-type') ?? '').startsWith('application/json');
+    if (!req.headers.accept?.includes(PACKED_TYPE) || !isJson || reply.statusCode >= 400) return payload;
+    reply.type(PACKED_TYPE);
+    return Buffer.from(packBody(JSON.parse(payload as string)));
+  });
 
   app.get('/health', async (): Promise<HealthResponse> => ({
     ok: true,
