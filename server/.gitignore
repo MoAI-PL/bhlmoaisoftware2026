@@ -1,0 +1,4 @@
+# baza skrzynki (pliki pomocnicze SQLite też)
+data/
+*.db-shm
+*.db-wal

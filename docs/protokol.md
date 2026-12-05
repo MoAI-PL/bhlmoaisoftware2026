@@ -131,6 +131,26 @@ Ratownik nie dostaje sekretu, więc nie policzy hashy spoza tego zakresu. Po `ex
 
 Paczka `batch` w QR ma maks. 10 wpisów. Kod `person` z sekretem innym niż 32 bajty odrzucamy.
 
+## 6a. Skrzynka śladów online (szczebel 3)
+
+Serwer w `server/` (Node 22, wbudowane `node:http` i `node:sqlite`, bez zależności). Nie zna ludzi, przechowuje tylko wpisy z punktu 3.
+
+| Żądanie | Treść | Odpowiedź |
+|---|---|---|
+| `GET /` | – | `{"ok":true,"service":"odnalezieni-skrzynka","sightings":N}` |
+| `POST /sightings` | `{"sightings":[…]}`, maks. 1000 | `{"saved":N,"duplicates":N,"rejected":N}` |
+| `POST /lookup` | `{"beaconIds":[…]}`, maks. 6000 | `{"sightings":[…]}`, najnowsze pierwsze, maks. 1000 |
+
+- Wpisy są walidowane tak samo jak w telefonie (`sightingProblem`), nadmiarowe pola są wycinane, a przy duplikacie zostaje mniejsze `hops`.
+- Wpisy po 48 h znikają (sprzątanie przy starcie i co 10 min, a `/lookup` nigdy nie zwraca wygasłych).
+- Ciało żądania maks. 1 MB, zły JSON daje 400, przekroczone limity 413.
+
+Ustalenia:
+
+- Wysłanie do skrzynki liczy się jak przekazanie: telefon wysyła wpisy z `hops + 1` i pomija te z `hops >= 10`, tak samo jak w `batch`. Serwer zapisuje je bez zmian.
+- Rodzina pyta o okna 900 s z 48 h, a w trybie demo dodatkowo o okna 30 s tylko z ostatnich 2 h (pełne 48 h po 30 s to 5762 hashe na osobę, więcej niż limit). Do tego niewygasłe tokeny ratownika.
+- Apka synchronizuje się sama, gdy `NWPathMonitor` zgłosi internet, potem co 2 min, oraz przyciskiem „Sprawdź online”. Adres serwera jest stałą w `ios/Odnalezieni/Core/OnlineBox.swift`.
+
 ## 7. Modele lokalne
 
 - `MeProfile { displayName, secretBase64, demoMode }`: tylko w telefonie, nigdy go nie opuszcza.

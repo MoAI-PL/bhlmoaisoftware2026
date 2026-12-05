@@ -1,0 +1,15 @@
+# Skrzynka śladów online (szczebel 3) na darmowym planie Render.
+# Serwer nie ma zależności, więc build tylko sprawdza wersję Node.
+# Uwaga: na darmowym planie dysk nie jest trwały, baza znika po restarcie i uśpieniu.
+services:
+  - type: web
+    name: odnalezieni-skrzynka
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: node --version
+    startCommand: npm run start -w server
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
