@@ -259,7 +259,8 @@ extension GattSyncManager: CBCentralManagerDelegate {
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         guard let link = outgoingLink(for: peripheral) else { return }
         emit(.connected(link.name))
-        peripheral.discoverServices([Self.serviceUUID])
+        // wszystkie serwisy, żeby w Diagnostyce było widać, co druga strona wystawia
+        peripheral.discoverServices(nil)
     }
 
     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
@@ -280,7 +281,11 @@ extension GattSyncManager: CBCentralManagerDelegate {
 extension GattSyncManager: CBPeripheralDelegate {
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         guard let service = peripheral.services?.first(where: { $0.uuid == Self.serviceUUID }) else {
-            if let link = outgoingLink(for: peripheral) { emit(.error("GATT \(link.name): brak serwisu Odnalezieni")) }
+            if let link = outgoingLink(for: peripheral) {
+                let seen = (peripheral.services ?? []).map(\.uuid.uuidString).joined(separator: ", ")
+                let reason = error.map { " (\($0.localizedDescription))" } ?? ""
+                emit(.error("GATT \(link.name): brak serwisu Odnalezieni\(reason), widać: \(seen.isEmpty ? "nic" : seen)"))
+            }
             centralManager?.cancelPeripheralConnection(peripheral)
             return
         }
@@ -334,6 +339,7 @@ extension GattSyncManager: CBPeripheralManagerDelegate {
         if peripheral.state == .poweredOn {
             addServiceIfNeeded()
         } else {
+            emit(.error("GATT: Bluetooth serwera w stanie \(peripheral.state.rawValue)"))
             serviceAdded = false
             txCharacteristic = nil
             incoming.removeAll()
@@ -346,6 +352,9 @@ extension GattSyncManager: CBPeripheralManagerDelegate {
         if let error = error {
             serviceAdded = false
             emit(.error("GATT: serwis nie dodany \(error.localizedDescription)"))
+        } else {
+            // w logu: „Połączono z serwerem GATT (gotowy)”
+            emit(.connected("serwerem GATT (gotowy)"))
         }
     }
 
