@@ -50,7 +50,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O22 | P1 | Porządek w Bliskich: ta sama osoba dodana drugi raz (QR albo token) nie robi duplikatu, wpisy z wygasłym tokenem ratownika znikają same | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift` | w trakcie | Kamila | 00:31 | |
 | O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | do wzięcia | Kamila | | |
 | O24 | P1 | Ekran powitalny przy pierwszym uruchomieniu: imię, które zobaczą bliscy, i „jak to działa” w 3 krokach | O13 | `ios/Odnalezieni/Views/OnboardingView.swift`, jedna linia w `ios/Odnalezieni/ContentView.swift` (zgoda Kamili jest) | do sprawdzenia | Łukasz | 00:36 | 00:37 |
-| O25 | P1 | Symulator: start od razu ze 150 osobami, duże liczby czytelne z daleka, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | do wzięcia | Zuzanna | | |
+| O25 | P1 | Symulator: start od razu ze 150 osobami, duże liczby czytelne z daleka, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | w trakcie | Zuzanna | 00:43 | |
 | O26 | P0 | Slajdy graficznie na podstawie `docs/prezentacja.md` (później, po pracy w apce) | O19, O20 | poza repo | zablokowane | | | |
 | O27 | P0 | Próba generalna i mail z prezentacją do 11:45 (później, po pracy w apce) | O20, O26 | – | zablokowane | | | |
 | O28 | P1 | Bliscy: przy osobie odległość i kierunek od Ciebie (np. „ok. 120 m na północny wschód”), liczone z GPS bez internetu | O13 | `ios/Odnalezieni/Views/FollowedView.swift` | do sprawdzenia | Łukasz | 00:32 | 00:34 |
