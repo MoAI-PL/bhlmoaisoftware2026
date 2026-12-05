@@ -110,7 +110,7 @@
 | T41 | P0 | Deploy serwera (Render/Fly.io/Railway, darmowo). Uwaga: darmowy Render usypia, więc obudź przed jury | T12 | gotowe | Kamila | 13:27 | 13:45 |
 | T42a | P0 | Przycisk „Reset demo” + wgrywanie scenariusza na serwerze; `dbId` w `/sync/pull`, żeby telefony po resecie albo uśpieniu Rendera nie zostały ze starym kursorem | T06 | gotowe | Kamila | 14:32 | 14:48 |
 | T42b | P1 | Scenariusz demo ze statusami dyspozycji z T23 (np. jedna ekipa już w drodze) | T42a, T23 | do wzięcia | | | |
-| T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | do wzięcia | | | |
+| T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | w trakcie | Łukasz | 15:05 | |
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | do wzięcia | | | |
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | do wzięcia | | | |
 | T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | gotowe | Łukasz | 15:01 | 15:35 |
