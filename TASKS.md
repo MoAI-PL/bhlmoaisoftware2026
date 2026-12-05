@@ -44,14 +44,14 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O16 | P2 | Szczebel 4: paczka śladów w QR | O09 | `ios/Odnalezieni/Views/BatchQRView.swift` | w trakcie | Zuzanna | 00:09 | |
 | O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519) | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | do wzięcia | | | |
 | O18 | P0 | README: problem, rozwiązanie, architektura, technologie i licencje, link do symulatora, instalacja | O10, O12 | `README.md` | gotowe | Kamila | 22:25 | 22:26 |
-| O19 | P0 | Prezentacja: treść slajdów, scenka co do minuty, odpowiedzi na pytania jury | O13, O18 | `docs/prezentacja.md` | w trakcie | Kamila | 00:27 | |
+| O19 | P0 | Prezentacja: treść slajdów, scenka co do minuty, odpowiedzi na pytania jury | O13, O18 | `docs/prezentacja.md` | gotowe | Kamila | 00:27 | 00:28 |
 | O20 | P0 | Nagranie wideo scenki (plan awaryjny) i code freeze 11:30 | O13 | – | do wzięcia | Łukasz (nagrywanie i montaż), grają wszyscy | | |
 | O21 | P1 | Za dużo wymian: przy 3 telefonach licznik „Wymiany” doszedł do 2958 w ok. 20 min; sprawdzić pętlę digest → batch między telefonami i wymieniać tylko, gdy są nowe wpisy | O13 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift`, `GattSyncManager.swift` | do wzięcia | Zuzanna | | |
 | O22 | P1 | Porządek w Bliskich: ta sama osoba dodana drugi raz (QR albo token) nie robi duplikatu, wpisy z wygasłym tokenem ratownika znikają same | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift` | do wzięcia | Kamila | | |
 | O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | do wzięcia | Kamila | | |
 | O24 | P1 | Ekran powitalny przy pierwszym uruchomieniu: imię, które zobaczą bliscy, i „jak to działa” w 3 krokach | O13 | `ios/Odnalezieni/Views/OnboardingView.swift`, jedna linia w `ios/Odnalezieni/ContentView.swift` (zgoda Kamili jest) | do wzięcia | Łukasz | | |
 | O25 | P1 | Symulator pod pokaz: start od razu ze 150 osobami, duże liczby czytelne z końca sali, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | do wzięcia | Łukasz | | |
-| O26 | P0 | Slajdy graficznie (ok. 8, ciemne tło, duży tekst) na podstawie `docs/prezentacja.md`, wideo z O20 wklejone na slajd scenki, eksport do PDF i PPTX | O19 | poza repo (Canva albo PowerPoint) | zablokowane | Zuzanna | | |
+| O26 | P0 | Slajdy graficznie (ok. 8, ciemne tło, duży tekst) na podstawie `docs/prezentacja.md`, wideo z O20 wklejone na slajd scenki, eksport do PDF i PPTX | O19 | poza repo (Canva albo PowerPoint) | do wzięcia | Zuzanna | | |
 | O27 | P0 | Próba generalna 5 min z zegarkiem i sprawdzenie zasięgu Bluetooth w sali (ok. 10:30), potem mail z prezentacją do 11:45 (wysyła człowiek) | O20, O26 | – | zablokowane | wszyscy | | |
 
 ## Kiedy zadanie jest gotowe
