@@ -33,6 +33,7 @@ final class MeshCoordinator: ObservableObject {
     let location: LocationManager
     let beacon: BeaconManager
     let mesh: MeshSyncManager
+    let gatt: GattSyncManager
     let online: OnlineBox
 
     private var started = false
@@ -55,6 +56,7 @@ final class MeshCoordinator: ObservableObject {
         self.followed = followed
         self.beacon = BeaconManager(store: store, location: location)
         self.mesh = MeshSyncManager(store: store)
+        self.gatt = GattSyncManager(store: store)
 
         // OnlineBox pyta o bliskich i tryb demo w chwili synchronizacji
         var followedProvider: () -> [FollowedPerson] = { [] }
@@ -79,6 +81,7 @@ final class MeshCoordinator: ObservableObject {
         location.start()
         beacon.start()
         mesh.start()
+        gatt.start()
         online.start()
         applyDemoMode()
         rebuildMatchIndex(force: true)
@@ -110,6 +113,7 @@ final class MeshCoordinator: ObservableObject {
     private func applyDemoMode() {
         beacon.demoMode = profile.demoMode
         beacon.refresh()
+        gatt.demoMode = profile.demoMode
         // iOS ogranicza Bluetooth po wygaszeniu ekranu, więc w demo ekran nie gaśnie
         UIApplication.shared.isIdleTimerDisabled = profile.demoMode
     }
@@ -196,7 +200,11 @@ final class MeshCoordinator: ObservableObject {
     }
 
     func checkVectors() -> [VectorCheckResult] {
-        let results = CryptoEngine.checkBundledVectors()
+        var results = CryptoEngine.checkBundledVectors()
+        if let url = Bundle.main.url(forResource: "vectors", withExtension: "json"),
+           let data = try? Data(contentsOf: url) {
+            results += Framing.checkVectors(data)
+        }
         let failed = results.filter { !$0.ok }.count
         addLog(failed == 0 ? .info : .error, "Wektory testowe: \(results.count - failed)/\(results.count) zgodnych")
         return results
@@ -244,6 +252,11 @@ final class MeshCoordinator: ObservableObject {
         }
 
         mesh.onEvent = { [weak self] event in self?.handle(event) }
+
+        // szczebel 2: czysty Bluetooth, te same zdarzenia co Multipeer
+        gatt.myBeaconIdHex = { [weak self] in self?.beacon.currentBeaconIdHex }
+        gatt.onEvent = { [weak self] event in self?.handle(event) }
+        gatt.onNewSightings = { [weak self] _ in self?.mesh.broadcastDigest() }
 
         online.onLog = { [weak self] in self?.addLog(.info, $0) }
         online.onNewSightings = { [weak self] sightings in
