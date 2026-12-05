@@ -18,7 +18,7 @@ Jedna aplikacja w przeglądarce (PWA), instalowana jak zwykła aplikacja. Po pie
 
 | Kto | Ekran | Co może zrobić |
 |---|---|---|
-| Mieszkaniec | mapa (`#`), **Zgłoś** (`#zglos`), **Moje zgłoszenia** (`#moje`) | zobaczyć, gdzie jest woda, prąd, leki i schronienie i jak świeża jest ta informacja; zgłosić problem w 3 dotknięciach; śledzić status („Pomoc w drodze”); potwierdzić albo zaprzeczyć zgłoszeniom w pobliżu |
+| Mieszkaniec | mapa (`#`), **Zgłoś** (`#zglos`), **Jestem bezpieczny** (`#bezpieczny`), **Moje zgłoszenia** (`#moje`) | zobaczyć, gdzie jest woda, prąd, leki i schronienie i jak świeża jest ta informacja; zgłosić problem w 3 dotknięciach; jednym dotknięciem dać znać, że jest bezpieczny (sztab widzi, ile osób się odezwało); śledzić status („Pomoc w drodze”); potwierdzić albo zaprzeczyć zgłoszeniom w pobliżu |
 | Wolontariusz | karta punktu na mapie, **Kurier QR** (`#kurier`) | zaktualizować stan punktu na miejscu jednym dotknięciem („agregat: 40% paliwa”); przenieść zgłoszenia między telefonami kodami QR, bez żadnej sieci |
 | Sztab | **Sztab** (`#sztab`) | zobaczyć incydenty po deduplikacji, posortowane według priorytetu, z wiarygodnością 0–100 i rozpiską „dlaczego”; wysłać ekipę i zmieniać status |
 
