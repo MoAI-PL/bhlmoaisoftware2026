@@ -7,7 +7,7 @@ import { openDb } from './db';
 const setup = () => buildApp(openDb(':memory:'));
 
 let n = 0;
-/** Zdarzenie testowe; hlc podajemy jako czas ms, reszta znacznika jest stała. */
+// hlc podajemy jako czas w ms, reszta znacznika jest stała
 function ev(ms: number, fields: Record<string, unknown>, extra: Partial<SyncEvent> = {}): SyncEvent {
   n += 1;
   return {
@@ -49,7 +49,7 @@ test('to samo zdarzenie wysłane dwa razy nie dubluje się (idempotencja)', asyn
   const app = await setup();
   const e = ev(1000, { status: 'available' });
   await push(app, [e]);
-  const again = await push(app, [e]); // np. ta sama paczka przyszła przez QR i przez internet
+  const again = await push(app, [e]); // ta sama paczka przez QR i przez sieć
   assert.deepEqual(again.body.accepted, [e.id]);
   assert.equal(again.body.cursor, 1);
   assert.equal((await pull(app, 'since=0')).body.events.length, 1);
@@ -73,7 +73,7 @@ test('pull zwraca tylko deltę od kursora i stronicuje', async () => {
 
 test('stan na serwerze: LWW per pole, niezależnie od kolejności przyjścia', async () => {
   const app = await setup();
-  // Nowsza zmiana statusu przychodzi PRZED starszą (np. telefon B był offline).
+  // nowsza zmiana statusu dociera przed starszą
   await push(app, [
     ev(3000, { status: 'limited' }),
     ev(1000, { status: 'available', level: 90 }),

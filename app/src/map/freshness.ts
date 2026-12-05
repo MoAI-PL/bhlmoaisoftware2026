@@ -1,17 +1,13 @@
-// „Świeżość” danych punktu: jak dawno ktoś sprawdził go na miejscu (Resource.checkedAt).
-// Przy blackoucie stara informacja bywa groźniejsza niż brak informacji,
-// więc pokazujemy ją zawsze: w tekście i w wyglądzie pinezki.
+// Jak dawno ktoś sprawdził punkt na miejscu (Resource.checkedAt).
 
 export type FreshnessLevel = 'fresh' | 'aging' | 'stale';
 
-/** Progi w minutach: do 30 min świeże, do 2 h starzejące się, potem nieaktualne. */
 export const FRESH_MAX_MIN = 30;
 export const AGING_MAX_MIN = 120;
 
 export interface Freshness {
   level: FreshnessLevel;
   minutes: number;
-  /** np. „sprawdzone 12 min temu”, „sprawdzone 3 h temu” */
   label: string;
 }
 

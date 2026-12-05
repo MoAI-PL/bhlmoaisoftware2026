@@ -12,22 +12,16 @@ import { freshness } from './freshness';
 import { pinIcon } from './pinIcon';
 import './map.css';
 
-/** Obszar demo: Praga-Północ. */
+// obszar demo: Praga-Północ
 export const DEMO_CENTER: L.LatLngExpression = [52.2555, 21.0345];
 export const DEMO_ZOOM = 15;
 
 const CATEGORIES = Object.keys(RESOURCE_CATEGORY_LABEL) as ResourceCategory[];
 
 interface Props {
-  /** Zasoby do pokazania. Źródło danych (Dexie, T11) podaje je z zewnątrz. */
   resources: Resource[];
 }
 
-/**
- * Mapa zasobów (T15): pinezki wg kategorii, stan punktu i świeżość danych.
- * Dotknięcie pinezki pokazuje kartę ze szczegółami pod mapą.
- * Filtr kategorii: jedno dotknięcie „Woda” pokazuje tylko punkty z wodą.
- */
 export function ResourceMap({ resources }: Props) {
   const mapEl = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -37,7 +31,7 @@ export function ResourceMap({ resources }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const now = useNow(60_000);
 
-  // Mapa tworzona raz. Kafelki OSM; zapis offline obszaru demo to T16.
+  // kafelki offline: T16
   useEffect(() => {
     if (!mapEl.current || map.current) return;
     const m = L.map(mapEl.current, { zoomControl: true }).setView(DEMO_CENTER, DEMO_ZOOM);
@@ -59,8 +53,7 @@ export function ResourceMap({ resources }: Props) {
     [resources, filter],
   );
 
-  // Pinezki odtwarzamy przy każdej zmianie danych, filtra lub minuty (świeżość).
-  // Przy kilkudziesięciu punktach to tańsze i prostsze niż śledzenie pojedynczych zmian.
+  // Przy kilkudziesięciu punktach prościej przerysować wszystkie pinezki niż śledzić zmiany.
   useEffect(() => {
     const group = layer.current;
     if (!group) return;
@@ -144,7 +137,7 @@ function ResourceCard({ resource: r, now, onClose }: { resource: Resource; now: 
       <p className={`res-card__fresh res-card__fresh--${fr.level}`}>
         <Icon name="clock" />
         {fr.label}
-        {fr.level === 'stale' && ' — dane mogą być nieaktualne'}
+        {fr.level === 'stale' && '. Dane mogą być nieaktualne'}
       </p>
 
       {r.note && <p>{r.note}</p>}
@@ -156,7 +149,7 @@ function ResourceCard({ resource: r, now, onClose }: { resource: Resource; now: 
   );
 }
 
-/** Aktualny czas odświeżany co `intervalMs` — żeby „sprawdzone X min temu” samo się zmieniało. */
+// odświeża „sprawdzone X min temu” bez przeładowania
 function useNow(intervalMs: number): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {

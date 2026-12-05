@@ -1,8 +1,5 @@
-// Wygląd pinezki zasobu na mapie Leaflet.
-// Kolor nigdy nie jest jedynym nośnikiem informacji (design system T05):
-// - ikona w środku = kategoria (woda, agregat, apteka…),
-// - kolor tła + symbol w rogu = stan (✓ działa, ! ograniczone, ✕ nie działa, ? brak danych),
-// - przerywana, przygaszona obwódka = dane nieaktualne (świeżość).
+// Pinezka zasobu: ikona = kategoria, kolor + symbol w rogu = stan,
+// przygaszona przerywana obwódka = stare dane. Kolor nigdy nie występuje sam.
 import L from 'leaflet';
 import {
   BatteryCharging,
@@ -26,7 +23,7 @@ import {
 } from '@moai/shared';
 import type { FreshnessLevel } from './freshness';
 
-// Ikony z pakietu `lucide` (wersja bez Reacta) jako dane SVG — Leaflet potrzebuje HTML-a, nie komponentu.
+// Leaflet potrzebuje HTML-a, więc bierzemy ikony z `lucide` (bez Reacta).
 const PIN_ICONS: Partial<Record<IconName, IconNode>> = {
   droplet: Droplet,
   zap: Zap,
@@ -40,6 +37,8 @@ const PIN_ICONS: Partial<Record<IconName, IconNode>> = {
   'circle-x': CircleX,
   'circle-help': CircleHelp,
 };
+
+export const PIN_SIZE = 48;
 
 function svg(name: IconName, cls: string): string {
   const node = PIN_ICONS[name] ?? CircleHelp;
@@ -59,18 +58,16 @@ function svg(name: IconName, cls: string): string {
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-export const PIN_SIZE = 48;
-
 export function pinIcon(r: Resource, fresh: FreshnessLevel, selected: boolean): L.DivIcon {
   const cat = RESOURCE_CATEGORY_LABEL[r.category];
   const st = RESOURCE_STATUS_LABEL[r.status];
-  const classes = ['res-pin', `res-pin--${st.variant}`, `res-pin--${fresh}`, selected ? 'res-pin--selected' : '']
+  const classes = ['res-pin', `res-pin--${st.variant}`, `res-pin--${fresh}`, selected && 'res-pin--selected']
     .filter(Boolean)
     .join(' ');
   const label = escapeHtml(`${cat.label}: ${r.name}. ${st.label}`);
 
   return L.divIcon({
-    className: 'res-pin-wrap', // bez domyślnego białego kwadratu Leafleta
+    className: 'res-pin-wrap',
     iconSize: [PIN_SIZE, PIN_SIZE],
     iconAnchor: [PIN_SIZE / 2, PIN_SIZE / 2],
     html:

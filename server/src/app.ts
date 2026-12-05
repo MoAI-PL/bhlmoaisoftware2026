@@ -12,11 +12,11 @@ import {
   readState,
 } from './sync';
 
-/** Buduje serwer bez uruchamiania nasłuchu — dzięki temu testy mogą go wołać bezpośrednio. */
+// Osobno od index.ts, żeby testy mogły wołać serwer bez nasłuchu na porcie.
 export async function buildApp(db: DatabaseSync, opts: { logger?: boolean } = {}) {
   const app = Fastify({ logger: opts.logger ?? false });
 
-  // Front w trybie dev idzie przez proxy Vite, ale po deployu (T40/T41) to osobne domeny.
+  // Po deployu front i API są na różnych domenach.
   await app.register(cors, { origin: true });
 
   app.get('/health', async (): Promise<HealthResponse> => ({
@@ -24,7 +24,6 @@ export async function buildApp(db: DatabaseSync, opts: { logger?: boolean } = {}
     serverTime: Date.now(),
   }));
 
-  // Wysyłka outboxa z urządzenia.
   app.post<{ Body: PushRequest }>('/sync/push', async (req, reply): Promise<PushResponse | void> => {
     const events = req.body?.events;
     if (!Array.isArray(events)) {
@@ -36,7 +35,6 @@ export async function buildApp(db: DatabaseSync, opts: { logger?: boolean } = {}
     return pushEvents(db, events);
   });
 
-  // Pobranie delty: wszystko, czego klient jeszcze nie ma (seq > since).
   app.get<{ Querystring: { since?: string; limit?: string } }>(
     '/sync/pull',
     async (req, reply): Promise<PullResponse | void> => {
@@ -49,7 +47,6 @@ export async function buildApp(db: DatabaseSync, opts: { logger?: boolean } = {}
     },
   );
 
-  // Podgląd stanu po LWW (debug, reset demo, pierwszy start sztabu).
   app.get('/state', async () => ({ cursor: currentCursor(db), ...readState(db) }));
 
   return app;

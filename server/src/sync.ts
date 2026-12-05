@@ -10,7 +10,6 @@ import type {
 
 const ENTITIES: EntityName[] = ['resource', 'report', 'vote', 'incident', 'team'];
 const CHANNELS: Channel[] = ['online', 'qr', 'sms'];
-/** "<13 cyfr ms>-<4 cyfry hex>-<deviceId>", patrz docs/data-model.md §3 */
 const HLC_RE = /^\d{13}-[0-9a-f]{4}-.+$/;
 
 export const MAX_PUSH_EVENTS = 500;
@@ -21,7 +20,7 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
 
-/** Zwraca powód odrzucenia albo null, gdy zdarzenie jest poprawne. */
+/** Zwraca powód odrzucenia albo null, jeśli zdarzenie jest poprawne. */
 export function validateEvent(e: unknown): string | null {
   if (!isObject(e)) return 'zdarzenie nie jest obiektem';
   if (!isText(e.id)) return 'brak id';
@@ -36,13 +35,8 @@ export function validateEvent(e: unknown): string | null {
   return null;
 }
 
-/**
- * Zapisuje paczkę zdarzeń. Każde zdarzenie:
- * 1. przechodzi walidację (złe trafiają do `rejected`, reszta paczki idzie dalej),
- * 2. jest dopisywane do dziennika; znane `id` jest pomijane (idempotencja),
- * 3. nowe zdarzenie aktualizuje tabelę `state` regułą LWW per pole.
- * Całość w jednej transakcji: albo zapisze się cała paczka, albo nic.
- */
+// Cała paczka w jednej transakcji. Błędne zdarzenia trafiają do rejected,
+// a znane id są potwierdzane bez ponownego zapisu (idempotencja).
 export function pushEvents(db: DatabaseSync, events: unknown[]): PushResponse {
   const accepted: string[] = [];
   const rejected: { id: string; reason: string }[] = [];
@@ -63,8 +57,7 @@ export function pushEvents(db: DatabaseSync, events: unknown[]): PushResponse {
         continue;
       }
       const e = raw as SyncEvent;
-      // Kanał ustawia odbiorca: zdarzenie przyniesione przez QR i dopiero potem
-      // wysłane przez internet zachowuje "qr". Brak kanału = przyszło przez sieć.
+      // Zdarzenie przyniesione kodem QR i wysłane później przez sieć zostaje "qr".
       const channel: Channel = e.channel ?? 'online';
 
       const res = insert.run(
@@ -73,7 +66,6 @@ export function pushEvents(db: DatabaseSync, events: unknown[]): PushResponse {
         e.base ? JSON.stringify(e.base) : null,
         e.deviceId, channel, Date.now(),
       );
-      // changes === 0 → to id już było w dzienniku; potwierdzamy, ale nie stosujemy drugi raz.
       if (res.changes > 0) applyToState(db, e);
       accepted.push(e.id);
     }
@@ -86,12 +78,8 @@ export function pushEvents(db: DatabaseSync, events: unknown[]): PushResponse {
   return { accepted, rejected, cursor: currentCursor(db) };
 }
 
-/**
- * LWW per pole: pole przyjmuje wartość ze zdarzenia tylko wtedy, gdy HLC
- * zdarzenia jest większy niż HLC ostatniej zmiany tego pola. Znaczniki HLC
- * są tak zbudowane, że wystarczy zwykłe porównanie napisów.
- * Dzięki temu kolejność przyjścia zdarzeń nie ma znaczenia — wynik jest ten sam.
- */
+// LWW per pole: pole przyjmuje nową wartość tylko przy większym HLC.
+// Kolejność, w jakiej zdarzenia dotrą, nie zmienia wyniku.
 function applyToState(db: DatabaseSync, e: SyncEvent): void {
   const row = db
     .prepare('SELECT data, field_hlc FROM state WHERE entity = ? AND entity_id = ?')
@@ -114,9 +102,8 @@ function applyToState(db: DatabaseSync, e: SyncEvent): void {
   `).run(e.entity, e.entityId, JSON.stringify(data), JSON.stringify(fieldHlc));
 }
 
-/** Zdarzenia z `seq > since`, najstarsze najpierw. */
 export function pullEvents(db: DatabaseSync, since: number, limit: number): PullResponse {
-  // Pobieramy o jedno więcej, żeby wiedzieć, czy jest następna strona.
+  // limit + 1, żeby wiedzieć, czy jest następna strona
   const rows = db
     .prepare('SELECT * FROM events WHERE seq > ? ORDER BY seq LIMIT ?')
     .all(since, limit + 1) as unknown as EventRow[];
@@ -127,7 +114,6 @@ export function pullEvents(db: DatabaseSync, since: number, limit: number): Pull
   return { events, cursor, hasMore };
 }
 
-/** Aktualny stan wszystkich encji (po LWW), pogrupowany wg typu. */
 export function readState(db: DatabaseSync): Record<string, unknown[]> {
   const rows = db
     .prepare('SELECT entity, entity_id, data FROM state ORDER BY entity, entity_id')
