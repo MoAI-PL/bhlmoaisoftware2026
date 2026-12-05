@@ -1,24 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
-import QRCode from 'qrcode';
-import { encodePacket, formatBytes, plural, REPORTS, type SyncEvent } from '@moai/shared';
+import { useEffect, useState } from 'react';
+import { formatBytes, plural, REPORTS, type EncodedPacket } from '@moai/shared';
+import { qrDataUrl } from './QrImage';
 
 // Kody zmieniają się co 300 ms; skaner na drugim telefonie łapie je w dowolnej kolejności.
 const FRAME_MS = 300;
 
 interface Props {
-  events: SyncEvent[];
+  packet: EncodedPacket;
+  count: number;
 }
 
-export function QrSender({ events }: Props) {
-  const packet = useMemo(() => encodePacket(events), [events]);
+export function QrSender({ packet, count }: Props) {
   const [images, setImages] = useState<string[]>([]);
   const [frame, setFrame] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all(
-      packet.frames.map((text) => QRCode.toDataURL(text, { errorCorrectionLevel: 'M', margin: 4, width: 640 })),
-    ).then((urls) => {
+    Promise.all(packet.frames.map(qrDataUrl)).then((urls) => {
       if (!cancelled) setImages(urls);
     });
     return () => {
@@ -35,13 +33,13 @@ export function QrSender({ events }: Props) {
   if (images.length === 0) return <p>Przygotowuję kody…</p>;
 
   return (
-    <div className="stack courier-sender">
+    <div className="stack">
       <img className="courier-qr" src={images[frame]} alt={`Kod ${frame + 1} z ${images.length}`} />
       <p className="courier-counter">
         Kod {frame + 1} / {images.length}
       </p>
       <p>
-        <strong>{plural(events.length, REPORTS)}</strong> w {plural(images.length, ['kodzie', 'kodach', 'kodach'])}:{' '}
+        <strong>{plural(count, REPORTS)}</strong> w {plural(images.length, ['kodzie', 'kodach', 'kodach'])}:{' '}
         <strong>{formatBytes(packet.bytes)}</strong>{' '}
         <span className="muted">(bez kompresji {formatBytes(packet.jsonBytes)})</span>
       </p>

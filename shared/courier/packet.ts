@@ -82,14 +82,14 @@ export class FrameCollector {
   }
 
   /** Składa paczkę. Rzuca błąd, gdy brakuje kawałków albo dane są uszkodzone. */
-  result(): { events: SyncEvent[]; bytes: number } {
+  result(): { id: string; events: SyncEvent[]; bytes: number } {
     if (!this.done) throw new Error('Paczka niekompletna');
     let text = '';
     for (let i = 0; i < this.total; i++) text += this.chunks.get(i);
     const packed = fromBase64Url(text);
     const data = decode(inflateSync(packed));
     if (!Array.isArray(data) || !data.every(isSyncEvent)) throw new Error('Nieprawidłowe dane w paczce');
-    return { events: data, bytes: packed.length };
+    return { id: this.id!, events: data, bytes: packed.length };
   }
 }
 
@@ -115,4 +115,27 @@ function toBase64Url(bytes: Uint8Array): string {
 function fromBase64Url(text: string): Uint8Array {
   const bin = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+// Potwierdzenie doręczenia: odbiorca pokazuje jeden mały kod, kurier go skanuje
+// i wie, że paczka dotarła, mimo że żaden z telefonów nie ma sieci.
+//   CTR1|<id paczki>|<liczba zdarzeń>|<nazwa odbiorcy>
+const RECEIPT_PREFIX = 'CTR1';
+
+export interface Receipt {
+  packetId: string;
+  count: number;
+  receiver: string;
+}
+
+export function encodeReceipt(r: Receipt): string {
+  return [RECEIPT_PREFIX, r.packetId, r.count, r.receiver.replace(/\|/g, ' ')].join('|');
+}
+
+export function parseReceipt(text: string): Receipt | null {
+  const parts = text.split('|');
+  if (parts.length !== 4 || parts[0] !== RECEIPT_PREFIX) return null;
+  const count = Number(parts[2]);
+  if (!Number.isInteger(count) || count < 0) return null;
+  return { packetId: parts[1], count, receiver: parts[3] };
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { SyncEvent } from '../types';
-import { encodePacket, FrameCollector } from './packet';
+import { encodePacket, encodeReceipt, FrameCollector, parseReceipt } from './packet';
 
 function reportEvent(n: number): SyncEvent {
   return {
@@ -38,6 +38,7 @@ test('paczka przechodzi przez kody QR bez zmian', () => {
 
   assert.ok(collector.done);
   assert.deepEqual(collector.result().events, events);
+  assert.equal(collector.result().id, packet.id);
 });
 
 test('kompresja zmniejsza rozmiar względem JSON', () => {
@@ -82,4 +83,15 @@ test('kod z nowej paczki zaczyna zbieranie od nowa', () => {
   for (const frame of second.frames) collector.add(frame);
 
   assert.deepEqual(collector.result().events, events.slice(2));
+});
+
+test('potwierdzenie doręczenia przechodzi w obie strony', () => {
+  const receipt = { packetId: 'abc123', count: 5, receiver: 'Sztab Praga' };
+  assert.deepEqual(parseReceipt(encodeReceipt(receipt)), receipt);
+});
+
+test('kod paczki nie jest brany za potwierdzenie', () => {
+  const { frames } = encodePacket(events);
+  assert.equal(parseReceipt(frames[0]), null);
+  assert.equal(parseReceipt('CTR1|abc|dużo|Sztab'), null);
 });
