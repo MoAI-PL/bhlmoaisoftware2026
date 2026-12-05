@@ -45,14 +45,16 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519) | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | do wzięcia | | | |
 | O18 | P0 | README: problem, rozwiązanie, architektura, technologie i licencje, link do symulatora, instalacja | O10, O12 | `README.md` | gotowe | Kamila | 22:25 | 22:26 |
 | O19 | P0 | Prezentacja: treść slajdów, scenka co do minuty, odpowiedzi na pytania jury | O13, O18 | `docs/prezentacja.md` | gotowe | Kamila | 00:27 | 00:28 |
-| O20 | P0 | Nagranie wideo scenki (plan awaryjny) i code freeze 11:30 | O13 | – | do wzięcia | Łukasz (nagrywanie i montaż), grają wszyscy | | |
+| O20 | P0 | Nagranie wideo scenki (plan awaryjny) i code freeze 11:30 (później, po pracy w apce) | O21, O22, O24, O28 | – | zablokowane | | | |
 | O21 | P1 | Za dużo wymian: przy 3 telefonach licznik „Wymiany” doszedł do 2958 w ok. 20 min; sprawdzić pętlę digest → batch między telefonami i wymieniać tylko, gdy są nowe wpisy | O13 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift`, `GattSyncManager.swift` | do wzięcia | Zuzanna | | |
 | O22 | P1 | Porządek w Bliskich: ta sama osoba dodana drugi raz (QR albo token) nie robi duplikatu, wpisy z wygasłym tokenem ratownika znikają same | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift` | do wzięcia | Kamila | | |
 | O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | do wzięcia | Kamila | | |
 | O24 | P1 | Ekran powitalny przy pierwszym uruchomieniu: imię, które zobaczą bliscy, i „jak to działa” w 3 krokach | O13 | `ios/Odnalezieni/Views/OnboardingView.swift`, jedna linia w `ios/Odnalezieni/ContentView.swift` (zgoda Kamili jest) | do wzięcia | Łukasz | | |
-| O25 | P1 | Symulator pod pokaz: start od razu ze 150 osobami, duże liczby czytelne z końca sali, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | do wzięcia | Łukasz | | |
-| O26 | P0 | Slajdy graficznie (ok. 8, ciemne tło, duży tekst) na podstawie `docs/prezentacja.md`, wideo z O20 wklejone na slajd scenki, eksport do PDF i PPTX | O19 | poza repo (Canva albo PowerPoint) | do wzięcia | Zuzanna | | |
-| O27 | P0 | Próba generalna 5 min z zegarkiem i sprawdzenie zasięgu Bluetooth w sali (ok. 10:30), potem mail z prezentacją do 11:45 (wysyła człowiek) | O20, O26 | – | zablokowane | wszyscy | | |
+| O25 | P1 | Symulator: start od razu ze 150 osobami, duże liczby czytelne z daleka, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | do wzięcia | Zuzanna | | |
+| O26 | P0 | Slajdy graficznie na podstawie `docs/prezentacja.md` (później, po pracy w apce) | O19, O20 | poza repo | zablokowane | | | |
+| O27 | P0 | Próba generalna i mail z prezentacją do 11:45 (później, po pracy w apce) | O20, O26 | – | zablokowane | | | |
+| O28 | P1 | Bliscy: przy osobie odległość i kierunek od Ciebie (np. „ok. 120 m na północny wschód”), liczone z GPS bez internetu | O13 | `ios/Odnalezieni/Views/FollowedView.swift` | do wzięcia | Łukasz | | |
+| O29 | P1 | Mapa: przycisk „pokaż mnie i bliskich” (wyśrodkowanie), w trybie demo anonimowe ślady domyślnie ukryte, żeby czerwona pinezka była od razu widoczna | O13 | `ios/Odnalezieni/Views/SightingMapView.swift` | do wzięcia | Kamila | | |
 
 ## Kiedy zadanie jest gotowe
 
@@ -85,3 +87,5 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O25 | symulator na Pages startuje gotowy do pokazu, liczby widać z 5 m |
 | O26 | PDF i PPTX gotowe, wideo działa na slajdzie |
 | O27 | całość mieści się w 5 min, mail wysłany |
+| O28 | przy bliskim widać odległość i kierunek od mojego telefonu, działa w trybie samolotowym |
+| O29 | po wejściu w Mapę od razu widać bliskich, przycisk wraca do nich po przesunięciu mapy |
