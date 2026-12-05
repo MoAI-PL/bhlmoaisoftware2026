@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import basicSsl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // /api/health -> http://localhost:3000/health
@@ -10,11 +11,14 @@ const apiProxy = {
   },
 };
 
-export default defineConfig({
+// Plan B (`--mode lan`): front i serwer z laptopa, telefony w tym samym hotspocie.
+// Kamera i service worker wymagają HTTPS, więc stawiamy certyfikat samopodpisany.
+export default defineConfig(({ mode }) => ({
   // GitHub Pages publikuje pod /<nazwa repo>/, lokalnie aplikacja jest pod /
   base: process.env.BASE_PATH ?? '/',
   plugins: [
     react(),
+    mode === 'lan' && basicSsl(),
     // Service worker trzyma aplikację w cache, więc po pierwszym wejściu startuje bez sieci
     VitePWA({
       registerType: 'autoUpdate',
@@ -55,4 +59,4 @@ export default defineConfig({
     host: true,
     proxy: apiProxy,
   },
-});
+}));

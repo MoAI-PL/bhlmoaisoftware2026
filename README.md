@@ -35,6 +35,7 @@ npm run dev
 | `npm run dev` | front + serwer jednocześnie |
 | `npm run dev:app` / `npm run dev:server` | tylko jedna część |
 | `npm run build` | build frontu do `app/dist` |
+| `npm run demo:lan` | plan B: front (HTTPS, port 4443) i serwer z laptopa dla telefonów w tej samej sieci |
 | `npm run start` | serwer bez trybu watch |
 | `npm run lint` | ESLint dla całego repo |
 | `npm run typecheck` | sprawdzenie typów TypeScript we wszystkich częściach |
@@ -88,4 +89,23 @@ Konfiguracja jest w [render.yaml](render.yaml): darmowy plan, region Frankfurt, 
 2. Serwer działa pod adresem **https://cyfrowa-tarcza-api.onrender.com** (sprawdzenie: `/health`).
 3. Front dostaje ten adres w zmiennej `VITE_API_URL` (przykład w `app/.env.example`).
 
-Darmowy Render usypia serwer po ok. 15 min bez ruchu, a pierwsze zapytanie budzi go przez ok. minutę. Przy restarcie baza startuje pusta, więc przed pokazem trzeba go obudzić i wgrać dane demo.
+Darmowy Render usypia serwer po ok. 15 min bez ruchu, a pierwsze zapytanie budzi go przez ok. minutę. Dysk nie jest trwały: każde uśpienie i każdy deploy kasuje bazę SQLite, dlatego potrzebny jest „Reset demo” (T42).
+
+**Budzik:** workflow [keep-awake.yml](.github/workflows/keep-awake.yml) co 5 min woła `/health`. Harmonogram GitHuba potrafi się spóźnić, więc 10 min przed pokazem ktoś i tak otwiera ręcznie https://cyfrowa-tarcza-api.onrender.com/health.
+
+## Plan B: demo bez internetu na sali
+
+Front i serwer z laptopa, telefony w hotspocie laptopa (albo laptop w hotspocie telefonu).
+
+```bash
+npm run demo:lan
+```
+
+1. Laptop pokaże adres `Network`, np. `https://172.20.10.2:4443`. Ten adres otwieramy na telefonach.
+2. Certyfikat jest samopodpisany, więc przy pierwszym wejściu trzeba raz zaakceptować ostrzeżenie przeglądarki („Zaawansowane → Przejdź do strony”).
+3. Front woła serwer przez `/api` z tego samego adresu, więc nie ma problemu mieszanej treści (HTTPS → HTTP) ani blokady adresów lokalnych.
+
+Dlaczego HTTPS: kamera do kurierskich kodów QR i service worker działają tylko w bezpiecznym kontekście. Przy certyfikacie samopodpisanym Chrome może nie zarejestrować service workera, więc w planie B aplikacja działa, dopóki telefon widzi laptopa. Kurier QR nie potrzebuje serwera ani sieci, więc ta część demo działa w każdym scenariuszu.
+
+**Przećwiczyć wcześniej**, nie na scenie: uruchomić `demo:lan`, wejść z obu telefonów, zaakceptować certyfikat, zrobić zgłoszenie i zobaczyć je w `#sztab` na drugim urządzeniu.
+
