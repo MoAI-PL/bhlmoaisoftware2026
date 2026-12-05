@@ -1,53 +1,32 @@
-# Zależności
+# zależności i wyniki budowania
 node_modules/
-.pnpm-store/
-__pycache__/
-.venv/
-venv/
-
-# Wyniki budowania
 dist/
 build/
-.next/
 coverage/
+*.tsbuildinfo
 
-# Zmienne środowiskowe
-.env
-.env.*
-!.env.example
-
-# Lokalne bazy danych
-*.sqlite
-*.sqlite3
-*.sqlite-wal
-*.sqlite-shm
-*.db
-
-# Logi
-*.log
-npm-debug.log*
-
-# System i edytory
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-
-# Lokalne narzędzia i notatki
-CLAUDE.md
-.claude/
-AGENTS.md
-.cursor/
-.cursorrules
-.github/copilot-instructions.md
-*.prompt.md
-MASTER_PROMPT*.md
-master_prompt*.md
-.aider*
-notes/
-
-# Projekt Xcode generuje XcodeGen z ios/project.yml
+# iOS (projekt generuje XcodeGen)
 ios/*.xcodeproj/
 ios/build/
-Payload/
+DerivedData/
 *.ipa
+Payload/
+
+# serwer
+*.db
+*.sqlite
+.env
+.env.local
+
+# system i edytory
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# notatki narzędziowe
+MASTER_PROMPT*.md
+master_prompt*.md
+CLAUDE.md
+.claude/
