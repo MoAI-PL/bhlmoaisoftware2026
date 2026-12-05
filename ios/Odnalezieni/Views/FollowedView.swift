@@ -35,6 +35,7 @@ struct FollowedView: View {
                                 person: person,
                                 sighting: coordinator.latestSighting(for: person),
                                 now: now,
+                                me: coordinator.location.currentFix,
                                 onShare: { shareFor = person },
                                 onRemove: { removeCandidate = person }
                             )
@@ -119,6 +120,7 @@ private struct PersonRow: View {
     let person: FollowedPerson
     let sighting: Sighting?
     let now: Int
+    let me: LocationFix
     let onShare: () -> Void
     let onRemove: () -> Void
 
@@ -161,9 +163,7 @@ private struct PersonRow: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if let s = sighting, s.hasLocation {
-                Text(String(format: "%.5f, %.5f (±%.0f m)", s.lat, s.lon, s.accuracyM))
-                    .font(.footnote.monospaced())
-                    .foregroundStyle(.secondary)
+                RelativePositionView(me: me, sighting: s)
             }
 
             HStack {
@@ -179,5 +179,103 @@ private struct PersonRow: View {
             }
         }
         .padding(.vertical, 6)
+    }
+}
+
+// Odległość i kierunek od mojego telefonu do miejsca, w którym ktoś zapisał ślad.
+// Liczone tylko z GPS, więc działa w trybie samolotowym.
+private struct RelativePositionView: View {
+    let me: LocationFix
+    let sighting: Sighting
+
+    var body: some View {
+        if me.accuracyM < 0 {
+            Label("Czekam na Twoją pozycję GPS, żeby pokazać kierunek", systemImage: "location.slash")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        } else {
+            let target = LocationFix(lat: sighting.lat, lon: sighting.lon, accuracyM: sighting.accuracyM)
+            let meters = Geo.distance(from: me, to: target)
+            let bearing = Geo.bearing(from: me, to: target)
+            // błąd obu GPS-ów plus to, jak daleko od przechodnia była osoba
+            let uncertainty = me.accuracyM + sighting.accuracyM + sighting.distanceMeters
+
+            HStack(spacing: 12) {
+                if meters > uncertainty {
+                    Image(systemName: "location.north.fill")
+                        .font(.system(size: 26, weight: .bold))
+                        .rotationEffect(.degrees(bearing))
+                        .foregroundStyle(.orange)
+                        .frame(width: 34, height: 34)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(Geo.distanceText(meters)) \(Geo.directionText(bearing))")
+                            .font(.title3.weight(.semibold))
+                        Text("od Ciebie, strzałka względem północy, ±\(Int(uncertainty.rounded())) m")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } else {
+                    Image(systemName: "figure.wave")
+                        .font(.system(size: 26, weight: .bold))
+                        .foregroundStyle(.green)
+                        .frame(width: 34, height: 34)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Tuż obok Ciebie")
+                            .font(.title3.weight(.semibold))
+                        Text("w granicach dokładności GPS (±\(Int(uncertainty.rounded())) m)")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+enum Geo {
+    private static let earthRadius = 6_371_000.0
+
+    // haversine
+    static func distance(from a: LocationFix, to b: LocationFix) -> Double {
+        let lat1 = a.lat * .pi / 180
+        let lat2 = b.lat * .pi / 180
+        let dLat = lat2 - lat1
+        let dLon = (b.lon - a.lon) * .pi / 180
+        let h = sin(dLat / 2) * sin(dLat / 2) + cos(lat1) * cos(lat2) * sin(dLon / 2) * sin(dLon / 2)
+        return 2 * earthRadius * asin(min(1, sqrt(h)))
+    }
+
+    // azymut w stopniach: 0 = północ, 90 = wschód
+    static func bearing(from a: LocationFix, to b: LocationFix) -> Double {
+        let lat1 = a.lat * .pi / 180
+        let lat2 = b.lat * .pi / 180
+        let dLon = (b.lon - a.lon) * .pi / 180
+        let y = sin(dLon) * cos(lat2)
+        let x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon)
+        let degrees = atan2(y, x) * 180 / .pi
+        return (degrees + 360).truncatingRemainder(dividingBy: 360)
+    }
+
+    static func directionText(_ bearing: Double) -> String {
+        let names = [
+            "na północ", "na północny wschód", "na wschód", "na południowy wschód",
+            "na południe", "na południowy zachód", "na zachód", "na północny zachód",
+        ]
+        let index = Int((bearing / 45).rounded()) % names.count
+        return names[index]
+    }
+
+    // „ok. 40 m”, „ok. 350 m”, „ok. 1,2 km”
+    static func distanceText(_ meters: Double) -> String {
+        if meters < 100 { return "ok. \(max(5, Int((meters / 5).rounded()) * 5)) m" }
+        if meters < 1000 { return "ok. \(Int((meters / 10).rounded()) * 10) m" }
+        let km = (meters / 100).rounded() / 10
+        return "ok. " + String(format: "%.1f", km).replacingOccurrences(of: ".", with: ",") + " km"
     }
 }
