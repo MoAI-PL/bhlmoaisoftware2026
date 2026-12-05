@@ -54,7 +54,7 @@
 |---|---|---|---|---|---|---|---|
 | T01 | P0 | Wybór pomysłu, nazwy projektu, scenariusza demo (15 min, cała trójka) | – | ✅ | Kamila, Zuzia, Łukasz | 12:30 | 12:47 |
 | T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Moai Software]` | – | 🟡 | Kamila | 12:47 | |
-| T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | 🟡 | Kamila | 12:49 | |
+| T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | ✅ | Kamila | 12:49 | 12:55 |
 | T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | ✅ | Zuzia | 12:50 | 12:52 |
 | T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | 🟡 | Zuzia | 12:54 | |
 | T06 | P1 | Dane seed scenariusza: dzielnica Warszawy, ~30 punktów (woda, agregaty, apteki, schrony, szpitale), ekipy, 20 zgłoszeń (w tym duplikaty i fałszywki) | T04 | 🟢 | | | |
@@ -63,9 +63,9 @@
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | ⛔ | | | |
-| T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | ⛔ | | | |
-| T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | ⛔ | | | |
+| T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | 🟢 | | | |
+| T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | 🟢 | | | |
+| T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | 🟢 | | | |
 | T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | ⛔ | | | |
 | T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | ⛔ | | | |
 | T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | ⛔ | | | |
@@ -107,7 +107,7 @@
 | T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | ⛔ | | | |
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | ⛔ | | | |
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | ⛔ | | | |
-| T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | ⛔ | | | |
+| T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | 🟢 | | | |
 | T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | ⛔ | | | |
 | T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | 🟢 | | | |
 | T49 | P0 | Nagranie wideo demo (1:30–2:00) jako plan B, gdyby demo na żywo padło | T43 | ⛔ | | | |

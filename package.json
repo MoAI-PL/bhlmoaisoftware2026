@@ -1,0 +1,31 @@
+{
+  "name": "bhlmoaisoftware2026",
+  "private": true,
+  "description": "Offline-first system koordynacji kryzysowej — BEST Hacking League 2026, drużyna Moai Software",
+  "type": "module",
+  "workspaces": [
+    "app",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n app,server -c cyan,magenta \"npm run dev -w app\" \"npm run dev -w server\"",
+    "dev:app": "npm run dev -w app",
+    "dev:server": "npm run dev -w server",
+    "build": "npm run build -w app",
+    "start": "npm run start -w server",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}
