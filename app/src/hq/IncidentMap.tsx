@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import L from 'leaflet';
-import { REPORT_CATEGORY_LABEL, type Id } from '@moai/shared';
+import { REPORT_CATEGORY_LABEL, type Id, type SilentCell } from '@moai/shared';
 import { escapeHtml, svgIcon } from '../map/pinIcon';
 import { useBaseMap } from '../map/useBaseMap';
 import type { ScoredIncident } from './useIncidents';
+import { silenceLabel } from './useSilence';
 
 const PIN = 48;
 
@@ -11,6 +12,7 @@ interface Props {
   items: ScoredIncident[];
   selectedId: Id | null;
   onSelect: (id: Id | null) => void;
+  silent: SilentCell[];
 }
 
 // Pinezka incydentu: kolor = grupa wagi, ikona = kategoria, liczba = ile zgłoszeń.
@@ -35,7 +37,7 @@ function incidentIcon({ incident, score }: ScoredIncident, selected: boolean): L
   });
 }
 
-export function IncidentMap({ items, selectedId, onSelect }: Props) {
+export function IncidentMap({ items, selectedId, onSelect, silent }: Props) {
   const { mapEl, map, layer } = useBaseMap(() => onSelect(null));
 
   useEffect(() => {
@@ -53,6 +55,21 @@ export function IncidentMap({ items, selectedId, onSelect }: Props) {
         .addTo(group);
     }
   }, [items, selectedId, onSelect, layer]);
+
+  // mapa ciszy: osobna warstwa pod pinezkami
+  useEffect(() => {
+    const m = map.current;
+    if (!m) return;
+    const group = L.layerGroup().addTo(m);
+    for (const cell of silent) {
+      L.rectangle(cell.bounds, { className: 'silence-cell' })
+        .bindTooltip(silenceLabel(cell))
+        .addTo(group);
+    }
+    return () => {
+      group.remove();
+    };
+  }, [silent, map]);
 
   // po wybraniu z listy przesuwamy mapę na incydent
   useEffect(() => {

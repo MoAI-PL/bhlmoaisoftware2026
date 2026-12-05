@@ -11,6 +11,7 @@
 | **Głos** (`Vote`) | `vote` | wolontariusz, mieszkaniec | Potwierdzenie albo zaprzeczenie zgłoszenia. Zasila wiarygodność. |
 | **Incydent** (`Incident`) | `incident` | sztab | Wynik deduplikacji: wiele zgłoszeń, jeden incydent. Ma status i przypisaną ekipę. |
 | **Ekipa** (`Team`) | `team` | sztab | Kto może pojechać: medyczna, straż, logistyka, wolontariusze. |
+| **Meldunek** (`Checkin`) | `checkin` | mieszkaniec | „Jestem bezpieczny”: ile osób i gdzie. Id = deviceId, więc nowy meldunek z telefonu nadpisuje stary. Z meldunków i zgłoszeń liczymy też mapę ciszy (`shared/incidents/silence.ts`). |
 
 Wiarygodność i priorytet (`IncidentScore`) **nie są przechowywane ani synchronizowane**. Liczymy je na bieżąco ze zgłoszeń i głosów, więc nie mogą się „rozjechać” między urządzeniami.
 

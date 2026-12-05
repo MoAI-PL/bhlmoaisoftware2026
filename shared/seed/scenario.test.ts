@@ -47,7 +47,7 @@ test('klaster A to duplikaty, a F leży poza promieniem', () => {
 
 test('zdarzenia seed mają stałe id i rosnący HLC', () => {
   const ev = seedEvents(NOW);
-  assert.equal(ev.length, s.resources.length + s.teams.length + s.reports.length + s.votes.length);
+  assert.equal(ev.length, s.resources.length + s.teams.length + s.reports.length + s.votes.length + s.checkins.length);
   assert.deepEqual(seedEvents(NOW + 5000).map((e) => e.id), ev.map((e) => e.id));
   for (let i = 1; i < ev.length; i++) assert.ok(ev[i].hlc > ev[i - 1].hlc);
   for (const e of ev) assert.match(e.hlc, /^\d{13}-[0-9a-f]{4}-.+$/);

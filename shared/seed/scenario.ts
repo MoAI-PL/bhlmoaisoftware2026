@@ -3,6 +3,7 @@
 // wyglądają tak samo przy każdym uruchomieniu. Opis scenariusza: docs/scenario.md
 import type {
   Channel,
+  Checkin,
   EntityName,
   Id,
   Report,
@@ -25,6 +26,7 @@ export interface Scenario {
   teams: Team[];
   reports: Report[];
   votes: Vote[];
+  checkins: Checkin[];
 }
 
 const MIN = 60_000;
@@ -186,7 +188,26 @@ export function seedScenario(now = Date.now()): Scenario {
     vote('j1', 'deny', 'vol-4', 2, [52.2489, 21.0452]),
   ];
 
-  return { resources, teams, reports, votes };
+  const checkin = (id: string, [lat, lng]: [number, number], people: number, minAgo: number): Checkin => ({
+    id: `dev-${id}`,
+    location: { lat, lng },
+    people,
+    createdAt: ago(minAgo),
+    channel: 'online',
+  });
+
+  // Kwartał przy Strzeleckiej meldował się 3 h temu, potem ucichł: to pokazuje mapa ciszy.
+  const checkins: Checkin[] = [
+    checkin('safe-1', [52.2558, 21.0360], 3, 12),
+    checkin('safe-2', [52.2605, 21.0375], 2, 25),
+    checkin('safe-3', [52.2520, 21.0405], 4, 40),
+    checkin('safe-4', [52.2510, 21.0335], 1, 8),
+    checkin('quiet-1', [52.2648, 21.0418], 2, 190),
+    checkin('quiet-2', [52.2652, 21.0424], 5, 175),
+    checkin('quiet-3', [52.2646, 21.0429], 1, 200),
+  ];
+
+  return { resources, teams, reports, votes, checkins };
 }
 
 /**
@@ -201,6 +222,7 @@ export function seedEvents(now = Date.now()): SyncEvent[] {
     ...s.teams.map((t) => ['team', t, 'online'] as [EntityName, Team, Channel]),
     ...s.reports.map((r) => ['report', r, r.channel] as [EntityName, Report, Channel]),
     ...s.votes.map((v) => ['vote', v, 'online'] as [EntityName, Vote, Channel]),
+    ...s.checkins.map((c) => ['checkin', c, c.channel] as [EntityName, Checkin, Channel]),
   ];
 
   return all.map(([entity, data, channel], i) => ({

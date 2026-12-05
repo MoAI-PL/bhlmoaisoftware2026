@@ -19,6 +19,7 @@ import { DispatchPanel } from './DispatchPanel';
 import { IncidentMap } from './IncidentMap';
 import { ResetDemoButton } from './ResetDemoButton';
 import { useIncidents, type ScoredIncident } from './useIncidents';
+import { silenceLabel, useSilence } from './useSilence';
 import './hq.css';
 
 type Filter = 'all' | Severity | 'suspicious';
@@ -42,6 +43,7 @@ export function HqScreen() {
   const teams = useEntities('team');
   const checkins = useEntities('checkin') ?? [];
   const safePeople = checkins.reduce((sum, c) => sum + c.people, 0);
+  const silent = useSilence();
   const [filter, setFilter] = useState<Filter>('all');
   const [selectedId, setSelectedId] = useState<Id | null>(null);
   const select = useCallback((id: Id | null) => setSelectedId(id), []);
@@ -74,6 +76,20 @@ export function HqScreen() {
             </>
           )}
         </p>
+        {silent.length > 0 && (
+          <div className="notice silence-notice" role="status">
+            <Icon name="wifi-off" />
+            <div>
+              <strong>Mapa ciszy: {plural(silent.length, 'obszar', 'obszary', 'obszarów')} bez sygnału od ponad 2 h.</strong>{' '}
+              Może tam nie być zasięgu. Wyślij kuriera albo ekipę.
+              <ul className="silence-notice__list">
+                {silent.slice(0, 3).map((cell) => (
+                  <li key={cell.key}>{silenceLabel(cell)}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
         <div className="chip-row" role="toolbar" aria-label="Filtr incydentów">
           {FILTERS.map((f) => (
             <button
@@ -103,7 +119,7 @@ export function HqScreen() {
         ))}
       </ol>
 
-      <IncidentMap items={visible} selectedId={selectedId} onSelect={select} />
+      <IncidentMap items={visible} selectedId={selectedId} onSelect={select} silent={silent} />
     </main>
   );
 }

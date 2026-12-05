@@ -4,7 +4,8 @@ Sobota, 17:00. Praga-Północ od trzech godzin jest bez prądu, sieć komórkowa
 
 Dane: [`shared/seed/scenario.ts`](../shared/seed/scenario.ts). Czasy są liczone wstecz od chwili uruchomienia, więc „świeżość” punktów i okna deduplikacji wyglądają tak samo przy każdym pokazie.
 
-- `seedScenario(now)` zwraca encje: 30 zasobów, 6 ekip, 20 zgłoszeń, 8 głosów.
+- `seedScenario(now)` zwraca encje: 30 zasobów, 6 ekip, 20 zgłoszeń, 8 głosów, 7 meldunków „jestem bezpieczny”.
+- Trzy meldunki z kwartału przy Strzeleckiej są sprzed ok. 3 h i od tego czasu stamtąd nic nie przyszło, więc sztab widzi tam jeden obszar na mapie ciszy.
 - `seedEvents(now)` zwraca te same dane jako zdarzenia `create` dla `/sync/push` albo bazy lokalnej. Id zdarzeń są stałe, więc ponowne wgranie niczego nie dubluje.
 
 ## Zasoby (30)

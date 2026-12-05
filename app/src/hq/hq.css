@@ -195,3 +195,17 @@
 .dispatch__actions {
   flex-wrap: wrap;
 }
+
+/* Mapa ciszy: kreskowany szary kwadrat, żeby nie mylił się z pinezkami incydentów. */
+.silence-cell {
+  stroke: var(--c-text);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  fill: var(--c-unknown);
+  fill-opacity: 0.35;
+}
+
+.silence-notice__list {
+  margin: var(--space-1) 0 0;
+  padding-left: 1.2em;
+}
