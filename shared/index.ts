@@ -6,3 +6,4 @@ export * from './hlc';
 export * from './seed/scenario';
 export * from './geo';
 export * from './incidents/dedup';
+export * from './incidents/credibility';

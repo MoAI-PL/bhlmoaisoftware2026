@@ -26,3 +26,44 @@ Słowa porównujemy bez wielkości liter i polskich znaków, pomijamy słowa kr�
 - status i ekipę z istniejącego incydentu, jeśli któreś zgłoszenie już do niego należało. Decyzje sztabu nie znikają, gdy dojdzie nowe zgłoszenie.
 
 **Wynik na danych scenariusza:** 20 zgłoszeń → 10 incydentów (szczegóły w [scenario.md](scenario.md)).
+
+## Wiarygodność i priorytet (T21)
+
+Kod: [`shared/incidents/credibility.ts`](../shared/incidents/credibility.ts). Wynik nie jest zapisywany ani synchronizowany, tylko liczony na bieżąco ze zgłoszeń i głosów, więc na każdym urządzeniu jest taki sam.
+
+### Wiarygodność 0–100
+
+Suma punktów, obcięta do 0–100. Każda linia trafia do rozpiski, którą widzi sztab.
+
+| Składnik | Punkty |
+|---|---|
+| Zgłoszenie od mieszkańca (punkt wyjścia) | +40 |
+| Każde kolejne niezależne źródło (inny telefon) | +15, razem maks. +45 |
+| Potwierdzenie wolontariusza z miejsca (≤ 300 m) / z daleka | +12 / +6, razem maks. +36 |
+| Zaprzeczenie z miejsca / z daleka | −15 / −8 |
+| Ten sam telefon zgłasza to samo kolejny raz | −5 za każde powtórzenie |
+| ≥ 30 poszkodowanych, jedno źródło, brak potwierdzeń | −10 |
+| Nadawca ma zaprzeczone zgłoszenie w innym incydencie | −10 |
+
+- Liczy się ostatni głos każdej osoby. Głos zgłaszającego na własne zgłoszenie jest pomijany.
+- **Podejrzane**, gdy wiarygodność < 35 albo zaprzeczeń jest więcej niż potwierdzeń.
+
+### Priorytet
+
+```
+priorytet = wiarygodność/100 × (20 × waga kategorii + 15 × min(osoby, 50)/50 + 10 jeśli są osoby narażone)
+```
+
+Waga kategorii: życie 4, zdrowie 3, infrastruktura 2, informacja 1. Waga dominuje, więc zagrożenie życia jednej osoby jest wyżej niż brak wody w całym bloku. Fałszywy alarm z wiarygodnością 0 spada na koniec listy.
+
+### Wynik na danych scenariusza
+
+| Incydent | Wiarygodność | Priorytet |
+|---|---|---|
+| B: tlen bez prądu, Stalowa | 94 | 85 |
+| A: brak wody, Ząbkowska | 100 | 79 |
+| E: brak prądu, pl. Hallera | 70 | 46 |
+| H: ludzie w windzie | 40 | 32 |
+| D: drzewo na Targowej | 67 | 27 |
+| C: „pożar” przy ZOO | 0, podejrzane | 0 |
+| J: „wybuch gazu” | 0, podejrzane | 0 |
