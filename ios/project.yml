@@ -1,0 +1,46 @@
+name: Odnalezieni
+
+options:
+  bundleIdPrefix: pl.moai
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+
+targets:
+  Odnalezieni:
+    type: application
+    platform: iOS
+    # nowe pliki .swift w tym katalogu dochodzą same, bez zmian tutaj
+    sources: [Odnalezieni]
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.moai.odnalezieni
+        PRODUCT_NAME: Odnalezieni
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        # bez osobnej biblioteki debug, żeby Sideloadly podpisał jeden plik wykonywalny
+        ENABLE_DEBUG_DYLIB: NO
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Odnalezieni
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        NSBluetoothAlwaysUsageDescription: Bluetooth nadaje anonimowy sygnał i wykrywa telefony w pobliżu, także bez internetu.
+        NSBluetoothPeripheralUsageDescription: Bluetooth nadaje anonimowy sygnał, po którym bliscy mogą Cię odnaleźć.
+        NSLocationWhenInUseUsageDescription: Pozycja trafia do anonimowego śladu, żeby rodzina wiedziała, gdzie widziano bliską osobę.
+        NSCameraUsageDescription: Aparat skanuje kody QR bliskich i tokeny ratowników.
+        NSLocalNetworkUsageDescription: Sieć lokalna służy do wymiany śladów z telefonami obok, bez internetu.
+        NSBonjourServices:
+          - _odnalezieni-msh._tcp
+          - _odnalezieni-msh._udp

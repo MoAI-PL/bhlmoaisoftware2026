@@ -1,0 +1,51 @@
+name: Budowanie iOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+  workflow_dispatch:
+
+# przy kilku pushach pod rząd budujemy tylko najnowszy
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalacja XcodeGen
+        run: brew install xcodegen
+
+      - name: Generowanie projektu
+        run: xcodegen generate
+
+      - name: Budowanie bez podpisu
+        run: |
+          xcodebuild -project Odnalezieni.xcodeproj -scheme Odnalezieni -sdk iphoneos -configuration Debug \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Pakowanie .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Debug-iphoneos/Odnalezieni.app Payload/Odnalezieni.app
+          zip -qry Odnalezieni-unsigned.ipa Payload
+          ls -lh Odnalezieni-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Odnalezieni-unsigned-ipa
+          path: ios/Odnalezieni-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
