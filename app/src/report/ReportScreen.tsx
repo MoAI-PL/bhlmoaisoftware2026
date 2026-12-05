@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   REPORT_CATEGORY_LABEL,
   REPORT_CATEGORY_ORDER,
+  MESSAGES,
   REPORT_NOTE_MAX,
   type GeoPoint,
   type Id,
@@ -171,7 +172,7 @@ function SentScreen({ eventId }: { eventId: Id }) {
       <h1>Zgłoszenie przyjęte</h1>
       <p className="notice" role="status" aria-live="polite">
         <Icon name={waiting ? 'clock' : 'circle-check'} />
-        {waiting ? 'Zapisane w telefonie. Wyślemy, gdy wróci zasięg.' : 'Wysłane do sztabu.'}
+        {waiting ? MESSAGES.savedOffline : MESSAGES.sent}
       </p>
       <a className="btn btn--primary btn--block" href="#">
         Wróć do mapy

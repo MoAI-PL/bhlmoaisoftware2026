@@ -5,8 +5,8 @@
   padding: var(--space-5);
 }
 
-.status {
-  font-weight: var(--fw-bold);
+.conn-bar__retry {
+  margin-left: auto;
 }
 
 .app-header {

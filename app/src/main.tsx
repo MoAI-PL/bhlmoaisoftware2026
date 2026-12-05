@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { ConnectionBar } from './components/ConnectionBar';
 import { CourierScreen } from './courier/CourierScreen';
 import { DesignPreview } from './DesignPreview';
 import { DbPreview } from './DbPreview';
@@ -29,7 +30,13 @@ function Root() {
   }, []);
 
   const Screen = SCREENS[hash] ?? App;
-  return <Screen />;
+  return (
+    <>
+      {/* podgląd design systemu pokazuje własne warianty paska */}
+      {hash !== '#design' && <ConnectionBar />}
+      <Screen />
+    </>
+  );
 }
 
 void ensureDemoData();
