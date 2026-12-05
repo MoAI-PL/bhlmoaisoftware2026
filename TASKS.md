@@ -112,7 +112,7 @@ T70, T71 i T72 mogą iść równolegle. Każde zadanie rusza tylko swoje pliki.
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
 | T70 | P0 | Szkielet iOS: `ios/project.yml` (XcodeGen), `OdnalezieniApp.swift`, `ContentView.swift`, workflow `.github/workflows/ios-build.yml` budujący `Odnalezieni-unsigned.ipa`. Człowiek potwierdza instalację przez Sideloadly (max 45 min, potem decyzja o planie B) | – | do wzięcia | | | |
-| T71 | P0 | Czyszczenie repo: usunąć stary `server/`, `render.yaml`, `keep-awake.yml`, stare `docs/`, stary kod w `app/src/`; pusty szkielet symulatora, który się buduje (offline mapa Pragi zostaje) | – | w trakcie | Zuzia | 19:18 | |
+| T71 | P0 | Czyszczenie repo: usunąć stary `server/`, `render.yaml`, `keep-awake.yml`, stare `docs/`, stary kod w `app/src/`; pusty szkielet symulatora, który się buduje (offline mapa Pragi zostaje) | – | gotowe | Zuzia | 19:18 | 19:22 |
 | T72 | P0 | `shared/`: usunąć stare moduły, napisać protokół, krypto (HMAC, UUID beaconu, id wpisu, tokeny ratownika) i ramkowanie BLE z testami i wektorami dla Swifta; `docs/protokol.md` | – | w trakcie | Zuzia | 19:18 | |
 | T73 | P0 | iOS: `Core/Models.swift`, `Core/CryptoEngine.swift`, `Core/SightingStore.swift` (+ `Resources/vectors.json`); zgodność z wektorami z T72 | T70, T72 | zablokowane | | | |
 | T74 | P0 | iOS: `Mesh/BeaconManager.swift` (nadawanie UUID `0DA1…`, skan, RSSI → odległość) i `Mesh/LocationManager.swift` | T70, T73 | zablokowane | | | |
