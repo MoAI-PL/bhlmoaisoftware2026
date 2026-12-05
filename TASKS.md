@@ -73,7 +73,7 @@
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | gotowe | Zuzia | 13:26 | 13:34 |
 | T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | gotowe | Łukasz | 13:58 | 14:25 |
 | T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | gotowe | Łukasz | 14:05 | 14:20 |
-| T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | do wzięcia | | | |
+| T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | w trakcie | Łukasz | 15:10 | |
 
 ## Faza 2: Sztab: weryfikacja i reakcja (sob 18:00–ndz 02:00)
 
