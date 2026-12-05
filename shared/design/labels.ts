@@ -7,6 +7,7 @@ import type {
   ResourceStatus,
   Role,
   Severity,
+  TeamKind,
 } from '../types';
 import { REPORT_SEVERITY } from '../types';
 
@@ -95,6 +96,13 @@ export const INCIDENT_STATUS_LABEL: Record<
   dispatched: { label: 'Ekipa w drodze', icon: 'truck', variant: 'primary', forResident: 'Pomoc w drodze' },
   resolved: { label: 'Rozwiązane', icon: 'circle-check', variant: 'ok', forResident: 'Sprawa załatwiona' },
   rejected: { label: 'Odrzucone', icon: 'ban', variant: 'danger', forResident: 'Nie potwierdzono zgłoszenia' },
+};
+
+export const TEAM_KIND_LABEL: Record<TeamKind, Label> = {
+  medical: { label: 'Ratownictwo medyczne', icon: 'heart-pulse' },
+  fire: { label: 'Straż pożarna', icon: 'flame' },
+  logistics: { label: 'Logistyka', icon: 'truck' },
+  volunteers: { label: 'Wolontariusze', icon: 'hand-helping' },
 };
 
 export const CHANNEL_LABEL: Record<Channel, Label> = {

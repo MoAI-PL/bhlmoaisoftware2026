@@ -82,8 +82,8 @@
 | T20 | P0 | Algorytm deduplikacji: klastrowanie zgłoszeń po odległości + czasie + kategorii (+ podobieństwo tekstu) → Incydent | T04, T06 | gotowe | Kamila | 13:53 | 13:55 |
 | T21 | P0 | Wskaźnik wiarygodności 0–100: liczba niezależnych źródeł, potwierdzenia wolontariuszy, reputacja zgłaszającego, spójność; flaga „podejrzane” | T20 | gotowe | Kamila | 13:57 | 14:00 |
 | T22 | P0 | Dashboard sztabu: lista incydentów wg priorytetu (waga × wiarygodność × ludzie zagrożeni), mapa, filtr | T15, T20 | gotowe | Kamila | 14:01 | 14:04 |
-| T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | w trakcie | Kamila | 14:51 | |
-| T24 | P1 | Informacja zwrotna dla obywatela: status jego zgłoszenia + „potwierdź/zaprzecz” zgłoszenia innych w pobliżu | T23 | zablokowane | | | |
+| T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | gotowe | Kamila | 14:51 | 14:55 |
+| T24 | P1 | Informacja zwrotna dla obywatela: status jego zgłoszenia + „potwierdź/zaprzecz” zgłoszenia innych w pobliżu | T23 | do wzięcia | | | |
 | T25 | P1 | Wyjaśnialność: „dlaczego wiarygodne/podejrzane?”, rozpiska punktów przy incydencie | T21, T22 | do wzięcia | | | |
 
 ## Faza 3: Efekt WOW (sob 20:00–ndz 06:00, po działającym rdzeniu)
@@ -95,7 +95,7 @@
 | T30c | P1 | **Potwierdzenie doręczenia QR**: odbiorca pokazuje kod zwrotny, telefon kuriera oznacza zgłoszenia jako „dostarczone do sztabu” (pętla zwrotna bez sieci) | T30a | gotowe | Zuzia | 13:46 | 13:49 |
 | T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | do wzięcia | | | |
 | T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | do wzięcia | | | |
-| T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | zablokowane | | | |
+| T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | do wzięcia | | | |
 | T34 | P2 | Tryb oszczędzania energii: ciemny ekran, rzadszy sync, brak animacji, GPS na żądanie; wskaźnik baterii (Battery API) | T13, T05 | do wzięcia | | | |
 | T35 | P2 | Dane przez dźwięk (modem audio, np. ggwave): przesłanie zgłoszenia głośnikiem do mikrofonu albo przez krótkofalówkę PMR | T31 | zablokowane | | | |
 | T36 | P2 | Priorytetyzacja kolejki: przy słabym łączu najpierw SOS/medyczne, potem reszta | T13 | do wzięcia | | | |
@@ -106,8 +106,8 @@
 |---|---|---|---|---|---|---|---|
 | T40 | P0 | Deploy frontendu (Vercel/Netlify/GitHub Pages), HTTPS (wymagany przez PWA i kamerę) | T10 | gotowe | Zuzia | 13:54 | 14:38 |
 | T41 | P0 | Deploy serwera (Render/Fly.io/Railway, darmowo). Uwaga: darmowy Render usypia, więc obudź przed jury | T12 | gotowe | Kamila | 13:27 | 13:45 |
-| T42a | P0 | Przycisk „Reset demo” + wgrywanie scenariusza na serwerze; `dbId` w `/sync/pull`, żeby telefony po resecie albo uśpieniu Rendera nie zostały ze starym kursorem | T06 | gotowe | Kamila | 14:32 | 14:58 |
-| T42b | P1 | Scenariusz demo ze statusami dyspozycji z T23 (np. jedna ekipa już w drodze) | T42a, T23 | zablokowane | | | |
+| T42a | P0 | Przycisk „Reset demo” + wgrywanie scenariusza na serwerze; `dbId` w `/sync/pull`, żeby telefony po resecie albo uśpieniu Rendera nie zostały ze starym kursorem | T06 | gotowe | Kamila | 14:32 | 14:48 |
+| T42b | P1 | Scenariusz demo ze statusami dyspozycji z T23 (np. jedna ekipa już w drodze) | T42a, T23 | do wzięcia | | | |
 | T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | zablokowane | | | |
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | do wzięcia | | | |
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | do wzięcia | | | |

@@ -14,6 +14,8 @@ import {
 import { Icon } from '../components/Icon';
 import { plural } from '../plural';
 import { useNow } from '../useNow';
+import { useEntities } from '../db/hooks';
+import { DispatchPanel } from './DispatchPanel';
 import { IncidentMap } from './IncidentMap';
 import { ResetDemoButton } from './ResetDemoButton';
 import { useIncidents, type ScoredIncident } from './useIncidents';
@@ -37,6 +39,7 @@ function matches(filter: Filter, { incident, score }: ScoredIncident): boolean {
 
 export function HqScreen() {
   const data = useIncidents();
+  const teams = useEntities('team');
   const [filter, setFilter] = useState<Filter>('all');
   const [selectedId, setSelectedId] = useState<Id | null>(null);
   const select = useCallback((id: Id | null) => setSelectedId(id), []);
@@ -51,7 +54,7 @@ export function HqScreen() {
       <header className="hq__header">
         <div className="row app-header">
           <h1>Sztab</h1>
-          <div className="row">
+          <div className="row hq__actions">
             <ResetDemoButton />
             <a className="btn" href="#">
               <Icon name="map-pin" />
@@ -88,6 +91,7 @@ export function HqScreen() {
               selected={item.incident.id === selectedId}
               onSelect={() => select(item.incident.id === selectedId ? null : item.incident.id)}
             />
+            {item.incident.id === selectedId && <DispatchPanel incident={item.incident} teams={teams ?? []} />}
           </li>
         ))}
       </ol>

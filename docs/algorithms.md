@@ -67,3 +67,18 @@ Waga kategorii: życie 4, zdrowie 3, infrastruktura 2, informacja 1. Waga dominu
 | D: drzewo na Targowej | 67 | 27 |
 | C: „pożar” przy ZOO | 0, podejrzane | 0 |
 | J: „wybuch gazu” | 0, podejrzane | 0 |
+
+## Dyspozycja (T23)
+
+Kod: [`shared/incidents/dispatch.ts`](../shared/incidents/dispatch.ts).
+
+```
+zgłoszone ──▶ potwierdzone ──▶ ekipa w drodze ──▶ rozwiązane
+    └──────────────┴──▶ odrzucone (fałszywy alarm)
+```
+
+Rozwiązany albo odrzucony incydent można otworzyć ponownie. Przy wysłaniu ekipa dostaje status „zajęta”, a przy zamknięciu incydentu wraca do „wolna”.
+
+**Dobór ekipy:** sztab widzi trzy propozycje spośród wolnych ekip. Najpierw te, których rodzaj pasuje do kategorii (pomoc medyczna → ratownicy, pożar, zalanie i uwięzieni → straż, woda, prąd i drogi → logistyka, inne → wolontariusze), a w każdej grupie od najbliższej. Decyzję i tak podejmuje człowiek.
+
+Status i ekipa to zwykłe zdarzenia `update` incydentu, więc trafiają do wszystkich przez sync albo kuriera QR. Dwie równoległe decyzje o tym samym incydencie to konflikt pola krytycznego (T14).

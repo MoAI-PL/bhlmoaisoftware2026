@@ -8,3 +8,4 @@ export * from './geo';
 export * from './incidents/dedup';
 export * from './incidents/credibility';
 export * from './sync/merge';
+export * from './incidents/dispatch';
