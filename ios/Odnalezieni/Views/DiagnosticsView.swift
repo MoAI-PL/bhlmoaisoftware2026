@@ -14,6 +14,7 @@ struct DiagnosticsView: View {
             List {
                 stateSection
                 actionsSection
+                BatchQRSection()
                 logSection
             }
             .listStyle(.insetGrouped)
