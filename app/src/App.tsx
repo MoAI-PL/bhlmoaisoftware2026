@@ -15,6 +15,10 @@ export function App() {
         <Icon name="triangle-alert" />
         Zgłoś
       </a>
+      <a className="btn btn--block" href="#moje">
+        <Icon name="users" />
+        Moje zgłoszenia i zgłoszenia w pobliżu
+      </a>
       <ResourceMap resources={resources} />
       <a className="btn btn--block" href="#kurier">
         <Icon name="qr-code" />

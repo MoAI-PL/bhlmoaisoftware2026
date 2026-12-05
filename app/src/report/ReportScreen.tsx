@@ -180,7 +180,10 @@ function SentScreen({ eventId }: { eventId: Id }) {
           Przekaż kurierem przez kody QR
         </a>
       )}
-      <a className="btn btn--primary btn--block" href="#">
+      <a className="btn btn--primary btn--block" href="#moje">
+        Śledź status zgłoszenia
+      </a>
+      <a className="btn btn--block" href="#">
         Wróć do mapy
       </a>
     </main>

@@ -83,7 +83,7 @@
 | T21 | P0 | Wskaźnik wiarygodności 0–100: liczba niezależnych źródeł, potwierdzenia wolontariuszy, reputacja zgłaszającego, spójność; flaga „podejrzane” | T20 | gotowe | Kamila | 13:57 | 14:00 |
 | T22 | P0 | Dashboard sztabu: lista incydentów wg priorytetu (waga × wiarygodność × ludzie zagrożeni), mapa, filtr | T15, T20 | gotowe | Kamila | 14:01 | 14:04 |
 | T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | gotowe | Kamila | 14:51 | 14:55 |
-| T24 | P1 | Informacja zwrotna dla obywatela: status jego zgłoszenia + „potwierdź/zaprzecz” zgłoszenia innych w pobliżu | T23 | w trakcie | Łukasz | 14:57 | |
+| T24 | P1 | Informacja zwrotna dla obywatela: status jego zgłoszenia + „potwierdź/zaprzecz” zgłoszenia innych w pobliżu | T23 | gotowe | Łukasz | 14:57 | 15:25 |
 | T25 | P1 | Wyjaśnialność: „dlaczego wiarygodne/podejrzane?”, rozpiska punktów przy incydencie | T21, T22 | do wzięcia | | | |
 
 ## Faza 3: Efekt WOW (sob 20:00–ndz 06:00, po działającym rdzeniu)
