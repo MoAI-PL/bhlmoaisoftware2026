@@ -1,7 +1,7 @@
 # Tablica zadań
 
 **Drużyna:** Moai Software (Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny)  
-**Koncept (T01):** jeden system z „drabiną łączności”: rdzeń offline-first (zgłoszenie → weryfikacja → reakcja) + transport QR/SMS + symulator przetrwania obiektu.
+**Koncept (od sob 20:00, Faza 6):** „Odnalezieni”, czyli siatka telefonów na samym Bluetooth. Telefon zgubionej osoby nadaje zmienny, zahaszowany identyfikator, przechodnie zapisują „widziałem” z GPS i podają dalej, aż ślad dotrze do rodziny. Bez internetu i bez serwera. Fazy 0–5 to poprzednie pomysły.
 
 > Dzielimy pracę na **zadania**, nie na role. Każdy bierze to, co jest „do wzięcia”.
 
@@ -14,6 +14,7 @@
 | w trakcie | ktoś pracuje (kolumna „Kto” + godzina startu) |
 | do sprawdzenia | zrobione, czeka na szybki test drugiej osoby |
 | gotowe | wypchnięte na `main` i działa |
+| anulowane (zmiana pomysłu) | nie robimy, zostało po poprzednim pomyśle |
 
 **Branie zadania (max 60 s):**
 1. `git pull`
@@ -102,6 +103,30 @@
 | T37 | P1 | **Jestem bezpieczny**: jedno dotknięcie, ile osób i gdzie; idzie każdą drogą (sieć, kurier), sztab widzi, ile osób się odezwało | T13, T30b | gotowe | Zuzia | 15:00 | 15:03 |
 | T38 | P1 | **Mapa ciszy**: kwadraty ok. 150 m, z których od dawna nikt nic nie wysłał; dla sztabu znak, gdzie może nie być zasięgu i trzeba wysłać kuriera | T37, T22 | gotowe | Zuzia | 15:03 | 15:07 |
 
+## Faza 6: Odnalezieni, siatka Bluetooth (sob 20:00–)
+
+Nowy pomysł zamiast Oddechu. Każdy telefon z aplikacją nadaje po Bluetooth krótki identyfikator, który zmienia się co 15 min (HMAC z sekretu, obcy nie wiedzą, kto to). Telefony w pobliżu zapisują „widziałem” z GPS i przy kolejnych spotkaniach wymieniają się wpisami **też po Bluetooth** (GATT), aż ślad trafi do rodziny, która zna sekret z kodu QR. Każdy telefon ma swoją bazę, nie ma serwera ani internetu. Natywna apka iOS budowana w GitHub Actions (nie mamy Maca) i wgrywana przez Sideloadly. Skalę pokazuje webowy symulator siatki. Specyfikacja protokołu: `docs/protokol.md`.
+
+T70, T71 i T72 mogą iść równolegle. Każde zadanie rusza tylko swoje pliki.
+
+| ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
+|---|---|---|---|---|---|---|---|
+| T70 | P0 | Szkielet iOS: `ios/project.yml` (XcodeGen), `OdnalezieniApp.swift`, `ContentView.swift`, workflow `.github/workflows/ios-build.yml` budujący `Odnalezieni-unsigned.ipa`. Człowiek potwierdza instalację przez Sideloadly (max 45 min, potem decyzja o planie B) | – | do wzięcia | | | |
+| T71 | P0 | Czyszczenie repo: usunąć `server/`, `render.yaml`, `keep-awake.yml`, stare `docs/`, stary kod w `app/src/`; pusty szkielet symulatora, który się buduje | – | w trakcie | Zuzia | 19:18 | |
+| T72 | P0 | `shared/`: usunąć stare moduły, napisać protokół, krypto (HMAC, UUID beaconu, id wpisu, tokeny ratownika) i ramkowanie BLE z testami i wektorami dla Swifta; `docs/protokol.md` | – | w trakcie | Zuzia | 19:18 | |
+| T73 | P0 | iOS: `Core/Models.swift`, `Core/CryptoEngine.swift`, `Core/SightingStore.swift` (+ `Resources/vectors.json`); zgodność z wektorami z T72 | T70, T72 | zablokowane | | | |
+| T74 | P0 | iOS: `Mesh/BeaconManager.swift` (nadawanie UUID `0DA1…`, skan, RSSI → odległość) i `Mesh/LocationManager.swift` | T70, T73 | zablokowane | | | |
+| T75 | P0 | iOS: `Mesh/MeshSyncManager.swift` i `Mesh/Framing.swift`: serwer GATT `rx`/`tx`, łączenie, ramkowanie zgodne z `shared/src/framing.ts`, `digest` → `batch` → `done` | T70, T72, T73 | zablokowane | | | |
+| T76 | P0 | iOS: `Core/MeshCoordinator.swift` i `Views/DiagnosticsView.swift` (żywe logi, liczniki, tryb demo 30 s, test wektorów) | T73, T74, T75 | zablokowane | | | |
+| T77 | P0 | iOS: `Views/StatusView.swift`, `Views/FollowedView.swift`, `Views/QRCodeViews.swift` (mój QR, dodaj bliskiego, token ratownika) | T76 | zablokowane | | | |
+| T78 | P0 | iOS: `Views/SightingMapView.swift` (MapKit) oraz toasty i wibracje trybu demo w `ContentView.swift` | T76 | zablokowane | | | |
+| T79 | P0 | Silnik symulatora `app/src/sim/engine.ts`, `scenarios.ts`, test: 50–200 osób, BLE, przekazywanie dalej, czas dotarcia do rodziny | T71, T72 | zablokowane | | | |
+| T80 | P0 | Interfejs symulatora: `App.tsx`, `components/SimMap.tsx`, `components/ControlPanel.tsx`, `styles.css`; deploy na GitHub Pages | T79 | zablokowane | | | |
+| T81 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym z samym Bluetooth i poprawki | T77, T78 | zablokowane | | | |
+| T82 | P0 | Nowe `README.md`: opis, architektura, technologie i licencje, link do symulatora, instalacja przez Sideloadly | T78, T80 | zablokowane | | | |
+| T83 | P0 | `docs/prezentacja-notatki.md`: slajdy problem i rozwiązanie, scenka na 5 min co do minuty, odpowiedzi na pytania jury | T81, T82 | zablokowane | | | |
+| T85 | P2 | Bonus: szyfrowanie pozycji kluczem publicznym (Curve25519), pośrednicy nie widzą współrzędnych | T81 | zablokowane | | | |
+
 ## Faza 5: Oddech, nowy kierunek (sob 16:40–)
 
 Po rozmowie z mentorem zawężamy projekt do jednej grupy: osoby, które w domu oddychają albo żyją dzięki sprzętowi na prąd (koncentrator tlenu, respirator, ssak, pompa). W blackoucie liczy się dla nich czas baterii. Aplikacja liczy, komu pierwszemu skończy się bateria, wysyła do niego konkretnego ratownika i pokazuje pacjentowi, kto i kiedy przyjedzie. Zgłoszenia, wiarygodność i kurier zostają jako dodatek pod „Inne zgłoszenia”.
@@ -111,12 +136,12 @@ Po rozmowie z mentorem zawężamy projekt do jednej grupy: osoby, które w domu 
 | T60 | P0 | Model danych: `Patient` (profil sprzętu + stan na żywo), `Visit` (wizyta ratownika), `Outage` (obszar blackoutu); liczenie minut do końca baterii i „zdąży czy nie” w `shared/patients/` z testami | – | gotowe | Zuzia | 16:36 | 16:39 |
 | T61 | P0 | Ekran pacjenta lub opiekuna `#pacjent`: profil sprzętu w 3 krokach, duży przycisk „Prąd zgasł”, odliczanie baterii, odczyt % baterii, „Pilne” z linkiem do 112, „Prąd wrócił” | T60 | gotowe | Zuzia | 16:39 | 16:43 |
 | T62 | P0 | Status pomocy u pacjenta: „szukamy ratownika” → „ratownik X jedzie, będzie ok. 18:05, wiezie baterię” → „na miejscu” → „pomoc udzielona” | T61 | gotowe | Zuzia | 16:43 | 16:43 |
-| T63 | P0 | Sztab `#sztab`: kolejka osób według minut do końca baterii (pilne pierwsze), szacunek dla tych, którzy się nie odezwali, a są w obszarze blackoutu; ekipa z czasem dojazdu i „zdąży / nie zdąży”, co zabrać, najbliższy punkt z prądem, przycisk „Wyślij”; mapa pacjentów. Stary dashboard incydentów pod `#incydenty` | T60 | do wzięcia | | | |
-| T64 | P0 | Ekran ratownika `#ratownik`: wybór ekipy, lista wizyt, adres i wskazówki (piętro, domofon), co zabrać, przyciski „Jadę”, „Na miejscu”, „Pomoc udzielona” z wynikiem (podłączony prąd, nowa bateria lub butla, transport do szpitala) | T60 | do wzięcia | | | |
+| T63 | P0 | Sztab `#sztab`: kolejka osób według minut do końca baterii (pilne pierwsze), szacunek dla tych, którzy się nie odezwali, a są w obszarze blackoutu; ekipa z czasem dojazdu i „zdąży / nie zdąży”, co zabrać, najbliższy punkt z prądem, przycisk „Wyślij”; mapa pacjentów. Stary dashboard incydentów pod `#incydenty` | T60 | anulowane (zmiana pomysłu) | | | |
+| T64 | P0 | Ekran ratownika `#ratownik`: wybór ekipy, lista wizyt, adres i wskazówki (piętro, domofon), co zabrać, przyciski „Jadę”, „Na miejscu”, „Pomoc udzielona” z wynikiem (podłączony prąd, nowa bateria lub butla, transport do szpitala) | T60 | anulowane (zmiana pomysłu) | | | |
 | T65 | P0 | Scenariusz demo: blackout na Pradze od 1,5 h, 12 osób na sprzęcie (różne baterie, kilka bez kontaktu, jedna pilna, jeden ratownik w drodze), ekipy z bateriami, butlami i agregatem; `docs/scenario.md` | T60 | gotowe | Zuzia | 16:44 | 16:46 |
-| T66 | P0 | Strona główna: nazwa Oddech, trzy wejścia (pacjent, ratownik, sztab), stare funkcje pod „Inne zgłoszenia” | T61 | do wzięcia | | | |
-| T67 | P0 | README i `docs/problem.md` pod nowy kierunek: prawdziwe przypadki, liczby, czym różnimy się od emPOWER (USA) i rejestrów u dostawców prądu | T60 | do wzięcia | | | |
-| T68 | P0 | Dokument Word z opisem aplikacji dla mentorów i jury (`docs/oddech-opis.docx`) | – | w trakcie | Zuzia | 17:23 | |
+| T66 | P0 | Strona główna: nazwa Oddech, trzy wejścia (pacjent, ratownik, sztab), stare funkcje pod „Inne zgłoszenia” | T61 | anulowane (zmiana pomysłu) | | | |
+| T67 | P0 | README i `docs/problem.md` pod nowy kierunek: prawdziwe przypadki, liczby, czym różnimy się od emPOWER (USA) i rejestrów u dostawców prądu | T60 | anulowane (zmiana pomysłu) | | | |
+| T68 | P0 | Dokument Word z opisem aplikacji dla mentorów i jury (`docs/oddech-opis.docx`) | – | anulowane (zmiana pomysłu) | Zuzia | 17:23 | |
 
 ## Faza 4: Jakość, wdrożenie, prezentacja (ndz 00:00–11:45)
 

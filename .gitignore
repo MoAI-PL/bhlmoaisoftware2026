@@ -41,6 +41,13 @@ AGENTS.md
 .cursorrules
 .github/copilot-instructions.md
 *.prompt.md
-MASTER_PROMPT.md
+MASTER_PROMPT*.md
+master_prompt*.md
 .aider*
 notes/
+
+# Projekt Xcode generuje XcodeGen z ios/project.yml
+ios/*.xcodeproj/
+ios/build/
+Payload/
+*.ipa
