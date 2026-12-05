@@ -20,6 +20,10 @@ export function App() {
         <Icon name="qr-code" />
         Kurier QR: przenieś zgłoszenia bez sieci
       </a>
+      <a className="btn btn--block" href="#sztab">
+        <Icon name="shield-alert" />
+        Sztab: incydenty i weryfikacja
+      </a>
     </main>
   );
 }

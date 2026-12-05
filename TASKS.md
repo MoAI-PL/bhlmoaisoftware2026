@@ -80,10 +80,10 @@
 |---|---|---|---|---|---|---|---|
 | T20 | P0 | Algorytm deduplikacji: klastrowanie zgłoszeń po odległości + czasie + kategorii (+ podobieństwo tekstu) → Incydent | T04, T06 | ✅ | Kamila | 13:53 | 13:55 |
 | T21 | P0 | Wskaźnik wiarygodności 0–100: liczba niezależnych źródeł, potwierdzenia wolontariuszy, reputacja zgłaszającego, spójność; flaga „podejrzane” | T20 | ✅ | Kamila | 13:57 | 14:00 |
-| T22 | P0 | Dashboard sztabu: lista incydentów wg priorytetu (waga × wiarygodność × ludzie zagrożeni), mapa, filtr | T15, T20 | 🟡 | Kamila | 14:01 | |
-| T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | ⛔ | | | |
+| T22 | P0 | Dashboard sztabu: lista incydentów wg priorytetu (waga × wiarygodność × ludzie zagrożeni), mapa, filtr | T15, T20 | ✅ | Kamila | 14:01 | 14:04 |
+| T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | 🟢 | | | |
 | T24 | P1 | Informacja zwrotna dla obywatela: status jego zgłoszenia + „potwierdź/zaprzecz” zgłoszenia innych w pobliżu | T23 | ⛔ | | | |
-| T25 | P1 | Wyjaśnialność: „dlaczego wiarygodne/podejrzane?”, rozpiska punktów przy incydencie | T21, T22 | ⛔ | | | |
+| T25 | P1 | Wyjaśnialność: „dlaczego wiarygodne/podejrzane?”, rozpiska punktów przy incydencie | T21, T22 | 🟢 | | | |
 
 ## Faza 3: Efekt WOW (sob 20:00–ndz 06:00, po działającym rdzeniu)
 
@@ -108,7 +108,7 @@
 | T42 | P0 | Przycisk „Reset demo” + skrypt seed, żeby scenariusz dało się powtórzyć w 5 s | T06, T23 | ⛔ | | | |
 | T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | ⛔ | | | |
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | ⛔ | | | |
-| T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | ⛔ | | | |
+| T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | 🟢 | | | |
 | T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | 🟢 | | | |
 | T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | 🟢 | | | |
 | T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | 🟢 | | | |

@@ -6,6 +6,7 @@ import { CourierScreen } from './courier/CourierScreen';
 import { DesignPreview } from './DesignPreview';
 import { DbPreview } from './DbPreview';
 import { ensureDemoData } from './db/demoData';
+import { HqScreen } from './hq/HqScreen';
 import { ReportScreen } from './report/ReportScreen';
 import { startAutoSync } from './sync/autoSync';
 import '@moai/shared/design/tokens.css';
@@ -16,6 +17,7 @@ import './index.css';
 const SCREENS: Record<string, () => React.JSX.Element> = {
   '#zglos': ReportScreen,
   '#kurier': CourierScreen,
+  '#sztab': HqScreen,
   '#design': DesignPreview,
   '#db': DbPreview,
 };

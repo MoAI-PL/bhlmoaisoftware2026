@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import {
   RESOURCE_CATEGORY_LABEL,
   RESOURCE_STATUS_LABEL,
@@ -8,14 +7,11 @@ import {
   type ResourceCategory,
 } from '@moai/shared';
 import { Icon } from '../components/Icon';
-import { createBaseLayer, MAP_BOUNDS, MAP_MAX_ZOOM, MAP_MIN_ZOOM } from './baseLayer';
+import { useNow } from '../useNow';
 import { freshness } from './freshness';
 import { pinIcon } from './pinIcon';
+import { useBaseMap } from './useBaseMap';
 import './map.css';
-
-// obszar demo: Praga-Północ
-export const DEMO_CENTER: L.LatLngExpression = [52.2555, 21.0345];
-export const DEMO_ZOOM = 15;
 
 const CATEGORIES = Object.keys(RESOURCE_CATEGORY_LABEL) as ResourceCategory[];
 
@@ -24,33 +20,10 @@ interface Props {
 }
 
 export function ResourceMap({ resources }: Props) {
-  const mapEl = useRef<HTMLDivElement>(null);
-  const map = useRef<L.Map | null>(null);
-  const layer = useRef<L.LayerGroup | null>(null);
-
   const [filter, setFilter] = useState<ResourceCategory | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const now = useNow(60_000);
-
-  // podkład z lokalnego pliku, działa offline
-  useEffect(() => {
-    if (!mapEl.current || map.current) return;
-    const m = L.map(mapEl.current, {
-      zoomControl: true,
-      minZoom: MAP_MIN_ZOOM,
-      maxZoom: MAP_MAX_ZOOM,
-      maxBounds: MAP_BOUNDS.pad(0.1),
-    }).setView(DEMO_CENTER, DEMO_ZOOM);
-    const dark = document.documentElement.dataset.theme === 'dark';
-    createBaseLayer(dark).addTo(m);
-    layer.current = L.layerGroup().addTo(m);
-    m.on('click', () => setSelectedId(null));
-    map.current = m;
-    return () => {
-      m.remove();
-      map.current = null;
-    };
-  }, []);
+  const { mapEl, layer } = useBaseMap(() => setSelectedId(null));
 
   const visible = useMemo(
     () => (filter ? resources.filter((r) => r.category === filter) : resources),
@@ -72,7 +45,7 @@ export function ResourceMap({ resources }: Props) {
         .on('click', () => setSelectedId(r.id))
         .addTo(group);
     }
-  }, [visible, now, selectedId]);
+  }, [visible, now, selectedId, layer]);
 
   const selected = resources.find((r) => r.id === selectedId) ?? null;
 
@@ -151,14 +124,4 @@ function ResourceCard({ resource: r, now, onClose }: { resource: Resource; now: 
       </button>
     </article>
   );
-}
-
-// odświeża „sprawdzone X min temu” bez przeładowania
-function useNow(intervalMs: number): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), intervalMs);
-    return () => clearInterval(t);
-  }, [intervalMs]);
-  return now;
 }

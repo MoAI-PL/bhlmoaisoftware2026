@@ -6,13 +6,21 @@ import {
   CircleCheck,
   CircleHelp,
   CircleX,
+  Construction,
+  DoorClosed,
   Droplet,
+  Flame,
+  GlassWater,
+  HeartPulse,
   Hospital,
   House,
+  Info,
   Pill,
   TriangleAlert,
   Utensils,
+  Waves,
   Zap,
+  ZapOff,
   type IconNode,
 } from 'lucide';
 import {
@@ -36,11 +44,19 @@ const PIN_ICONS: Partial<Record<IconName, IconNode>> = {
   'triangle-alert': TriangleAlert,
   'circle-x': CircleX,
   'circle-help': CircleHelp,
+  'heart-pulse': HeartPulse,
+  flame: Flame,
+  'door-closed': DoorClosed,
+  waves: Waves,
+  'glass-water': GlassWater,
+  'zap-off': ZapOff,
+  construction: Construction,
+  info: Info,
 };
 
 export const PIN_SIZE = 48;
 
-function svg(name: IconName, cls: string): string {
+export function svgIcon(name: IconName, cls: string): string {
   const node = PIN_ICONS[name] ?? CircleHelp;
   const children = node
     .map(([tag, attrs]) => {
@@ -55,7 +71,7 @@ function svg(name: IconName, cls: string): string {
   );
 }
 
-const escapeHtml = (s: string) =>
+export const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export function pinIcon(r: Resource, fresh: FreshnessLevel, selected: boolean): L.DivIcon {
@@ -72,8 +88,8 @@ export function pinIcon(r: Resource, fresh: FreshnessLevel, selected: boolean): 
     iconAnchor: [PIN_SIZE / 2, PIN_SIZE / 2],
     html:
       `<div class="${classes}" role="img" aria-label="${label}">` +
-      svg(cat.icon, 'res-pin__icon') +
-      `<span class="res-pin__status">${svg(st.icon, 'res-pin__status-icon')}</span>` +
+      svgIcon(cat.icon, 'res-pin__icon') +
+      `<span class="res-pin__status">${svgIcon(st.icon, 'res-pin__status-icon')}</span>` +
       `</div>`,
   });
 }

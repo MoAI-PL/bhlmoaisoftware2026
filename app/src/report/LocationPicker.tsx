@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { GeoPoint } from '@moai/shared';
 import { createBaseLayer, MAP_BOUNDS, MAP_MAX_ZOOM, MAP_MIN_ZOOM } from '../map/baseLayer';
-import { DEMO_CENTER } from '../map/ResourceMap';
+import { DEMO_CENTER } from '../map/useBaseMap';
 
 interface Props {
   value: GeoPoint | null;
