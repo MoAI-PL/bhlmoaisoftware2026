@@ -113,7 +113,7 @@
 | T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | do wzięcia | | | |
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | do wzięcia | | | |
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | do wzięcia | | | |
-| T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | do wzięcia | | | |
+| T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | w trakcie | Łukasz | 15:01 | |
 | T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | do wzięcia | | | |
 | T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | do wzięcia | | | |
 | T49 | P0 | Nagranie wideo demo (1:30–2:00) jako plan B, gdyby demo na żywo padło | T43 | zablokowane | | | |
