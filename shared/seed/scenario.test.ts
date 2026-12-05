@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEDUP_RADIUS_M, DEDUP_WINDOW_MS, REPORT_NOTE_MAX } from '../types';
+import { distanceM } from '../geo';
 import { seedEvents, seedScenario } from './scenario';
 
 const NOW = Date.UTC(2026, 11, 5, 17, 0);
@@ -9,13 +10,6 @@ const s = seedScenario(NOW);
 // obszar mapy offline (docs/offline-map.md)
 const inMapArea = ({ lat, lng }: { lat: number; lng: number }) =>
   lat > 52.243 && lat < 52.27 && lng > 21.015 && lng < 21.06;
-
-function distanceM(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
-  const rad = Math.PI / 180;
-  const x = (b.lng - a.lng) * rad * Math.cos(((a.lat + b.lat) / 2) * rad);
-  const y = (b.lat - a.lat) * rad;
-  return Math.sqrt(x * x + y * y) * 6_371_000;
-}
 
 test('liczby zgodne z opisem zadania', () => {
   assert.equal(s.resources.length, 30);
