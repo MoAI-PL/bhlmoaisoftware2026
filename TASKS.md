@@ -63,7 +63,7 @@
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | 🟢 | | | |
+| T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | 🟡 | Zuzia | 13:05 | |
 | T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | 🟢 | | | |
 | T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | ✅ | Kamila | 12:57 | 13:00 |
 | T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | ⛔ | | | |
