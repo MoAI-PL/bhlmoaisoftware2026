@@ -172,6 +172,7 @@ Test samego service workera lokalnie (nie działa w `npm run dev`): `npm run bui
 | [docs/scenario.md](docs/scenario.md) | dane i przebieg scenariusza demo |
 | [docs/design-system.md](docs/design-system.md) | kolory WCAG AAA, typografia, komponenty |
 | [docs/offline-map.md](docs/offline-map.md) | mapa offline i licencje danych |
+| [docs/resilience-tests.md](docs/resilience-tests.md) | wyniki testów odporności: offline, awaria serwera, konflikt, pełna ścieżka zgłoszenie → reakcja |
 | [docs/deploy.md](docs/deploy.md) | wdrożenie (GitHub Pages, Render) i plan B bez internetu na sali |
 | [TASKS.md](TASKS.md) | tablica zadań zespołu |
 
