@@ -116,7 +116,7 @@ Po rozmowie z mentorem zawężamy projekt do jednej grupy: osoby, które w domu 
 | T65 | P0 | Scenariusz demo: blackout na Pradze od 1,5 h, 12 osób na sprzęcie (różne baterie, kilka bez kontaktu, jedna pilna, jeden ratownik w drodze), ekipy z bateriami, butlami i agregatem; `docs/scenario.md` | T60 | gotowe | Zuzia | 16:44 | 16:46 |
 | T66 | P0 | Strona główna: nazwa Oddech, trzy wejścia (pacjent, ratownik, sztab), stare funkcje pod „Inne zgłoszenia” | T61 | do wzięcia | | | |
 | T67 | P0 | README i `docs/problem.md` pod nowy kierunek: prawdziwe przypadki, liczby, czym różnimy się od emPOWER (USA) i rejestrów u dostawców prądu | T60 | do wzięcia | | | |
-| T68 | P0 | Dokument Word z opisem aplikacji dla mentorów i jury (`docs/oddech-opis.docx`) | – | do wzięcia | | | |
+| T68 | P0 | Dokument Word z opisem aplikacji dla mentorów i jury (`docs/oddech-opis.docx`) | – | w trakcie | Zuzia | 17:23 | |
 
 ## Faza 4: Jakość, wdrożenie, prezentacja (ndz 00:00–11:45)
 
