@@ -12,11 +12,11 @@
   "dependencies": {
     "@fastify/cors": "^11.4.3",
     "@moai/shared": "^0.1.0",
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.8",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

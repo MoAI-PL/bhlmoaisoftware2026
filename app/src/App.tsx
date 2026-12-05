@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { HealthResponse } from '@moai/shared';
 import { ResourceMap } from './map/ResourceMap';
 import { demoResources } from './map/demoResources';
+import { apiUrl } from './api';
 
 type ServerState = 'sprawdzam' | 'dziala' | 'brak';
 
@@ -11,7 +12,7 @@ export function App() {
   const resources = useMemo(() => demoResources(), []);
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/health'))
       .then((res) => res.json() as Promise<HealthResponse>)
       .then((data) => setServer(data.ok ? 'dziala' : 'brak'))
       .catch(() => setServer('brak'));

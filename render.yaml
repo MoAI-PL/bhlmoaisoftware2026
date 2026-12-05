@@ -1,0 +1,17 @@
+# Deploy serwera na Render (Blueprint). Darmowy plan usypia po ~15 min bez ruchu,
+# a pliki znikają przy restarcie, więc baza startuje pusta (dane demo wgrywa T42).
+services:
+  - type: web
+    name: cyfrowa-tarcza-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start -w server
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: DB_PATH
+        value: data/cyfrowa-tarcza.sqlite

@@ -20,7 +20,7 @@
     "check:contrast": "node shared/design/contrast-check.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -17,7 +17,7 @@ Drużyna: Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny.
 
 ## Uruchomienie lokalne
 
-Wymagany Node.js 20+.
+Wymagany Node.js 22.13+ (serwer używa wbudowanego `node:sqlite`).
 
 ```bash
 npm install
@@ -68,3 +68,13 @@ Szczegóły protokołu: [docs/data-model.md](docs/data-model.md).
 | `GET` | `/state` | aktualny stan encji po LWW per pole (podgląd, reset demo) |
 
 Baza: SQLite przez wbudowany moduł `node:sqlite` (bez kompilacji natywnej). Plik domyślnie w `server/data/`, ścieżkę zmienia zmienna `DB_PATH`.
+
+## Wdrożenie serwera (Render)
+
+Konfiguracja jest w [render.yaml](render.yaml): darmowy plan, region Frankfurt, health check na `/health`.
+
+1. Render → **New → Blueprint** → wybierz to repo. Render sam odczyta `render.yaml`.
+2. Po buildzie serwer jest pod adresem `https://cyfrowa-tarcza-api.onrender.com` (nazwa może dostać dopisek, jeśli jest zajęta).
+3. Front dostaje ten adres w zmiennej `VITE_API_URL` (przykład w `app/.env.example`).
+
+Darmowy Render usypia serwer po ok. 15 min bez ruchu, a pierwsze zapytanie budzi go przez ok. minutę. Przy restarcie baza startuje pusta, więc przed pokazem trzeba go obudzić i wgrać dane demo.
