@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { HealthResponse } from '@moai/shared';
+import { ResourceMap } from './map/ResourceMap';
+import { demoResources } from './map/demoResources';
 
 type ServerState = 'sprawdzam' | 'dziala' | 'brak';
 
 export function App() {
   const [server, setServer] = useState<ServerState>('sprawdzam');
+  // TODO(T11): zamienić na zasoby z bazy lokalnej (Dexie, useLiveQuery).
+  const resources = useMemo(() => demoResources(), []);
 
   useEffect(() => {
     fetch('/api/health')
@@ -14,14 +18,16 @@ export function App() {
   }, []);
 
   return (
-    <main className="screen">
-      <h1>Cyfrowa Tarcza</h1>
-      <p>Szkielet aplikacji działa.</p>
-      <p className={`status status--${server}`}>
-        {server === 'sprawdzam' && 'Sprawdzam połączenie z serwerem…'}
-        {server === 'dziala' && '● Serwer odpowiada'}
-        {server === 'brak' && '○ Brak połączenia z serwerem'}
-      </p>
+    <main className="page stack">
+      <header className="row app-header">
+        <h1>Cyfrowa Tarcza</h1>
+        <span className={`status status--${server}`}>
+          {server === 'sprawdzam' && 'Sprawdzam serwer…'}
+          {server === 'dziala' && '● Serwer odpowiada'}
+          {server === 'brak' && '○ Brak serwera'}
+        </span>
+      </header>
+      <ResourceMap resources={resources} />
     </main>
   );
 }

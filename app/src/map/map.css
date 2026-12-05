@@ -1,0 +1,142 @@
+/* Mapa zasobów (T15). Kolory i rozmiary tylko z tokenów design systemu (T05). */
+
+.res-map-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.res-map {
+  height: 60vh;
+  min-height: 320px;
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  /* Leaflet ma własne z-indeksy do 1000; trzymamy je w obrębie mapy. */
+  isolation: isolate;
+}
+
+.res-map-hint {
+  margin: 0;
+}
+
+/* --- Filtr kategorii: przewijany poziomo pasek dużych przycisków --- */
+.chip-row {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+  scrollbar-width: thin;
+}
+
+.chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border-color: var(--c-primary);
+}
+
+/* --- Pinezka --- */
+.res-pin-wrap {
+  background: none;
+  border: none;
+}
+
+.res-pin {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--c-bg);
+  box-shadow: 0 0 0 2px var(--c-text);
+  cursor: pointer;
+}
+
+.res-pin__icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* Symbol stanu w rogu: drugi nośnik informacji obok koloru. */
+.res-pin__status {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c-bg);
+  color: var(--c-text);
+  box-shadow: 0 0 0 2px var(--c-text);
+}
+
+.res-pin__status-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.res-pin--ok { background: var(--c-ok); color: var(--c-on-ok); }
+.res-pin--warn { background: var(--c-warn); color: var(--c-on-warn); }
+.res-pin--danger { background: var(--c-danger); color: var(--c-on-danger); }
+.res-pin--unknown { background: var(--c-unknown); color: var(--c-on-unknown); }
+
+/* Świeżość: im starsze dane, tym bardziej przygaszona pinezka z przerywaną obwódką. */
+.res-pin--aging { opacity: 0.85; }
+.res-pin--stale {
+  opacity: 0.6;
+  box-shadow: none;
+  outline: 3px dashed var(--c-text);
+  outline-offset: 1px;
+}
+
+.res-pin--selected {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 var(--focus-w) var(--c-focus);
+}
+
+/* --- Karta szczegółów punktu --- */
+.res-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.res-card p {
+  margin: 0;
+}
+
+.res-card__icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
+.res-card__title {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.res-card__meta {
+  flex-wrap: wrap;
+}
+
+.res-card__level {
+  font-weight: var(--fw-bold);
+}
+
+.res-card__fresh {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.res-card__fresh--stale {
+  font-weight: var(--fw-bold);
+}

@@ -8,3 +8,12 @@
 .status {
   font-weight: var(--fw-bold);
 }
+
+.app-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  margin: 0;
+}
