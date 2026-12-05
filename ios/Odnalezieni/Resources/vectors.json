@@ -1,0 +1,139 @@
+{
+  "protocolVersion": 1,
+  "beacons": [
+    {
+      "name": "zwykłe okno 900 s",
+      "secretHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "secretBase64Url": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "unixSeconds": 1765012345,
+      "windowSeconds": 900,
+      "windowIndex": 1961124,
+      "windowIndexBytesHex": "00000000001deca4",
+      "beaconIdHex": "f04fe9ef4e4f2515a99672cf6430",
+      "beaconUuid": "0DA1F04F-E9EF-4E4F-2515-A99672CF6430"
+    },
+    {
+      "name": "ostatnia sekunda okna 900 s",
+      "secretHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "secretBase64Url": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "unixSeconds": 1765000799,
+      "windowSeconds": 900,
+      "windowIndex": 1961111,
+      "windowIndexBytesHex": "00000000001dec97",
+      "beaconIdHex": "7621ed8d6c1d2aa69034c73af0e7",
+      "beaconUuid": "0DA17621-ED8D-6C1D-2AA6-9034C73AF0E7"
+    },
+    {
+      "name": "pierwsza sekunda następnego okna 900 s",
+      "secretHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "secretBase64Url": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "unixSeconds": 1765000800,
+      "windowSeconds": 900,
+      "windowIndex": 1961112,
+      "windowIndexBytesHex": "00000000001dec98",
+      "beaconIdHex": "51ee5fe5b257347edf4fc1eeb31c",
+      "beaconUuid": "0DA151EE-5FE5-B257-347E-DF4FC1EEB31C"
+    },
+    {
+      "name": "tryb demo, okno 30 s",
+      "secretHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "secretBase64Url": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "unixSeconds": 1765012345,
+      "windowSeconds": 30,
+      "windowIndex": 58833744,
+      "windowIndexBytesHex": "000000000381bb50",
+      "beaconIdHex": "ea04d78c68e205a6e2150d541f14",
+      "beaconUuid": "0DA1EA04-D78C-68E2-05A6-E2150D541F14"
+    },
+    {
+      "name": "tryb demo, granica okna 30 s",
+      "secretHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "secretBase64Url": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "unixSeconds": 1765012500,
+      "windowSeconds": 30,
+      "windowIndex": 58833750,
+      "windowIndexBytesHex": "000000000381bb56",
+      "beaconIdHex": "a8021921d0d2f15bd084fd272bb4",
+      "beaconUuid": "0DA1A802-1921-D0D2-F15B-D084FD272BB4"
+    },
+    {
+      "name": "okno zerowe",
+      "secretHex": "f3a91c07d2e4b85a6c3e19f0a7d248be5c06e1b73d9fa24860c5e8173b2d4af9",
+      "secretBase64Url": "86kcB9LkuFpsPhnwp9JIvlwG4bc9n6JIYMXoFzstSvk",
+      "unixSeconds": 0,
+      "windowSeconds": 900,
+      "windowIndex": 0,
+      "windowIndexBytesHex": "0000000000000000",
+      "beaconIdHex": "f45597f6804d2189f79ecc991e68",
+      "beaconUuid": "0DA1F455-97F6-804D-2189-F79ECC991E68"
+    },
+    {
+      "name": "inny sekret",
+      "secretHex": "f3a91c07d2e4b85a6c3e19f0a7d248be5c06e1b73d9fa24860c5e8173b2d4af9",
+      "secretBase64Url": "86kcB9LkuFpsPhnwp9JIvlwG4bc9n6JIYMXoFzstSvk",
+      "unixSeconds": 1765065600,
+      "windowSeconds": 900,
+      "windowIndex": 1961184,
+      "windowIndexBytesHex": "00000000001dece0",
+      "beaconIdHex": "bfa90c1063c81ba116b93309818d",
+      "beaconUuid": "0DA1BFA9-0C10-63C8-1BA1-16B93309818D"
+    }
+  ],
+  "sightingIds": [
+    {
+      "beaconIdHex": "7621ed8d6c1d2aa69034c73af0e7",
+      "seenAt": 1765012345,
+      "hashInput": "7621ed8d6c1d2aa69034c73af0e7_29416872",
+      "id": "a0b389e403dbb71a"
+    },
+    {
+      "beaconIdHex": "7621ed8d6c1d2aa69034c73af0e7",
+      "seenAt": 1765012379,
+      "hashInput": "7621ed8d6c1d2aa69034c73af0e7_29416872",
+      "id": "a0b389e403dbb71a"
+    },
+    {
+      "beaconIdHex": "7621ed8d6c1d2aa69034c73af0e7",
+      "seenAt": 1765012380,
+      "hashInput": "7621ed8d6c1d2aa69034c73af0e7_29416873",
+      "id": "84ec22592aa4cb4f"
+    }
+  ],
+  "distances": [
+    {
+      "rssi": -40,
+      "meters": 0.174,
+      "label": "< 2 m"
+    },
+    {
+      "rssi": -59,
+      "meters": 1,
+      "label": "< 2 m"
+    },
+    {
+      "rssi": -70,
+      "meters": 2.754,
+      "label": "ok. 5 m"
+    },
+    {
+      "rssi": -84,
+      "meters": 10,
+      "label": "ok. 5 m"
+    },
+    {
+      "rssi": -100,
+      "meters": 43.652,
+      "label": "> 30 m"
+    }
+  ],
+  "frames": {
+    "msgId": 7,
+    "frameSize": 12,
+    "payloadText": "{\"type\":\"done\"}",
+    "framesHex": [
+      "0700000000037b2274797065",
+      "070000010003223a22646f6e",
+      "07010002000365227d"
+    ]
+  }
+}
