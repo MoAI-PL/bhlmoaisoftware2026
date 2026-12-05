@@ -38,14 +38,14 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O10 | P0 | iOS: mapa oraz toasty i wibracje trybu demo | O08 | `ios/Odnalezieni/Views/SightingMapView.swift`, `ios/Odnalezieni/ContentView.swift` | gotowe | Kamila | 22:13 | 22:21 |
 | O11 | P0 | Silnik symulatora | O02, O04 | `app/src/sim/engine.ts`, `scenarios.ts`, `engine.test.ts` | gotowe | Łukasz | 20:02 | 20:03 |
 | O12 | P0 | Interfejs symulatora | O11 | `app/src/App.tsx`, `app/src/components/*`, `app/src/styles.css` | gotowe | Łukasz | 20:07 | 20:13 |
-| O13 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym i poprawki | O09, O10 | poprawki w `ios/` (kto co poprawia, uzgadnia człowiek) | w trakcie | Kamila | 23:13 | |
+| O13 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym i poprawki | O09, O10 | poprawki w `ios/` (kto co poprawia, uzgadnia człowiek) | gotowe | Kamila | 23:13 | 00:21 |
 | O14 | P1 | Szczebel 2: czysty BLE GATT | O07 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `Framing.swift` | do sprawdzenia | Zuzanna | 21:06 | 21:12 |
 | O15 | P1 | Szczebel 3: skrzynka online | O02, O05 | `server/**`, `render.yaml`, `ios/Odnalezieni/Core/OnlineBox.swift` | do sprawdzenia | Łukasz | 21:02 | 21:05 |
 | O16 | P2 | Szczebel 4: paczka śladów w QR | O09 | `ios/Odnalezieni/Views/BatchQRView.swift` | w trakcie | Zuzanna | 00:09 | |
-| O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519) | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | zablokowane | | | |
+| O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519) | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | do wzięcia | | | |
 | O18 | P0 | README: problem, rozwiązanie, architektura, technologie i licencje, link do symulatora, instalacja | O10, O12 | `README.md` | gotowe | Kamila | 22:25 | 22:26 |
-| O19 | P0 | Prezentacja: treść slajdów, scenka co do minuty, odpowiedzi na pytania jury | O13, O18 | `docs/prezentacja.md` | zablokowane | | | |
-| O20 | P0 | Nagranie wideo scenki (plan awaryjny) i code freeze 11:30 | O13 | – | zablokowane | | | |
+| O19 | P0 | Prezentacja: treść slajdów, scenka co do minuty, odpowiedzi na pytania jury | O13, O18 | `docs/prezentacja.md` | do wzięcia | | | |
+| O20 | P0 | Nagranie wideo scenki (plan awaryjny) i code freeze 11:30 | O13 | – | do wzięcia | | | |
 
 ## Kiedy zadanie jest gotowe
 
