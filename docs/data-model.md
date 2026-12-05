@@ -74,11 +74,15 @@ Każdy rekord lokalny (`LocalRecord`) pamięta znacznik HLC ostatniej zmiany **k
 
 1. **Zwykłe pola: LWW per pole.** Pole przyjmuje wartość ze zdarzenia, jeśli `event.hlc > fieldHlc[pole]`. Zmiany różnych pól tej samej encji nie kasują się nawzajem.
 2. **Pola krytyczne** (`CRITICAL_FIELDS`: `resource.status`, `resource.level`, `incident.status`, `incident.teamId`):
-   jeśli `event.base[pole]` ≠ lokalne `fieldHlc[pole]` i lokalna wartość jest inna niż przychodząca, to obie strony zmieniły pole niezależnie. Wtedy:
+   jeśli lokalne `fieldHlc[pole]` jest nowsze niż `event.base[pole]` (autor zmiany nie widział naszej wersji) i wartości się różnią, to obie strony zmieniły pole niezależnie. Wtedy:
    - tymczasowo stosujemy LWW (UI zawsze coś pokazuje),
    - zapisujemy `FieldConflict` i pokazujemy ekran **„Dwie wersje, wybierz”**,
-   - wybór człowieka to nowe zdarzenie `update` z nowym HLC, więc rozstrzygnięcie trafia do wszystkich.
+   - wybór człowieka to nowe zdarzenie `update` z nowym HLC, więc rozstrzygnięcie trafia do wszystkich,
+   - zmiana nowsza od obu wersji konfliktu (np. czyjeś rozstrzygnięcie) sama zamyka ten konflikt na każdym urządzeniu.
+
+   Kod: [`shared/sync/merge.ts`](../shared/sync/merge.ts), testy obok.
 3. `create` dla istniejącego `entityId` traktujemy jak `update` wszystkich pól.
+4. Scenariusz demo ma stały, najstarszy możliwy znacznik (`ms = 0`). Każdy telefon wgrywa go o innej porze, a każda prawdziwa zmiana musi z nim wygrać bez fałszywych konfliktów.
 
 ## 5. API serwera
 
