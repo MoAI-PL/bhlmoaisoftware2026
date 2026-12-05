@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { CourierScreen } from './courier/CourierScreen';
 import { DesignPreview } from './DesignPreview';
+import { DbPreview } from './DbPreview';
 import '@moai/shared/design/tokens.css';
 import '@moai/shared/design/base.css';
 import './index.css';
@@ -11,6 +12,7 @@ import './index.css';
 const SCREENS: Record<string, () => React.JSX.Element> = {
   '#kurier': CourierScreen,
   '#design': DesignPreview,
+  '#db': DbPreview,
 };
 
 function Root() {
