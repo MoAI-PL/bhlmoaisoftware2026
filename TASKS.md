@@ -96,4 +96,4 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O30 | po zablokowaniu i odblokowaniu telefonu wymiana A → B → C działa bez ponownego uruchamiania apki |
 | O31 | przy ponad 200 wpisach wymiana GATT kończy się w 15 s, `npm test -w shared` przechodzi |
 | O32 | przy każdej odmowie widać jasny komunikat, apka działa dalej |
-| O33 | P1 | Test wymiany bez telefonów: model zasad z O21 i O31 (digest tylko przy brakach, zbieranie zmian przez 1 s, limit 200) na 3–5 telefonach w Node | O21, O31 | `shared/test/mesh.test.ts` | w trakcie | Zuzanna | 00:58 | |
+| O33 | brak pętli, ślad dociera A → B → C, licznik wymian rośnie tylko przy nowych wpisach, `npm test -w shared` przechodzi |
