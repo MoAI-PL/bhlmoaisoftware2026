@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+__pycache__/
+.venv/
+venv/
+
+# Build output
+dist/
+build/
+.next/
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tooling and notes
+CLAUDE.md
+.claude/
+AGENTS.md
+.cursor/
+.cursorrules
+.github/copilot-instructions.md
+*.prompt.md
+MASTER_PROMPT.md
+.aider*
+notes/
