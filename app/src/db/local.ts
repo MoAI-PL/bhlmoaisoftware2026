@@ -1,0 +1,163 @@
+// Zapis zmian na urządzeniu. Zmiany lokalne i te z sync/QR przechodzą przez
+// applyEvent(), więc wszędzie działa ta sama reguła scalania.
+import {
+  formatHlc,
+  HLC_ZERO,
+  receiveHlc,
+  tickHlc,
+  type Channel,
+  type EntityMap,
+  type EntityName,
+  type Hlc,
+  type HlcState,
+  type Id,
+  type SyncEvent,
+} from '@moai/shared';
+import { db, type OutboxRow } from './db';
+import { mergeEvent } from './merge';
+
+const ENTITY_TABLES = ['resource', 'report', 'vote', 'incident', 'team'] as const;
+
+// --- deviceId i zegar HLC ---
+
+let deviceIdCache: Id | null = null;
+
+/** Pseudonimowe id urządzenia, tworzone przy pierwszym uruchomieniu. */
+export async function getDeviceId(): Promise<Id> {
+  if (deviceIdCache) return deviceIdCache;
+  const row = await db.meta.get('deviceId');
+  if (row) return (deviceIdCache = row.value as Id);
+  const id = crypto.randomUUID();
+  await db.meta.put({ key: 'deviceId', value: id });
+  return (deviceIdCache = id);
+}
+
+async function readClock(): Promise<HlcState> {
+  return ((await db.meta.get('hlc'))?.value as HlcState | undefined) ?? HLC_ZERO;
+}
+
+/** Wołać wewnątrz transakcji obejmującej meta. */
+async function nextLocalHlc(deviceId: Id): Promise<Hlc> {
+  const next = tickHlc(await readClock(), Date.now());
+  await db.meta.put({ key: 'hlc', value: next });
+  return formatHlc(next, deviceId);
+}
+
+// --- zdarzenia ---
+
+/** Zwraca false, gdy zdarzenie było już znane. Wołać wewnątrz transakcji z tabelą encji i seen. */
+async function applyEvent(event: SyncEvent): Promise<boolean> {
+  if (await db.seen.get(event.id)) return false;
+  const table = db.entityTable(event.entity);
+  const current = await table.get(event.entityId);
+  const { row } = mergeEvent(current, event);
+  await table.put(row);
+  await db.seen.put({ id: event.id });
+  return true;
+}
+
+/** Zdarzenie → baza → outbox, w jednej transakcji. */
+async function recordLocalChange<E extends EntityName>(
+  entity: E,
+  entityId: Id,
+  op: 'create' | 'update',
+  fields: Partial<EntityMap[E]>,
+): Promise<SyncEvent<E>> {
+  const deviceId = await getDeviceId();
+  return db.transaction('rw', [db.table(entity), db.seen, db.outbox, db.meta], async () => {
+    const current = await db.entityTable(entity).get(entityId);
+    // base = HLC pól sprzed zmiany; po nim T14 pozna, że ktoś równolegle zmienił to samo pole
+    const base =
+      op === 'update' && current
+        ? (Object.fromEntries(
+            Object.keys(fields)
+              .filter((f) => current.fieldHlc[f as keyof EntityMap[E]] !== undefined)
+              .map((f) => [f, current.fieldHlc[f as keyof EntityMap[E]]]),
+          ) as SyncEvent<E>['base'])
+        : undefined;
+
+    const event: SyncEvent<E> = {
+      id: crypto.randomUUID(),
+      entity,
+      entityId,
+      op,
+      fields,
+      hlc: await nextLocalHlc(deviceId),
+      ...(base && Object.keys(base).length > 0 ? { base } : {}),
+      deviceId,
+      channel: 'online',
+    };
+
+    await applyEvent(event);
+    await db.outbox.add({ ...event, queuedAt: Date.now(), attempts: 0 } as OutboxRow);
+    return event;
+  });
+}
+
+/** data.id musi być ustawione (crypto.randomUUID()). */
+export function createEntity<E extends EntityName>(entity: E, data: EntityMap[E]): Promise<SyncEvent<E>> {
+  return recordLocalChange(entity, data.id, 'create', data);
+}
+
+/** Do zdarzenia trafiają tylko podane pola, np. updateEntity('resource', id, { level: 40 }). */
+export function updateEntity<E extends EntityName>(
+  entity: E,
+  entityId: Id,
+  fields: Partial<EntityMap[E]>,
+): Promise<SyncEvent<E>> {
+  return recordLocalChange(entity, entityId, 'update', fields);
+}
+
+/** Zdarzenia z serwera albo z QR. Zwraca, ile było nowych (do paska „przeniesiono 3”). */
+export async function applyRemoteEvents(events: SyncEvent[], channel?: Channel): Promise<number> {
+  if (events.length === 0) return 0;
+  return db.transaction('rw', [...ENTITY_TABLES.map((t) => db.table(t)), db.seen, db.meta], async () => {
+    let clock = await readClock();
+    let applied = 0;
+    for (const e of events) {
+      const event = channel && !e.channel ? { ...e, channel } : e;
+      if (await applyEvent(event)) applied += 1;
+      // także dla znanych zdarzeń: nasza następna zmiana ma być po wszystkim, co widzieliśmy
+      clock = receiveHlc(clock, event.hlc, Date.now());
+    }
+    await db.meta.put({ key: 'hlc', value: clock });
+    return applied;
+  });
+}
+
+// --- outbox (T13, T18) ---
+
+export async function peekOutbox(limit = 100): Promise<OutboxRow[]> {
+  return db.outbox.orderBy('seq').limit(limit).toArray();
+}
+
+/** eventIds = PushResponse.accepted */
+export async function ackOutbox(eventIds: Id[]): Promise<void> {
+  if (eventIds.length === 0) return;
+  await db.outbox.where('id').anyOf(eventIds).delete();
+}
+
+export async function markOutboxAttempt(eventIds: Id[]): Promise<void> {
+  await db.outbox.where('id').anyOf(eventIds).modify((row) => {
+    row.attempts += 1;
+  });
+}
+
+// --- kursor sync: seq ostatniego zdarzenia pobranego z serwera ---
+
+export async function getSyncCursor(): Promise<number> {
+  return ((await db.meta.get('cursor'))?.value as number | undefined) ?? 0;
+}
+
+export async function setSyncCursor(cursor: number): Promise<void> {
+  await db.meta.put({ key: 'cursor', value: cursor });
+}
+
+/** Do „Reset demo” (T42). deviceId zostaje. */
+export async function clearLocalData(): Promise<void> {
+  await db.transaction('rw', db.tables, async () => {
+    const deviceId = await db.meta.get('deviceId');
+    await Promise.all(db.tables.map((t) => t.clear()));
+    if (deviceId) await db.meta.put(deviceId);
+  });
+}
