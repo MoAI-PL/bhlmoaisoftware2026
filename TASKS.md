@@ -27,7 +27,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | ID | P | Zadanie | Zależy od | Pliki | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|---|
 | O01 | P0 | Reset repo: usunięcie starych plików, nowe `.gitignore`, główny `package.json` (workspaces `app`, `shared`, `server`), krótki `README.md`, ta tablica | – | wszystko w głównym katalogu | gotowe | Zuzanna | 19:53 | 19:58 |
-| O02 | P0 | Protokół w `shared/`: haszowanie, UUID, id wpisu, walidacja, scalanie, digest/batch, ramki, token ratownika; wektory dla Swifta; `docs/protokol.md` | O01 | `shared/**`, `docs/protokol.md` | do wzięcia | | | |
+| O02 | P0 | Protokół w `shared/`: haszowanie, UUID, id wpisu, walidacja, scalanie, digest/batch, ramki, token ratownika; wektory dla Swifta; `docs/protokol.md` | O01 | `shared/**`, `docs/protokol.md` | w trakcie | Łukasz | 19:58 | |
 | O03 | P0 | Szkielet iOS i budowanie `.ipa` w Actions (bramka 45 min) | O01 | `ios/project.yml`, `ios/Odnalezieni/OdnalezieniApp.swift`, `ios/Odnalezieni/ContentView.swift`, `.github/workflows/ios-build.yml` | w trakcie | Kamila | 19:59 | |
 | O04 | P0 | Szkielet symulatora i deploy na Pages | O01 | `app/package.json`, `app/index.html`, `app/vite.config.ts`, `app/tsconfig.json`, `app/src/main.tsx`, `.github/workflows/deploy-pages.yml` | do wzięcia | | | |
 | O05 | P0 | iOS: modele, krypto, baza | O02, O03 | `ios/Odnalezieni/Core/Models.swift`, `CryptoEngine.swift`, `SightingStore.swift`, `ios/Odnalezieni/Resources/vectors.json` | zablokowane | | | |
