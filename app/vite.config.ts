@@ -11,6 +11,8 @@ const apiProxy = {
 };
 
 export default defineConfig({
+  // GitHub Pages publikuje pod /<nazwa repo>/, lokalnie aplikacja jest pod /
+  base: process.env.BASE_PATH ?? '/',
   plugins: [
     react(),
     // Service worker trzyma aplikację w cache, więc po pierwszym wejściu startuje bez sieci
@@ -22,7 +24,8 @@ export default defineConfig({
         short_name: 'Cyfrowa Tarcza',
         description: 'Zgłoszenia, zasoby i koordynacja pomocy także bez internetu.',
         lang: 'pl',
-        start_url: '/',
+        start_url: '.',
+        scope: '.',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#ffffff',
@@ -37,7 +40,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,pmtiles}'],
         // plik mapy ma ok. 2,2 MB, domyślny limit to 2 MB
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        navigateFallback: '/index.html',
+        navigateFallback: 'index.html',
         // dane idą przez IndexedDB i sync, API nigdy nie odpowiada z cache
         navigateFallbackDenylist: [/^\/api/],
         cleanupOutdatedCaches: true,

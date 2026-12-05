@@ -6,7 +6,7 @@ import { leafletLayer } from 'protomaps-leaflet';
 // bo zasady OSM nie pozwalają używać ich serwerów offline.
 // Plik to wycinek danych OSM (Protomaps, zoom 12-15) dla obszaru demo,
 // skąd i jak go odtworzyć: docs/offline-map.md
-const MAP_FILE = '/maps/praga.pmtiles';
+const MAP_FILE = `${import.meta.env.BASE_URL}maps/praga.pmtiles`;
 
 export const MAP_BOUNDS = L.latLngBounds([52.243, 21.015], [52.27, 21.06]);
 export const MAP_MIN_ZOOM = 13;

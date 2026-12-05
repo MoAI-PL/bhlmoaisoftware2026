@@ -69,6 +69,14 @@ Szczegóły protokołu: [docs/data-model.md](docs/data-model.md).
 
 Baza: SQLite przez wbudowany moduł `node:sqlite` (bez kompilacji natywnej). Plik domyślnie w `server/data/`, ścieżkę zmienia zmienna `DB_PATH`.
 
+## Wdrożenie frontu (GitHub Pages)
+
+Każdy push na `main` buduje i publikuje front przez GitHub Actions ([.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)), więc wersja online to zawsze aktualny `main`.
+
+- Adres: **https://moai-pl.github.io/bhlmoaisoftware2026/**
+- Front łączy się z serwerem na Render (`VITE_API_URL` ustawione w workflow).
+- Jednorazowo w repo: **Settings → Pages → Source: GitHub Actions**.
+
 ## Wdrożenie serwera (Render)
 
 Konfiguracja jest w [render.yaml](render.yaml): darmowy plan, region Frankfurt, health check na `/health`.
