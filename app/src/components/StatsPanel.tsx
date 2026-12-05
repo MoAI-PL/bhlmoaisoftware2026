@@ -1,24 +1,10 @@
 import type { SimStats } from '../sim/engine.ts';
 import { COLORS } from './SimMap.tsx';
+import { arrivalMinutes, clock, hops } from './format.ts';
 
 interface Props {
   stats: SimStats;
   people: number;
-}
-
-function clock(seconds: number): string {
-  const s = Math.floor(seconds);
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return h > 0 ? `${h}:${pad(m)}:${pad(s % 60)}` : `${pad(m)}:${pad(s % 60)}`;
-}
-
-function hops(n: number): string {
-  if (n === 0) return 'bezpośrednio';
-  if (n === 1) return '1 skok';
-  const last = n % 10;
-  return last >= 2 && last <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} skoki` : `${n} skoków`;
 }
 
 // Pokazujemy tylko pierwszy wpis z paczki, żeby podgląd był czytelny
@@ -45,7 +31,7 @@ export function StatsPanel({ stats, people }: Props) {
         {arrived ? (
           <>
             <span className="arrival-label">Ślad dotarł do rodziny po</span>
-            <strong>{Math.max(1, Math.round(stats.arrivedAfterS! / 60))} min</strong>
+            <strong>{arrivalMinutes(stats.arrivedAfterS!)} min</strong>
             <span className="arrival-sub">Ania, {hops(stats.arrivedHops ?? 0)}</span>
           </>
         ) : (

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ControlPanel } from './components/ControlPanel.tsx';
 import { EffectQueue, SimMap } from './components/SimMap.tsx';
+import { StageHud } from './components/StageHud.tsx';
 import { StatsPanel } from './components/StatsPanel.tsx';
 import { DEFAULT_CONFIG, SimEngine } from './sim/engine.ts';
 import type { SimStats } from './sim/engine.ts';
@@ -30,7 +31,8 @@ export function App() {
 
   const speedRef = useRef(speed);
   speedRef.current = speed;
-  const autoStartRef = useRef(false);
+  // pierwsza symulacja rusza sama, żeby na pokazie nic nie klikać
+  const autoStartRef = useRef(true);
 
   // nowy silnik przy każdej zmianie ustawień
   useEffect(() => {
@@ -100,6 +102,7 @@ export function App() {
 
       <main className="stage">
         <SimMap engine={engine} effects={effects} />
+        <StageHud stats={stats} people={settings.people} />
       </main>
 
       <aside className="side">

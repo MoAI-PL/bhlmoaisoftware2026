@@ -240,6 +240,114 @@ button.scenario {
   word-break: break-all;
 }
 
+/* duże liczby na mapie, czytelne z końca sali */
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* z lewej miejsce na przyciski zoomu, z dołu na podpis OpenStreetMap */
+  padding: 12px 16px 28px 58px;
+}
+
+.hud-tiles {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hud-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: rgba(11, 15, 20, 0.82);
+  border: 1px solid var(--line);
+}
+
+.hud-tile span {
+  color: var(--muted);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hud-tile strong {
+  font-size: 3.2rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-tile small {
+  font-size: 1.6rem;
+  color: var(--muted);
+}
+
+.hud-tile.carriers strong {
+  color: var(--accent);
+}
+
+.hud-banner {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 14px 28px;
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(11, 15, 20, 0.82);
+  border: 1px solid var(--line);
+}
+
+.hud-banner strong {
+  font-size: 2rem;
+}
+
+.hud-banner span {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.hud-banner.found {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0f14;
+  box-shadow: 0 8px 40px rgba(255, 176, 32, 0.45);
+  animation: hud-pop 0.5s ease-out;
+}
+
+.hud-banner.found strong {
+  font-size: 3rem;
+}
+
+.hud-banner.found span {
+  color: #0b0f14;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+@keyframes hud-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-banner.found {
+    animation: none;
+  }
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
@@ -258,5 +366,31 @@ button.scenario {
 
   .side {
     border-left: none;
+  }
+
+  .hud {
+    padding: 8px 8px 24px 52px;
+  }
+
+  .hud-tile {
+    padding: 6px 12px;
+  }
+
+  .hud-tile strong {
+    font-size: 1.8rem;
+  }
+
+  .hud-tile small {
+    font-size: 1rem;
+  }
+
+  .hud-banner strong,
+  .hud-banner.found strong {
+    font-size: 1.3rem;
+  }
+
+  .hud-banner span,
+  .hud-banner.found span {
+    font-size: 0.9rem;
   }
 }
