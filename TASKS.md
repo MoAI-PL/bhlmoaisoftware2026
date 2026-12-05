@@ -30,7 +30,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O02 | P0 | Protokół w `shared/`: haszowanie, UUID, id wpisu, walidacja, scalanie, digest/batch, ramki, token ratownika; wektory dla Swifta; `docs/protokol.md` | O01 | `shared/**`, `docs/protokol.md` | gotowe | Łukasz | 19:58 | 20:01 |
 | O03 | P0 | Szkielet iOS i budowanie `.ipa` w Actions (bramka 45 min) | O01 | `ios/project.yml`, `ios/Odnalezieni/OdnalezieniApp.swift`, `ios/Odnalezieni/ContentView.swift`, `.github/workflows/ios-build.yml` | gotowe | Kamila | 19:56 | 20:39 |
 | O04 | P0 | Szkielet symulatora i deploy na Pages | O01 | `app/package.json`, `app/index.html`, `app/vite.config.ts`, `app/tsconfig.json`, `app/src/main.tsx`, `.github/workflows/deploy-pages.yml` | gotowe | Zuzanna | 19:57 | 19:59 |
-| O05 | P0 | iOS: modele, krypto, baza | O02, O03 | `ios/Odnalezieni/Core/Models.swift`, `CryptoEngine.swift`, `SightingStore.swift`, `ios/Odnalezieni/Resources/vectors.json` | do wzięcia | | | |
+| O05 | P0 | iOS: modele, krypto, baza | O02, O03 | `ios/Odnalezieni/Core/Models.swift`, `CryptoEngine.swift`, `SightingStore.swift`, `ios/Odnalezieni/Resources/vectors.json` | w trakcie | Zuzanna | 20:40 | |
 | O06 | P0 | iOS: beacon BLE i GPS | O05 | `ios/Odnalezieni/Mesh/BeaconManager.swift`, `LocationManager.swift` | zablokowane | | | |
 | O07 | P0 | iOS: wymiana przez Multipeer | O05 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift` | zablokowane | | | |
 | O08 | P0 | iOS: koordynator i Diagnostyka | O06, O07 | `ios/Odnalezieni/Core/MeshCoordinator.swift`, `ios/Odnalezieni/Views/DiagnosticsView.swift` | zablokowane | | | |
