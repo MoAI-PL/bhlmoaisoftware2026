@@ -92,10 +92,12 @@ Ten sam JSON na każdym szczeblu drabiny łączności:
 {"type":"done"}
 ```
 
-1. Obie strony wysyłają `digest`: `id` niewygasłych wpisów, maks. 200 najnowszych.
-2. Po cudzym `digest` każda strona odsyła `batch` z wpisami, których druga strona nie ma: z `hops + 1`, po maks. 50 w wiadomości, bez wpisów z `hops >= 10` i bez wygasłych.
+1. Po połączeniu obie strony wysyłają `digest`: `id` niewygasłych wpisów, maks. 200 najnowszych.
+2. Po cudzym `digest` każda strona odsyła `batch` z wpisami, których druga strona nie ma: z `hops + 1`, po maks. 50 w wiadomości, razem maks. 200 najnowszych, bez wpisów z `hops >= 10` i bez wygasłych. Gdy cudzy `digest` jest pełny (200 id), nie wysyłamy wpisów starszych niż najstarszy znany nam wpis z tego `digest`, bo druga strona pewnie już je ma.
 3. Na koniec każda strona wysyła `done`.
 4. Odbiorca waliduje, deduplikuje i zapisuje wpisy, loguje to w Diagnostyce, a w trybie demo pokazuje toast i wibruje.
+5. Nowe wpisy (własne wykrycie albo paczka od kogoś) wywołują nowy `digest` do pozostałych połączonych telefonów. Zmiany z 1 s idą jednym `digest`.
+6. Na cudzy `digest` odpowiadamy swoim `digest` tylko wtedy, gdy są w nim `id`, których nie mamy, i nie prosiliśmy już o dokładnie te same. Zgodne bazy milkną, więc dwa telefony nie odbijają sobie `digest` w nieskończoność. Licznik wymian rośnie tylko, gdy przeszedł choć jeden wpis.
 
 Wiadomość z nieznanym `type`, `digest` z ponad 200 id albo `batch` z ponad 50 wpisami odrzucamy w całości. W Swift trzeba napisać własne `Codable` z polem `type`, bo domyślne kodowanie enuma z wartościami daje inny JSON.
 
@@ -113,6 +115,12 @@ Wiadomości mają kilka KB, a BLE przenosi małe pakiety, więc dzielimy je na r
 - odbiorca składa ramki po `msgId` i `index` (kolejność nie ma znaczenia) i porzuca niepełną wiadomość po 10 s.
 
 Wzorzec: `shared/src/framing.ts`, przykład ramek w `vectors.json` (`frames`).
+
+Połączenie GATT (`ios/Odnalezieni/Mesh/GattSyncManager.swift`):
+
+- serwis `6F646E31-0000-4000-8000-000000000001`, charakterystyka `…0002` do zapisu (centrala → serwer), `…0003` z powiadomieniami (serwer → centrala); serwisu nie reklamujemy, telefony znajdują się po beaconie `0DA1…`;
+- łączy się telefon o mniejszym `beaconIdHex`, żeby dwa telefony nie łączyły się naraz;
+- ponowna próba z tym samym telefonem po 120 s, w trybie demo po 10 s; połączenie zamykamy po wymianie albo po 15 s.
 
 ## 6. Kody QR
 
@@ -147,7 +155,7 @@ Serwer w `server/` (Node 22, wbudowane `node:http` i `node:sqlite`, bez zależno
 
 Ustalenia:
 
-- Wysłanie do skrzynki liczy się jak przekazanie: telefon wysyła wpisy z `hops + 1` i pomija te z `hops >= 10`, tak samo jak w `batch`. Serwer zapisuje je bez zmian.
+- Wysłanie do skrzynki liczy się jak przekazanie: telefon wysyła maks. 1000 najnowszych wpisów z `hops + 1` i pomija te z `hops >= 10`, tak samo jak w `batch`. Serwer zapisuje je bez zmian.
 - Rodzina pyta o okna 900 s z 48 h, a w trybie demo dodatkowo o okna 30 s tylko z ostatnich 2 h (pełne 48 h po 30 s to 5762 hashe na osobę, więcej niż limit). Do tego niewygasłe tokeny ratownika.
 - Apka synchronizuje się sama, gdy `NWPathMonitor` zgłosi internet, potem co 2 min, oraz przyciskiem „Sprawdź online”. Adres serwera jest stałą w `ios/Odnalezieni/Core/OnlineBox.swift`.
 

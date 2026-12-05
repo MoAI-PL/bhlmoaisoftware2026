@@ -111,7 +111,16 @@ final class OnlineBox: ObservableObject {
 
     // Przekazanie do skrzynki liczy się jak skok, tak samo jak batch w siatce
     private func upload() async throws -> Int {
-        let toSend = Array(store.batches(theirIds: []).joined().prefix(Self.uploadLimit))
+        // własny wybór zamiast store.batches, bo paczka w siatce ma limit 200, a skrzynka przyjmuje 1000
+        let now = Clock.now
+        let toSend: [Sighting] = store.book.newestFirst()
+            .filter { $0.expiresAt > now && $0.hops < Proto.maxHops }
+            .prefix(Self.uploadLimit)
+            .map { item in
+                var copy = item
+                copy.hops += 1
+                return copy
+            }
         guard !toSend.isEmpty else { return 0 }
         let _: UploadResponse = try await post("sightings", body: UploadRequest(sightings: toSend))
         return toSend.count
