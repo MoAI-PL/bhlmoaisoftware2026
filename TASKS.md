@@ -113,7 +113,7 @@ T70, T71 i T72 mogą iść równolegle. Każde zadanie rusza tylko swoje pliki.
 |---|---|---|---|---|---|---|---|
 | T70 | P0 | Szkielet iOS: `ios/project.yml` (XcodeGen), `OdnalezieniApp.swift`, `ContentView.swift`, workflow `.github/workflows/ios-build.yml` budujący `Odnalezieni-unsigned.ipa`. Człowiek potwierdza instalację przez Sideloadly (max 45 min, potem decyzja o planie B) | – | do wzięcia | | | |
 | T71 | P0 | Czyszczenie repo: usunąć stary `server/`, `render.yaml`, `keep-awake.yml`, stare `docs/`, stary kod w `app/src/`; pusty szkielet symulatora, który się buduje (offline mapa Pragi zostaje) | – | gotowe | Zuzia | 19:18 | 19:22 |
-| T72 | P0 | `shared/`: usunąć stare moduły, napisać protokół, krypto (HMAC, UUID beaconu, id wpisu, tokeny ratownika) i ramkowanie BLE z testami i wektorami dla Swifta; `docs/protokol.md` | – | w trakcie | Zuzia | 19:18 | |
+| T72 | P0 | `shared/`: usunąć stare moduły, napisać protokół, krypto (HMAC, UUID beaconu, id wpisu, tokeny ratownika) i ramkowanie BLE z testami i wektorami dla Swifta; `docs/protokol.md` | – | gotowe | Zuzia | 19:18 | 19:25 |
 | T73 | P0 | iOS: `Core/Models.swift`, `Core/CryptoEngine.swift`, `Core/SightingStore.swift` (+ `Resources/vectors.json`); zgodność z wektorami z T72 | T70, T72 | zablokowane | | | |
 | T74 | P0 | iOS: `Mesh/BeaconManager.swift` (nadawanie UUID `0DA1…`, skan, RSSI → odległość) i `Mesh/LocationManager.swift` | T70, T73 | zablokowane | | | |
 | T75 | P0 | iOS: `Mesh/MeshSyncManager.swift`: wymiana wpisów przez Multipeer (Bluetooth i Wi-Fi peer-to-peer), `digest` → `batch` → `done`, podbijanie `hops` | T70, T73 | zablokowane | | | |
@@ -121,7 +121,7 @@ T70, T71 i T72 mogą iść równolegle. Każde zadanie rusza tylko swoje pliki.
 | T76 | P0 | iOS: `Core/MeshCoordinator.swift` i `Views/DiagnosticsView.swift` (żywe logi, liczniki, tryb demo 30 s, test wektorów) | T73, T74, T75 | zablokowane | | | |
 | T77 | P0 | iOS: `Views/StatusView.swift`, `Views/FollowedView.swift`, `Views/QRCodeViews.swift` (mój QR, dodaj bliskiego, token ratownika) | T76 | zablokowane | | | |
 | T78 | P0 | iOS: `Views/SightingMapView.swift` (MapKit) oraz toasty i wibracje trybu demo w `ContentView.swift` | T76 | zablokowane | | | |
-| T79 | P0 | Silnik symulatora `app/src/sim/engine.ts`, `scenarios.ts`, test: 50–200 osób, BLE, przekazywanie dalej, czas dotarcia do rodziny | T71, T72 | zablokowane | | | |
+| T79 | P0 | Silnik symulatora `app/src/sim/engine.ts`, `scenarios.ts`, test: 50–200 osób, BLE, przekazywanie dalej, czas dotarcia do rodziny | T71, T72 | do wzięcia | | | |
 | T80 | P0 | Interfejs symulatora: `App.tsx`, `components/SimMap.tsx`, `components/ControlPanel.tsx`, `styles.css`; deploy na GitHub Pages | T79 | zablokowane | | | |
 | T81 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym (bez internetu) i poprawki | T77, T78 | zablokowane | | | |
 | T82 | P0 | Nowe `README.md`: opis, architektura, technologie i licencje, link do symulatora, instalacja przez Sideloadly | T78, T80 | zablokowane | | | |
