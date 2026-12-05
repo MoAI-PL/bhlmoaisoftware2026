@@ -138,6 +138,22 @@ export interface Team {
   members: number;
 }
 
+// „Jestem bezpieczny”
+
+/**
+ * Znak życia od mieszkańca. Id = deviceId, więc kolejny meldunek z tego samego
+ * telefonu nadpisuje poprzedni i sztab liczy telefony, a nie kliknięcia.
+ */
+export interface Checkin {
+  id: Id;
+  /** null, gdy nie było GPS ani wskazania na mapie */
+  location: GeoPoint | null;
+  /** ile osób jest razem z nadawcą bezpiecznych */
+  people: number;
+  createdAt: Millis;
+  channel: Channel;
+}
+
 // Synchronizacja
 
 export interface EntityMap {
@@ -146,6 +162,7 @@ export interface EntityMap {
   vote: Vote;
   incident: Incident;
   team: Team;
+  checkin: Checkin;
 }
 
 export type EntityName = keyof EntityMap;

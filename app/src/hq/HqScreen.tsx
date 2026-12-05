@@ -40,6 +40,8 @@ function matches(filter: Filter, { incident, score }: ScoredIncident): boolean {
 export function HqScreen() {
   const data = useIncidents();
   const teams = useEntities('team');
+  const checkins = useEntities('checkin') ?? [];
+  const safePeople = checkins.reduce((sum, c) => sum + c.people, 0);
   const [filter, setFilter] = useState<Filter>('all');
   const [selectedId, setSelectedId] = useState<Id | null>(null);
   const select = useCallback((id: Id | null) => setSelectedId(id), []);
@@ -66,6 +68,11 @@ export function HqScreen() {
           {plural(data.reportCount, 'zgłoszenie', 'zgłoszenia', 'zgłoszeń')} →{' '}
           <strong>{plural(data.items.length, 'incydent', 'incydenty', 'incydentów')}</strong>
           {suspicious > 0 && <> · {plural(suspicious, 'podejrzany', 'podejrzane', 'podejrzanych')}</>}
+          {checkins.length > 0 && (
+            <>
+              {' '}· <Icon name="circle-check" /> bezpieczni: {plural(safePeople, 'osoba', 'osoby', 'osób')} ({plural(checkins.length, 'meldunek', 'meldunki', 'meldunków')})
+            </>
+          )}
         </p>
         <div className="chip-row" role="toolbar" aria-label="Filtr incydentów">
           {FILTERS.map((f) => (

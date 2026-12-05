@@ -9,6 +9,7 @@ import { DbPreview } from './DbPreview';
 import { ensureDemoData } from './db/demoData';
 import { HqScreen } from './hq/HqScreen';
 import { ReportScreen } from './report/ReportScreen';
+import { SafeScreen } from './safe/SafeScreen';
 import { MyReportsScreen } from './resident/MyReportsScreen';
 import { startAutoSync } from './sync/autoSync';
 import '@moai/shared/design/tokens.css';
@@ -18,6 +19,7 @@ import './index.css';
 // Proste przełączanie ekranów po #, bez biblioteki routingu.
 const SCREENS: Record<string, () => React.JSX.Element> = {
   '#zglos': ReportScreen,
+  '#bezpieczny': SafeScreen,
   '#moje': MyReportsScreen,
   '#kurier': CourierScreen,
   '#sztab': HqScreen,

@@ -8,7 +8,7 @@ import type {
   SyncEvent,
 } from '@moai/shared';
 
-const ENTITIES: EntityName[] = ['resource', 'report', 'vote', 'incident', 'team'];
+const ENTITIES: EntityName[] = ['resource', 'report', 'vote', 'incident', 'team', 'checkin'];
 const CHANNELS: Channel[] = ['online', 'qr', 'sms'];
 const HLC_RE = /^\d{13}-[0-9a-f]{4}-.+$/;
 

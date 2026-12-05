@@ -128,7 +128,7 @@ export function ReportScreen() {
 }
 
 // GPS działa bez internetu, ale na laptopie albo w budynku może go nie być, dlatego zostaje mapa.
-function GpsButton({ onFound }: { onFound: (p: GeoPoint) => void }) {
+export function GpsButton({ onFound }: { onFound: (p: GeoPoint) => void }) {
   const [state, setState] = useState<GpsState>('idle');
 
   function locate() {

@@ -15,6 +15,10 @@ export function App() {
         <Icon name="triangle-alert" />
         Zgłoś
       </a>
+      <a className="btn btn--primary btn--block" href="#bezpieczny">
+        <Icon name="circle-check" />
+        Jestem bezpieczny
+      </a>
       <a className="btn btn--block" href="#moje">
         <Icon name="users" />
         Moje zgłoszenia i zgłoszenia w pobliżu

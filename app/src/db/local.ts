@@ -19,7 +19,7 @@ import {
 } from '@moai/shared';
 import { db, type EntityRow, type OutboxRow } from './db';
 
-const ENTITY_TABLES = ['resource', 'report', 'vote', 'incident', 'team'] as const;
+const ENTITY_TABLES = ['resource', 'report', 'vote', 'incident', 'team', 'checkin'] as const;
 
 // --- deviceId i zegar HLC ---
 

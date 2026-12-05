@@ -107,6 +107,17 @@ test('kanał z QR zostaje zachowany, brak kanału = online', async () => {
   assert.deepEqual(body.events.map((e) => e.channel), ['qr', 'online']);
 });
 
+test('meldunek „jestem bezpieczny” z tego samego telefonu nadpisuje poprzedni', async () => {
+  const app = await setup();
+  const first = ev(1000, { people: 2, location: null }, { entity: 'checkin', entityId: 'devA', op: 'create' });
+  const later = ev(2000, { people: 3, location: { lat: 52.25, lng: 21.03 } }, { entity: 'checkin', entityId: 'devA', op: 'create' });
+  const { body } = await push(app, [first, later]);
+  assert.equal(body.accepted.length, 2);
+  const snapshot = await app.inject({ method: 'GET', url: '/state' });
+  const checkins = (snapshot.json() as { checkin: { id: string; people: number }[] }).checkin;
+  assert.deepEqual(checkins.map((c) => [c.id, c.people]), [['devA', 3]]);
+});
+
 test('złe zapytania dostają 400', async () => {
   const app = await setup();
   assert.equal((await pull(app, 'since=-1')).status, 400);
