@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// /api/health → http://localhost:3000/health (dev i podgląd builda)
+// /api/health -> http://localhost:3000/health
 const apiProxy = {
   '/api': {
     target: 'http://127.0.0.1:3000',
@@ -13,10 +13,8 @@ const apiProxy = {
 export default defineConfig({
   plugins: [
     react(),
-    // PWA (T10): manifest + service worker, który trzyma w cache całą aplikację
-    // (HTML, JS, CSS, ikony), więc po pierwszym wejściu startuje bez sieci.
+    // Service worker trzyma aplikację w cache, więc po pierwszym wejściu startuje bez sieci
     VitePWA({
-      // Nowa wersja instaluje się sama przy następnym uruchomieniu, bez pytania użytkownika.
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
@@ -37,9 +35,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // Każdy adres aplikacji offline dostaje index.html (routing po stronie klienta)...
         navigateFallback: '/index.html',
-        // ...ale zapytania do API nigdy nie są obsługiwane z cache; o danych decyduje IndexedDB + sync.
+        // dane idą przez IndexedDB i sync, API nigdy nie odpowiada z cache
         navigateFallbackDenylist: [/^\/api/],
         cleanupOutdatedCaches: true,
       },

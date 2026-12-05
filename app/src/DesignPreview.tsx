@@ -1,5 +1,4 @@
-// Podgląd design systemu (T05), dostępny pod /#design.
-// Pokazuje wszystkie komponenty w motywie jasnym, ciemnym i oszczędnym.
+// Podgląd design systemu pod /#design
 import { useEffect, useState } from 'react';
 import {
   CONN_LABEL,
@@ -26,7 +25,6 @@ const THEMES: { id: Theme; label: string }[] = [
   { id: 'saver', label: 'Oszczędny' },
 ];
 
-/** Ustawia atrybuty motywu na <html>, z których korzysta tokens.css. */
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
   root.dataset.theme = theme === 'light' ? 'light' : 'dark';

@@ -1,8 +1,4 @@
-/*
- * Style bazowe i komponenty (T05). Wymaga tokens.css.
- * Klasy są proste i niezależne od frameworka: działają w React (className)
- * i w zwykłym HTML (podgląd: preview.html).
- */
+/* Style bazowe i komponenty. Wymaga tokens.css. */
 
 *,
 *::before,
@@ -36,13 +32,11 @@ p { margin: 0 0 var(--space-3); }
 
 .muted { color: var(--c-text-muted); }
 
-/* Wyraźny fokus dla klawiatury i czytników ekranu */
 :focus-visible {
   outline: var(--focus-w) solid var(--c-focus);
   outline-offset: 2px;
 }
 
-/* Tekst tylko dla czytników ekranu */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -52,7 +46,6 @@ p { margin: 0 0 var(--space-3); }
   white-space: nowrap;
 }
 
-/* Ikony (SVG z lucide): dziedziczą kolor tekstu */
 .icon {
   width: 1.4em;
   height: 1.4em;
@@ -60,9 +53,7 @@ p { margin: 0 0 var(--space-3); }
   stroke-width: 2.25;
 }
 
-/* ---------------------------------------------------------------------------
- * Układ
- * ------------------------------------------------------------------------ */
+/* Układ */
 
 .stack { display: flex; flex-direction: column; gap: var(--space-4); }
 .row { display: flex; align-items: center; gap: var(--space-3); }
@@ -75,9 +66,7 @@ p { margin: 0 0 var(--space-3); }
   padding: var(--space-4);
 }
 
-/* ---------------------------------------------------------------------------
- * Przyciski: min. 56 px, jedna akcja główna na ekranie
- * ------------------------------------------------------------------------ */
+/* Przyciski: min. 56 px, jedna akcja główna na ekranie */
 
 .btn {
   display: inline-flex;
@@ -99,7 +88,7 @@ p { margin: 0 0 var(--space-3); }
   color: var(--c-text);
   cursor: pointer;
   transition: transform var(--transition);
-  touch-action: manipulation; /* bez opóźnienia podwójnego dotknięcia */
+  touch-action: manipulation;
 }
 .btn:active { transform: scale(0.98); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -112,7 +101,6 @@ p { margin: 0 0 var(--space-3); }
   border-color: var(--c-primary);
 }
 
-/* Główny przycisk ZGŁOŚ */
 .btn--sos {
   min-height: var(--tap-sos);
   font-size: var(--fs-xl);
@@ -123,9 +111,7 @@ p { margin: 0 0 var(--space-3); }
   border-color: var(--c-sos);
 }
 
-/* ---------------------------------------------------------------------------
- * Kafelki wyboru (np. kategoria zgłoszenia): 2 kolumny, duże cele dotyku
- * ------------------------------------------------------------------------ */
+/* Kafelki wyboru (np. kategoria zgłoszenia): 2 kolumny, duże cele dotyku */
 
 .tile-grid {
   display: grid;
@@ -152,22 +138,20 @@ p { margin: 0 0 var(--space-3); }
   touch-action: manipulation;
 }
 .tile .icon { width: 40px; height: 40px; }
-/* Zaznaczony kafelek: gruba obwódka na zewnątrz, pasek grupy wagi zostaje widoczny */
+/* outline zamiast border, żeby pasek grupy wagi został widoczny */
 .tile[aria-pressed="true"] {
   outline: var(--focus-w) solid var(--c-focus);
   outline-offset: 2px;
 }
 
-/* Pasek koloru grupy wagi po lewej stronie kafelka/karty */
+/* pasek koloru grupy wagi po lewej */
 [data-severity] { border-left-width: 10px; }
 [data-severity="life"] { border-left-color: var(--c-sev-life); }
 [data-severity="health"] { border-left-color: var(--c-sev-health); }
 [data-severity="infrastructure"] { border-left-color: var(--c-sev-infrastructure); }
 [data-severity="info"] { border-left-color: var(--c-sev-info); }
 
-/* ---------------------------------------------------------------------------
- * Plakietki stanu: zawsze ikona + tekst + kolor
- * ------------------------------------------------------------------------ */
+/* Plakietki stanu: zawsze ikona + tekst + kolor */
 
 .badge {
   display: inline-flex;
@@ -186,10 +170,7 @@ p { margin: 0 0 var(--space-3); }
 .badge--unknown { background: var(--c-unknown); color: var(--c-on-unknown); }
 .badge--primary { background: var(--c-primary); color: var(--c-on-primary); }
 
-/* ---------------------------------------------------------------------------
- * Pasek łączności: zawsze widoczny na górze ekranu
- * (stan sieci, liczba zmian w kolejce, ostatni sync, przesłane bajty)
- * ------------------------------------------------------------------------ */
+/* Pasek łączności: zawsze widoczny na górze ekranu (stan sieci, liczba zmian w kolejce, ostatni sync, przesłane bajty) */
 
 .conn-bar {
   position: sticky;
@@ -209,7 +190,6 @@ p { margin: 0 0 var(--space-3); }
 .conn-bar--offline { background: var(--c-warn); color: var(--c-on-warn); }
 .conn-bar__detail { font-weight: var(--fw-normal); }
 
-/* Komunikat po akcji („Zapisane w telefonie...”) */
 .notice {
   display: flex;
   gap: var(--space-3);
@@ -221,7 +201,6 @@ p { margin: 0 0 var(--space-3); }
   font-size: var(--fs-lg);
 }
 
-/* Szanujemy ustawienie systemu „ogranicz ruch” */
 @media (prefers-reduced-motion: reduce) {
   :root { --transition: 0ms; }
 }

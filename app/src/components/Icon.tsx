@@ -1,5 +1,3 @@
-// Ikona z design systemu (T05): nazwa z shared/design/labels.ts → komponent lucide-react.
-// Importujemy tylko potrzebne ikony, więc do paczki nie trafia cała biblioteka.
 import type { IconName } from '@moai/shared';
 import {
   Ban,
@@ -37,7 +35,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-// Record wymusza, żeby każda nazwa z ICON_NAMES miała swoją ikonę.
+// Record wymusza ikonę dla każdej nazwy z ICON_NAMES
 const ICONS: Record<IconName, LucideIcon> = {
   house: House,
   'hand-helping': HandHelping,
@@ -75,7 +73,7 @@ const ICONS: Record<IconName, LucideIcon> = {
 
 interface IconProps {
   name: IconName;
-  /** Tekst dla czytnika ekranu; bez niego ikona jest dekoracyjna (obok i tak jest etykieta). */
+  /** bez title ikona jest dekoracyjna, bo obok zawsze jest tekst */
   title?: string;
   className?: string;
 }
