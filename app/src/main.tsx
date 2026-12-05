@@ -8,6 +8,7 @@ import { DesignPreview } from './DesignPreview';
 import { DbPreview } from './DbPreview';
 import { ensureDemoData } from './db/demoData';
 import { HqScreen } from './hq/HqScreen';
+import { PatientScreen } from './patient/PatientScreen';
 import { ReportScreen } from './report/ReportScreen';
 import { SafeScreen } from './safe/SafeScreen';
 import { MyReportsScreen } from './resident/MyReportsScreen';
@@ -18,6 +19,7 @@ import './index.css';
 
 // Proste przełączanie ekranów po #, bez biblioteki routingu.
 const SCREENS: Record<string, () => React.JSX.Element> = {
+  '#pacjent': PatientScreen,
   '#zglos': ReportScreen,
   '#bezpieczny': SafeScreen,
   '#moje': MyReportsScreen,
