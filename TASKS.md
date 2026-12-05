@@ -71,7 +71,7 @@
 | T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | ✅ | Kamila | 13:05 | 13:12 |
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | ✅ | Zuzia | 13:26 | 13:34 |
 | T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | ✅ | Łukasz | 13:58 | 14:25 |
-| T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | 🟢 | | | |
+| T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | 🟡 | Łukasz | 14:05 | |
 | T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | 🟢 | | | |
 
 ## Faza 2: Sztab: weryfikacja i reakcja (sob 18:00–ndz 02:00)
