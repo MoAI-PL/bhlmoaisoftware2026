@@ -1,0 +1,123 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ControlPanel } from './components/ControlPanel.tsx';
+import { EffectQueue, SimMap } from './components/SimMap.tsx';
+import { StatsPanel } from './components/StatsPanel.tsx';
+import { DEFAULT_CONFIG, SimEngine } from './sim/engine.ts';
+import type { SimStats } from './sim/engine.ts';
+import './styles.css';
+
+const STATS_EVERY_MS = 200;
+// jedna klatka nie przesuwa symulacji o więcej niż tyle sekund rzeczywistych
+const MAX_FRAME_S = 0.1;
+
+interface Settings {
+  people: number;
+  rangeM: number;
+  scenarioId: string;
+}
+
+export function App() {
+  const [settings, setSettings] = useState<Settings>({
+    people: DEFAULT_CONFIG.people,
+    rangeM: DEFAULT_CONFIG.rangeM,
+    scenarioId: DEFAULT_CONFIG.scenarioId,
+  });
+  const [speed, setSpeed] = useState(10);
+  const [running, setRunning] = useState(false);
+  const [engine, setEngine] = useState<SimEngine | null>(null);
+  const [stats, setStats] = useState<SimStats | null>(null);
+  const [effects] = useState(() => new EffectQueue());
+
+  const speedRef = useRef(speed);
+  speedRef.current = speed;
+  const autoStartRef = useRef(false);
+
+  // nowy silnik przy każdej zmianie ustawień
+  useEffect(() => {
+    let cancelled = false;
+    setRunning(false);
+    effects.clear();
+    SimEngine.create(settings).then((created) => {
+      if (cancelled) return;
+      setEngine(created);
+      setStats(created.getStats());
+      if (autoStartRef.current) {
+        autoStartRef.current = false;
+        setRunning(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [settings, effects]);
+
+  // pętla symulacji: krok silnika co klatkę, statystyki kilka razy na sekundę
+  useEffect(() => {
+    if (!engine || !running) return;
+    let frame = 0;
+    let last = performance.now();
+    let lastStats = 0;
+    let busy = false;
+    let stopped = false;
+
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      const dt = Math.min(MAX_FRAME_S, (now - last) / 1000);
+      last = now;
+      if (busy) return;
+      busy = true;
+      engine.step(dt * speedRef.current).then((events) => {
+        busy = false;
+        if (stopped) return;
+        if (events.length > 0) effects.add(events, engine.view(), performance.now());
+        if (now - lastStats > STATS_EVERY_MS) {
+          lastStats = now;
+          setStats(engine.getStats());
+        }
+      });
+    };
+    frame = requestAnimationFrame(loop);
+
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      setStats(engine.getStats());
+    };
+  }, [engine, running, effects]);
+
+  const reset = useCallback(() => setSettings((s) => ({ ...s })), []);
+  const evacuation = useCallback(() => {
+    autoStartRef.current = true;
+    setSettings((s) => ({ ...s, scenarioId: 'ewakuacja-dworca' }));
+  }, []);
+
+  return (
+    <div className="layout">
+      <header className="top">
+        <h1>Odnalezieni</h1>
+        <p>Symulator siatki: jak ślad zgubionej osoby wędruje od telefonu do telefonu, aż trafi do rodziny. Bez internetu i bez masztów.</p>
+      </header>
+
+      <main className="stage">
+        <SimMap engine={engine} effects={effects} />
+      </main>
+
+      <aside className="side">
+        <ControlPanel
+          people={settings.people}
+          rangeM={settings.rangeM}
+          speed={speed}
+          running={running}
+          onPeople={(people) => setSettings((s) => ({ ...s, people }))}
+          onRange={(rangeM) => setSettings((s) => ({ ...s, rangeM }))}
+          onSpeed={setSpeed}
+          onStart={() => setRunning(true)}
+          onPause={() => setRunning(false)}
+          onReset={reset}
+          onEvacuation={evacuation}
+        />
+        {stats && <StatsPanel stats={stats} people={settings.people} />}
+      </aside>
+    </div>
+  );
+}

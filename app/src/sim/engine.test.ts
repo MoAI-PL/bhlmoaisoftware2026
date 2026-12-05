@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { decodeMessage, isValidSighting } from '../../../shared/src/index.ts';
 import { MAX_PEOPLE, MIN_PEOPLE, SimEngine, seededRandom } from './engine.ts';
+import type { SimEvent } from './engine.ts';
 import { AREA_SIZE_M } from './scenarios.ts';
 
 const HOUR = 3600;
@@ -71,7 +72,7 @@ describe('silnik symulatora', () => {
 
   it('zdarzenia z kroku: wykrycia i przekazania', async () => {
     const engine = await SimEngine.create({ seed: 5, scenarioId: 'ewakuacja-dworca', rangeM: 50 });
-    const events = [];
+    const events: SimEvent[] = [];
     for (let i = 0; i < 30; i++) events.push(...(await engine.step(20)));
     expect(events.some((e) => e.kind === 'detect')).toBe(true);
     expect(events.some((e) => e.kind === 'transfer')).toBe(true);
