@@ -1,7 +1,7 @@
 # Tablica zadań
 
 **Drużyna:** Moai Software (Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny)  
-**Koncept (od sob 20:00, Faza 6):** „Odnalezieni”, czyli siatka telefonów na samym Bluetooth. Telefon zgubionej osoby nadaje zmienny, zahaszowany identyfikator, przechodnie zapisują „widziałem” z GPS i podają dalej, aż ślad dotrze do rodziny. Bez internetu i bez serwera. Fazy 0–5 to poprzednie pomysły.
+**Koncept (od sob 20:00, Faza 6):** „Odnalezieni”, czyli siatka telefonów bez internetu. Telefon zgubionej osoby nadaje zmienny, zahaszowany identyfikator, przechodnie zapisują „widziałem” z GPS i podają dalej, aż ślad dotrze do rodziny. Bez internetu i bez serwera. Fazy 0–5 to poprzednie pomysły.
 
 > Dzielimy pracę na **zadania**, nie na role. Każdy bierze to, co jest „do wzięcia”.
 
@@ -103,28 +103,31 @@
 | T37 | P1 | **Jestem bezpieczny**: jedno dotknięcie, ile osób i gdzie; idzie każdą drogą (sieć, kurier), sztab widzi, ile osób się odezwało | T13, T30b | gotowe | Zuzia | 15:00 | 15:03 |
 | T38 | P1 | **Mapa ciszy**: kwadraty ok. 150 m, z których od dawna nikt nic nie wysłał; dla sztabu znak, gdzie może nie być zasięgu i trzeba wysłać kuriera | T37, T22 | gotowe | Zuzia | 15:03 | 15:07 |
 
-## Faza 6: Odnalezieni, siatka Bluetooth (sob 20:00–)
+## Faza 6: Odnalezieni, siatka telefonów offline (sob 20:00–)
 
-Nowy pomysł zamiast Oddechu. Każdy telefon z aplikacją nadaje po Bluetooth krótki identyfikator, który zmienia się co 15 min (HMAC z sekretu, obcy nie wiedzą, kto to). Telefony w pobliżu zapisują „widziałem” z GPS i przy kolejnych spotkaniach wymieniają się wpisami **też po Bluetooth** (GATT), aż ślad trafi do rodziny, która zna sekret z kodu QR. Każdy telefon ma swoją bazę, nie ma serwera ani internetu. Natywna apka iOS budowana w GitHub Actions (nie mamy Maca) i wgrywana przez Sideloadly. Skalę pokazuje webowy symulator siatki. Specyfikacja protokołu: `docs/protokol.md`.
+Nowy pomysł zamiast Oddechu. Każdy telefon z aplikacją nadaje po Bluetooth krótki identyfikator, który zmienia się co 15 min (HMAC z sekretu, obcy nie wiedzą, kto to). Telefony w pobliżu zapisują „widziałem” z GPS i przekazują wpisy dalej „drabiną łączności”: telefon ↔ telefon przez Bluetooth i Wi-Fi peer-to-peer (Multipeer), czysty Bluetooth GATT przy wyłączonym Wi-Fi, anonimowa skrzynka online, gdy ktoś złapie internet, i kod QR jako ostatnia deska. Ślad trafia do rodziny, która zna sekret z kodu QR. Na każdej drodze płyną tylko hashe (rada mentorów), a każdy telefon ma swoją bazę. Natywna apka iOS budowana w GitHub Actions (nie mamy Maca) i wgrywana przez Sideloadly. Skalę pokazuje webowy symulator siatki. Specyfikacja protokołu: `docs/protokol.md`. Priorytety: P0 to demo A → B → C, P1 i P2 to kolejne szczeble drabiny.
 
 T70, T71 i T72 mogą iść równolegle. Każde zadanie rusza tylko swoje pliki.
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
 | T70 | P0 | Szkielet iOS: `ios/project.yml` (XcodeGen), `OdnalezieniApp.swift`, `ContentView.swift`, workflow `.github/workflows/ios-build.yml` budujący `Odnalezieni-unsigned.ipa`. Człowiek potwierdza instalację przez Sideloadly (max 45 min, potem decyzja o planie B) | – | do wzięcia | | | |
-| T71 | P0 | Czyszczenie repo: usunąć `server/`, `render.yaml`, `keep-awake.yml`, stare `docs/`, stary kod w `app/src/`; pusty szkielet symulatora, który się buduje | – | w trakcie | Zuzia | 19:18 | |
+| T71 | P0 | Czyszczenie repo: usunąć stary `server/`, `render.yaml`, `keep-awake.yml`, stare `docs/`, stary kod w `app/src/`; pusty szkielet symulatora, który się buduje (offline mapa Pragi zostaje) | – | w trakcie | Zuzia | 19:18 | |
 | T72 | P0 | `shared/`: usunąć stare moduły, napisać protokół, krypto (HMAC, UUID beaconu, id wpisu, tokeny ratownika) i ramkowanie BLE z testami i wektorami dla Swifta; `docs/protokol.md` | – | w trakcie | Zuzia | 19:18 | |
 | T73 | P0 | iOS: `Core/Models.swift`, `Core/CryptoEngine.swift`, `Core/SightingStore.swift` (+ `Resources/vectors.json`); zgodność z wektorami z T72 | T70, T72 | zablokowane | | | |
 | T74 | P0 | iOS: `Mesh/BeaconManager.swift` (nadawanie UUID `0DA1…`, skan, RSSI → odległość) i `Mesh/LocationManager.swift` | T70, T73 | zablokowane | | | |
-| T75 | P0 | iOS: `Mesh/MeshSyncManager.swift` i `Mesh/Framing.swift`: serwer GATT `rx`/`tx`, łączenie, ramkowanie zgodne z `shared/src/framing.ts`, `digest` → `batch` → `done` | T70, T72, T73 | zablokowane | | | |
+| T75 | P0 | iOS: `Mesh/MeshSyncManager.swift`: wymiana wpisów przez Multipeer (Bluetooth i Wi-Fi peer-to-peer), `digest` → `batch` → `done`, podbijanie `hops` | T70, T73 | zablokowane | | | |
+| T75b | P1 | iOS: `Mesh/GattSyncManager.swift` i `Mesh/Framing.swift`: ta sama wymiana przez czysty BLE GATT (działa przy wyłączonym Wi-Fi), ramkowanie zgodne z `shared/src/framing.ts` | T75, T72 | zablokowane | | | |
 | T76 | P0 | iOS: `Core/MeshCoordinator.swift` i `Views/DiagnosticsView.swift` (żywe logi, liczniki, tryb demo 30 s, test wektorów) | T73, T74, T75 | zablokowane | | | |
 | T77 | P0 | iOS: `Views/StatusView.swift`, `Views/FollowedView.swift`, `Views/QRCodeViews.swift` (mój QR, dodaj bliskiego, token ratownika) | T76 | zablokowane | | | |
 | T78 | P0 | iOS: `Views/SightingMapView.swift` (MapKit) oraz toasty i wibracje trybu demo w `ContentView.swift` | T76 | zablokowane | | | |
 | T79 | P0 | Silnik symulatora `app/src/sim/engine.ts`, `scenarios.ts`, test: 50–200 osób, BLE, przekazywanie dalej, czas dotarcia do rodziny | T71, T72 | zablokowane | | | |
 | T80 | P0 | Interfejs symulatora: `App.tsx`, `components/SimMap.tsx`, `components/ControlPanel.tsx`, `styles.css`; deploy na GitHub Pages | T79 | zablokowane | | | |
-| T81 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym z samym Bluetooth i poprawki | T77, T78 | zablokowane | | | |
+| T81 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym (bez internetu) i poprawki | T77, T78 | zablokowane | | | |
 | T82 | P0 | Nowe `README.md`: opis, architektura, technologie i licencje, link do symulatora, instalacja przez Sideloadly | T78, T80 | zablokowane | | | |
 | T83 | P0 | `docs/prezentacja-notatki.md`: slajdy problem i rozwiązanie, scenka na 5 min co do minuty, odpowiedzi na pytania jury | T81, T82 | zablokowane | | | |
+| T84 | P1 | Skrzynka śladów online: nowy `server/` (Fastify + SQLite, `POST /sightings`, `POST /lookup`, tylko hashe), `render.yaml`, w iOS `Core/OnlineBox.swift` | T72, T73 | zablokowane | | | |
+| T86 | P2 | Przekazanie śladów kodem QR telefon → telefon (`Views/BatchQRView.swift`) | T77 | zablokowane | | | |
 | T85 | P2 | Bonus: szyfrowanie pozycji kluczem publicznym (Curve25519), pośrednicy nie widzą współrzędnych | T81 | zablokowane | | | |
 
 ## Faza 5: Oddech, nowy kierunek (sob 16:40–)
