@@ -55,6 +55,9 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O27 | P0 | Próba generalna i mail z prezentacją do 11:45 (później, po pracy w apce) | O20, O26 | – | zablokowane | | | |
 | O28 | P1 | Bliscy: przy osobie odległość i kierunek od Ciebie (np. „ok. 120 m na północny wschód”), liczone z GPS bez internetu | O13 | `ios/Odnalezieni/Views/FollowedView.swift` | do sprawdzenia | Łukasz | 00:32 | 00:34 |
 | O29 | P1 | Mapa: przycisk „pokaż mnie i bliskich” (wyśrodkowanie), w trybie demo anonimowe ślady domyślnie ukryte, żeby czerwona pinezka była od razu widoczna | O13 | `ios/Odnalezieni/Views/SightingMapView.swift` | do wzięcia | Kamila | | |
+| O30 | P0 | Niezawodność: po powrocie do apki (blokada ekranu, inna apka) Bluetooth, Multipeer i GPS same startują od nowa; stara pozycja GPS dostaje większy okrąg niepewności zamiast udawać świeżą | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift`, `ios/Odnalezieni/Mesh/LocationManager.swift` | do wzięcia | Kamila | | |
+| O31 | P0 | Niezawodność wymiany: paczki tylko z 200 najnowszymi brakującymi wpisami (dziś przy ponad 200 wpisach telefon wysyła wszystko i GATT nie mieści się w 15 s), w trybie demo GATT ponawia połączenie po 10 s zamiast 30 s; ta sama zmiana w `shared/` z testem | O21 | `ios/Odnalezieni/Core/SightingStore.swift`, `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `shared/src/sync.ts`, `shared/test/sync.test.ts` | do wzięcia | Zuzanna | | |
+| O32 | P1 | Odporność na odmowy: bez zgody na Bluetooth, lokalizację albo aparat apka się nie wysypuje i mówi po polsku, co włączyć (Status, Bliscy, skaner QR); test na telefonie z odmowami | O24 | `ios/Odnalezieni/Views/StatusView.swift`, `FollowedView.swift`, `QRCodeViews.swift` | zablokowane | Łukasz | | |
 
 ## Kiedy zadanie jest gotowe
 
@@ -89,3 +92,6 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O27 | całość mieści się w 5 min, mail wysłany |
 | O28 | przy bliskim widać odległość i kierunek od mojego telefonu, działa w trybie samolotowym |
 | O29 | po wejściu w Mapę od razu widać bliskich, przycisk wraca do nich po przesunięciu mapy |
+| O30 | po zablokowaniu i odblokowaniu telefonu wymiana A → B → C działa bez ponownego uruchamiania apki |
+| O31 | przy ponad 200 wpisach wymiana GATT kończy się w 15 s, `npm test -w shared` przechodzi |
+| O32 | przy każdej odmowie widać jasny komunikat, apka działa dalej |
