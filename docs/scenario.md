@@ -6,7 +6,24 @@ Dane: [`shared/seed/scenario.ts`](../shared/seed/scenario.ts). Czasy są liczone
 
 - `seedScenario(now)` zwraca encje: 30 zasobów, 6 ekip, 20 zgłoszeń, 8 głosów, 7 meldunków „jestem bezpieczny”.
 - Trzy meldunki z kwartału przy Strzeleckiej są sprzed ok. 3 h i od tego czasu stamtąd nic nie przyszło, więc sztab widzi tam jeden obszar na mapie ciszy.
+- Oddech: blackout „Praga-Północ” (promień 1,2 km) trwa od 95 min. 12 osób na sprzęcie, 2 nowe ekipy (dostawca tlenu, PCK z bateriami), 2 wizyty. Szczegóły w tabeli niżej.
 - `seedEvents(now)` zwraca te same dane jako zdarzenia `create` dla `/sync/push` albo bazy lokalnej. Id zdarzeń są stałe, więc ponowne wgranie niczego nie dubluje.
+
+## Oddech: 12 osób na sprzęcie
+
+Kolejka sztabu w chwili startu demo (od góry):
+
+| Osoba | Sprzęt | Stan | Czasu zostało | Co pokazuje |
+|---|---|---|---|---|
+| Pani Halina, Ząbkowska 13 | koncentrator bez baterii, butla 2 h | nacisnęła „Pilne” | ok. 35 min | pilne zawsze na górze |
+| Pan Kazimierz, Strzelecka 30 | koncentrator bez baterii, butla 1 h | **nie odezwał się**, mieszka sam | szacunek: butla mogła się skończyć | ktoś, kto nie może kliknąć, też jest na liście |
+| Pani Krystyna, 11 Listopada 15 | koncentrator, butla 2 h | zespół P2 jedzie, będzie za 6 min | ok. 30 min | widok „kto i kiedy przyjedzie” u pacjentki |
+| Pani Zofia, Kawęczyńska 8 | ssak, bateria 1 h + 1 h | prąd zgasł 80 min temu | ok. 40 min | |
+| Pan Jan, Stalowa 40 | respirator, bateria 4 h | odczyt 25% sprzed 10 min | ok. 50 min | odczyt z wyświetlacza zmienia kolejność |
+| Pani Wanda, Inżynierska 3 | respirator, bateria 3 h | nie odezwała się | szacunek ok. 85 min | klucz u sąsiadki w adnotacji |
+| Pan Marek, Pan Ryszard, Pan Tadeusz, Pani Irena | tlen, respiratory, pompa | prąd zgasł | 2,5–7 h | |
+| Pan Stefan, Jagiellońska 50 | koncentrator | JRG podłączyła agregat | zabezpieczony | koniec listy |
+| Pani Barbara, Namysłowska 8 | respirator | poza obszarem blackoutu | prąd jest | koniec listy |
 
 ## Zasoby (30)
 

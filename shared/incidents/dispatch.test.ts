@@ -26,8 +26,8 @@ test('pomoc medyczna: najpierw wolny zespół medyczny, zajęty P2 pominięty', 
 
 test('brak wody: logistyka od najbliższej', () => {
   const list = suggestTeams(incident('water'), teams).filter((s) => s.matches);
-  assert.deepEqual(list.map((s) => s.team.kind), ['logistics', 'logistics']);
-  assert.ok(list[0].distanceM <= list[1].distanceM);
+  assert.ok(list.length >= 2 && list.every((s) => s.team.kind === 'logistics'));
+  for (let i = 1; i < list.length; i++) assert.ok(list[i - 1].distanceM <= list[i].distanceM);
 });
 
 test('rozwiązany albo odrzucony incydent można tylko otworzyć ponownie', () => {

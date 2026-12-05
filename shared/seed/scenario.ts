@@ -6,6 +6,9 @@ import type {
   Checkin,
   EntityName,
   Id,
+  MedicalDevice,
+  Outage,
+  Patient,
   Report,
   ReportCategory,
   Resource,
@@ -15,6 +18,8 @@ import type {
   Team,
   TeamKind,
   TeamStatus,
+  Supply,
+  Visit,
   Vote,
 } from '../types';
 import { formatHlc } from '../hlc';
@@ -27,6 +32,9 @@ export interface Scenario {
   reports: Report[];
   votes: Vote[];
   checkins: Checkin[];
+  patients: Patient[];
+  visits: Visit[];
+  outages: Outage[];
 }
 
 const MIN = 60_000;
@@ -62,7 +70,8 @@ export function seedScenario(now = Date.now()): Scenario {
     status: TeamStatus,
     [lat, lng]: [number, number],
     members: number,
-  ): Team => ({ id: `team-${id}`, name, kind, status, location: { lat, lng }, members });
+    supplies: Supply[] = [],
+  ): Team => ({ id: `team-${id}`, name, kind, status, location: { lat, lng }, members, supplies });
 
   const report = (
     id: string,
@@ -135,12 +144,14 @@ export function seedScenario(now = Date.now()): Scenario {
   ];
 
   const teams: Team[] = [
-    team('med-1', 'Zespół ratownictwa P1', 'medical', 'available', [52.2489, 21.0325], 2),
-    team('med-2', 'Zespół ratownictwa P2', 'medical', 'busy', [52.2600, 21.0400], 2),
-    team('fire-1', 'JRG Praga', 'fire', 'available', [52.2535, 21.0290], 6),
+    team('med-1', 'Zespół ratownictwa P1', 'medical', 'available', [52.2489, 21.0325], 2, ['oxygen', 'transport']),
+    team('med-2', 'Zespół ratownictwa P2', 'medical', 'busy', [52.2600, 21.0400], 2, ['oxygen', 'transport']),
+    team('fire-1', 'JRG Praga', 'fire', 'available', [52.2535, 21.0290], 6, ['generator', 'battery']),
     team('log-1', 'Logistyka: beczkowóz 1', 'logistics', 'available', [52.2612, 21.0368], 2),
-    team('log-2', 'Logistyka: paliwo do agregatów', 'logistics', 'available', [52.2546, 21.0352], 2),
-    team('vol-1', 'Wolontariusze Praga 1', 'volunteers', 'available', [52.2585, 21.0420], 5),
+    team('log-2', 'Logistyka: paliwo do agregatów', 'logistics', 'available', [52.2546, 21.0352], 2, ['generator']),
+    team('vol-1', 'Wolontariusze Praga 1', 'volunteers', 'available', [52.2585, 21.0420], 5, ['battery']),
+    team('oxy-1', 'Dostawca tlenu: butle', 'logistics', 'available', [52.2530, 21.0350], 2, ['oxygen']),
+    team('pck-1', 'PCK: baterie i powerbanki', 'volunteers', 'available', [52.2556, 21.0372], 3, ['battery']),
   ];
 
   // 20 zgłoszeń. Klastry (ta sama kategoria, < 150 m, < 30 min) dedup powinien złączyć w incydenty.
@@ -207,7 +218,90 @@ export function seedScenario(now = Date.now()): Scenario {
     checkin('quiet-3', [52.2646, 21.0429], 1, 200),
   ];
 
-  return { resources, teams, reports, votes, checkins };
+  // Oddech: blackout od 95 min, 12 osób na sprzęcie. Kto nie nacisnął „Prąd zgasł”,
+  // a mieszka w obszarze, dostaje szacunek od początku awarii.
+  const outages: Outage[] = [
+    { id: 'outage-praga', name: 'Praga-Północ', center: { lat: 52.256, lng: 21.038 }, radiusM: 1200, startedAt: ago(95), endedAt: null },
+  ];
+
+  const patient = (
+    id: string,
+    name: string,
+    address: string,
+    [lat, lng]: [number, number],
+    device: MedicalDevice,
+    batteryMin: number,
+    backupMin: number,
+    state: { offMinAgo?: number; pct?: [number, number]; urgent?: boolean; seenMinAgo: number; access?: string },
+  ): Patient => ({
+    id: `pat-${id}`,
+    name,
+    address,
+    location: { lat, lng },
+    access: state.access ?? '',
+    device,
+    batteryMin,
+    backupMin,
+    powerOffAt: state.offMinAgo === undefined ? null : ago(state.offMinAgo),
+    batteryPct: state.pct ? state.pct[0] : null,
+    batteryAt: state.pct ? ago(state.pct[1]) : null,
+    urgent: state.urgent ?? false,
+    lastSeenAt: ago(state.seenMinAgo),
+    registeredAt: ago(60 * 24 * 30),
+  });
+
+  const patients: Patient[] = [
+    patient('jan', 'Pan Jan', 'ul. Stalowa 40 m. 12', [52.2606, 21.0391], 'ventilator', 240, 0, {
+      offMinAgo: 90, pct: [25, 10], seenMinAgo: 10, access: '4 piętro, winda nie działa, domofon 12',
+    }),
+    patient('halina', 'Pani Halina', 'ul. Ząbkowska 13 m. 4', [52.2518, 21.0429], 'oxygen', 0, 120, {
+      offMinAgo: 85, urgent: true, seenMinAgo: 3, access: 'parter, drzwi otworzy córka',
+    }),
+    patient('kazimierz', 'Pan Kazimierz', 'ul. Strzelecka 30 m. 7', [52.2636, 21.0410], 'oxygen', 0, 60, {
+      seenMinAgo: 300, access: '2 piętro, mieszka sam',
+    }),
+    patient('zofia', 'Pani Zofia', 'ul. Kawęczyńska 8 m. 21', [52.2552, 21.0445], 'suction', 60, 60, { offMinAgo: 80, seenMinAgo: 15 }),
+    patient('krystyna', 'Pani Krystyna', 'ul. 11 Listopada 15 m. 3', [52.2598, 21.0335], 'oxygen', 0, 120, {
+      offMinAgo: 90, seenMinAgo: 8, access: '1 piętro',
+    }),
+    patient('wanda', 'Pani Wanda', 'ul. Inżynierska 3 m. 9', [52.2580, 21.0402], 'ventilator', 180, 0, {
+      seenMinAgo: 600, access: '3 piętro, klucz u sąsiadki z m. 10',
+    }),
+    patient('marek', 'Pan Marek', 'ul. Targowa 70 m. 5', [52.2535, 21.0390], 'oxygen', 0, 240, { offMinAgo: 92, seenMinAgo: 20 }),
+    patient('tadeusz', 'Pan Tadeusz', 'ul. Brzeska 22 m. 14', [52.2500, 21.0428], 'ventilator', 480, 0, { offMinAgo: 88, seenMinAgo: 25 }),
+    patient('irena', 'Pani Irena', 'ul. Okrzei 5 m. 2', [52.2483, 21.0398], 'feeding_pump', 480, 0, { offMinAgo: 75, seenMinAgo: 22 }),
+    patient('stefan', 'Pan Stefan', 'ul. Jagiellońska 50 m. 8', [52.2565, 21.0300], 'oxygen', 0, 120, { offMinAgo: 94, seenMinAgo: 40 }),
+    patient('ryszard', 'Pan Ryszard', 'ul. Szwedzka 12 m. 6', [52.2628, 21.0470], 'oxygen', 120, 120, { offMinAgo: 60, seenMinAgo: 12 }),
+    // poza obszarem blackoutu: ma prąd, sztab widzi go na końcu listy
+    patient('barbara', 'Pani Barbara', 'ul. Namysłowska 8 m. 1', [52.2668, 21.0262], 'ventilator', 360, 0, { seenMinAgo: 50 }),
+  ];
+
+  const visits: Visit[] = [
+    {
+      id: 'visit-krystyna',
+      patientId: 'pat-krystyna',
+      teamId: 'team-med-2',
+      status: 'en_route',
+      bring: ['oxygen', 'battery'],
+      etaAt: ago(-6),
+      outcome: null,
+      createdAt: ago(12),
+      updatedAt: ago(10),
+    },
+    {
+      id: 'visit-stefan',
+      patientId: 'pat-stefan',
+      teamId: 'team-fire-1',
+      status: 'done',
+      bring: ['generator'],
+      etaAt: ago(55),
+      outcome: 'powered',
+      createdAt: ago(70),
+      updatedAt: ago(40),
+    },
+  ];
+
+  return { resources, teams, reports, votes, checkins, patients, visits, outages };
 }
 
 /**
@@ -223,6 +317,9 @@ export function seedEvents(now = Date.now()): SyncEvent[] {
     ...s.reports.map((r) => ['report', r, r.channel] as [EntityName, Report, Channel]),
     ...s.votes.map((v) => ['vote', v, 'online'] as [EntityName, Vote, Channel]),
     ...s.checkins.map((c) => ['checkin', c, c.channel] as [EntityName, Checkin, Channel]),
+    ...s.outages.map((o) => ['outage', o, 'online'] as [EntityName, Outage, Channel]),
+    ...s.patients.map((p) => ['patient', p, 'online'] as [EntityName, Patient, Channel]),
+    ...s.visits.map((v) => ['visit', v, 'online'] as [EntityName, Visit, Channel]),
   ];
 
   return all.map(([entity, data, channel], i) => ({

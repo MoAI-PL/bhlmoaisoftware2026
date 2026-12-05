@@ -117,13 +117,14 @@ export interface RescueSuggestion {
   team: Team;
   etaMin: number;
   verdict: Verdict;
-  /** ile z potrzebnych rzeczy ekipa ma ze sobą */
-  hasSupplies: number;
+  /** jak dobrze to, co ekipa ma ze sobą, pasuje do sprzętu; najważniejsza rzecz liczy się najbardziej */
+  supplyScore: number;
 }
 
 /** Wolne ekipy dla osoby: najpierw te, które mają potrzebny sprzęt i zdążą, potem najbliższe. */
 export function suggestRescue(state: PatientState, teams: Team[]): RescueSuggestion[] {
-  const needed = suppliesFor(state.patient.device);
+  const critical = state.minutesLeft !== null && state.minutesLeft <= SAFETY_MARGIN_MIN;
+  const needed = suppliesFor(state.patient.device, critical ? 'late' : 'ok');
   return teams
     .filter((t) => t.status === 'available')
     .map((team) => {
@@ -132,10 +133,10 @@ export function suggestRescue(state: PatientState, teams: Team[]): RescueSuggest
         team,
         etaMin,
         verdict: verdict(etaMin, state.minutesLeft),
-        hasSupplies: needed.filter((s) => team.supplies?.includes(s)).length,
+        supplyScore: needed.reduce((sum, s, i) => sum + (team.supplies?.includes(s) ? needed.length - i : 0), 0),
       };
     })
-    .sort((a, b) => b.hasSupplies - a.hasSupplies || a.etaMin - b.etaMin);
+    .sort((a, b) => b.supplyScore - a.supplyScore || a.etaMin - b.etaMin);
 }
 
 /** Najbliższy działający punkt, gdzie można podładować sprzęt albo przeczekać. */
