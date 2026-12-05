@@ -66,7 +66,7 @@
 | T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | ✅ | Zuzia | 13:05 | 13:08 |
 | T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | ✅ | Łukasz | 13:05 | 13:45 |
 | T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | ✅ | Kamila | 12:57 | 13:00 |
-| T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | 🟢 | | | |
+| T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | 🟡 | Łukasz | 13:54 | |
 | T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | ⛔ | | | |
 | T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | ✅ | Kamila | 13:05 | 13:12 |
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | ✅ | Zuzia | 13:26 | 13:34 |
