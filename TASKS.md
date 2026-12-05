@@ -39,7 +39,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O11 | P0 | Silnik symulatora | O02, O04 | `app/src/sim/engine.ts`, `scenarios.ts`, `engine.test.ts` | gotowe | Łukasz | 20:02 | 20:03 |
 | O12 | P0 | Interfejs symulatora | O11 | `app/src/App.tsx`, `app/src/components/*`, `app/src/styles.css` | gotowe | Łukasz | 20:07 | 20:13 |
 | O13 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym i poprawki | O09, O10 | poprawki w `ios/` (kto co poprawia, uzgadnia człowiek) | zablokowane | | | |
-| O14 | P1 | Szczebel 2: czysty BLE GATT | O07 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `Framing.swift` | w trakcie | Zuzanna | 21:06 | |
+| O14 | P1 | Szczebel 2: czysty BLE GATT | O07 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `Framing.swift` | do sprawdzenia | Zuzanna | 21:06 | 21:12 |
 | O15 | P1 | Szczebel 3: skrzynka online | O02, O05 | `server/**`, `render.yaml`, `ios/Odnalezieni/Core/OnlineBox.swift` | do sprawdzenia | Łukasz | 21:02 | 21:05 |
 | O16 | P2 | Szczebel 4: paczka śladów w QR | O09 | `ios/Odnalezieni/Views/BatchQRView.swift` | zablokowane | | | |
 | O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519) | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | zablokowane | | | |
