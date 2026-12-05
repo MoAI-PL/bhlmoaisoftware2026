@@ -37,6 +37,8 @@ final class GattSyncManager: NSObject, ObservableObject {
         let reassembler = Reassembler()
         var sentDone = false
         var gotDone = false
+        // czy w tej wymianie przeszedł choć jeden wpis
+        var moved = false
         var finished: Bool { sentDone && gotDone }
 
         // tylko gdy my jesteśmy centralą
@@ -108,7 +110,10 @@ final class GattSyncManager: NSObject, ObservableObject {
             let batches = store.batches(theirIds: ids)
             for batch in batches { send(.batch(sightings: batch), on: link) }
             let total = batches.reduce(0) { $0 + $1.count }
-            if total > 0 { emit(.sent(to: link.name, sightings: total)) }
+            if total > 0 {
+                link.moved = true
+                emit(.sent(to: link.name, sightings: total))
+            }
             send(.done, on: link)
             link.sentDone = true
             finishIfDone(link)
@@ -116,7 +121,10 @@ final class GattSyncManager: NSObject, ObservableObject {
         case .batch(let sightings):
             let result = store.merge(sightings)
             emit(.received(from: link.name, added: result.added, improved: result.improved.count, rejected: result.rejected.count))
-            if result.changed { onNewSightings?(result.added + result.improved) }
+            if result.changed {
+                link.moved = true
+                onNewSightings?(result.added + result.improved)
+            }
 
         case .done:
             link.gotDone = true
@@ -126,9 +134,12 @@ final class GattSyncManager: NSObject, ObservableObject {
 
     private func finishIfDone(_ link: Link) {
         guard link.finished else { return }
-        exchangeCount += 1
-        lastExchangeAt = Date()
-        emit(.exchangeDone(link.name))
+        // licznik i log tylko za wymiany, w których coś przeszło, jak w Multipeer
+        if link.moved {
+            exchangeCount += 1
+            lastExchangeAt = Date()
+            emit(.exchangeDone(link.name))
+        }
         // centrala rozłącza się, gdy wyśle ostatnią ramkę
         pumpWrites(link)
     }

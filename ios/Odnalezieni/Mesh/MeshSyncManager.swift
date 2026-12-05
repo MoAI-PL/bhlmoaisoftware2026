@@ -36,10 +36,15 @@ final class MeshSyncManager: NSObject, ObservableObject {
 
     private var nearby: [String: MCPeerID] = [:]
     private var invited: Set<String> = []
-    // Wysłaliśmy digest i czekamy na digest drugiej strony
-    private var awaitingDigest: Set<String> = []
     private var sentDone: Set<String> = []
     private var gotDone: Set<String> = []
+    // Id, o które ostatnio prosiliśmy danego peera swoim digestem; ten sam brak nie wywołuje drugiej prośby
+    private var lastAsked: [String: Set<String>] = [:]
+    // Peery, z którymi w bieżącej wymianie przeszedł choć jeden wpis
+    private var moved: Set<String> = []
+    // Zmiany z jednej sekundy idą jednym digestem; nil, gdy nic nie czeka
+    private var pendingExcluded: Set<String>?
+    static let broadcastDelay: TimeInterval = 1
 
     init(store: SightingStore) {
         self.store = store
@@ -74,17 +79,28 @@ final class MeshSyncManager: NSObject, ObservableObject {
         isRunning = false
     }
 
-    // Po nowym własnym wykryciu BLE albo po nowych wpisach od kogoś innego
+    // Po nowym własnym wykryciu BLE albo po nowych wpisach od kogoś innego.
+    // Wywołania z jednej sekundy łączą się w jeden digest do każdego telefonu.
     func broadcastDigest(except excluded: String? = nil) {
-        for peer in session.connectedPeers where peer.displayName != excluded {
-            sendDigest(to: peer)
+        let skip: Set<String> = excluded.map { Set([$0]) } ?? Set()
+        if let waiting = pendingExcluded {
+            // pomijamy tylko telefon, który był źródłem wszystkich zebranych zmian
+            pendingExcluded = waiting.intersection(skip)
+            return
+        }
+        pendingExcluded = skip
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.broadcastDelay) { [weak self] in
+            guard let self, let skipNow = self.pendingExcluded else { return }
+            self.pendingExcluded = nil
+            for peer in self.session.connectedPeers where !skipNow.contains(peer.displayName) {
+                self.sendDigest(to: peer)
+            }
         }
     }
 
     // MARK: - Wymiana
 
     private func sendDigest(to peer: MCPeerID) {
-        awaitingDigest.insert(peer.displayName)
         sentDone.remove(peer.displayName)
         gotDone.remove(peer.displayName)
         send(.digest(ids: store.digest()), to: peer)
@@ -94,19 +110,25 @@ final class MeshSyncManager: NSObject, ObservableObject {
         let name = peer.displayName
         switch message {
         case .digest(let ids):
-            // Cudzy digest bez naszego pytania: odpowiadamy też swoim, żeby wymiana szła w obie strony.
-            // Gdy oba digesty się miną, żadna strona nie wysyła trzeciego, więc nie ma pętli.
-            let wasAwaiting = awaitingDigest.remove(name) != nil
-            if !wasAwaiting {
+            // Swoim digestem odpowiadamy tylko wtedy, gdy tamci mają wpisy, których nam brakuje,
+            // i nie prosiliśmy już o dokładnie te same. Zgodne bazy milkną, więc nie ma pętli,
+            // nawet gdy jakiegoś wpisu nie da się przesłać (np. hops >= 10).
+            let missing = Set(ids.filter { store.book.byId[$0] == nil })
+            if missing.isEmpty {
+                lastAsked[name] = nil
+            } else if missing != lastAsked[name] {
+                lastAsked[name] = missing
                 sendDigest(to: peer)
-                awaitingDigest.remove(name)
             }
             let batches = store.batches(theirIds: ids)
             for batch in batches {
                 send(.batch(sightings: batch), to: peer)
             }
             let total = batches.reduce(0) { $0 + $1.count }
-            if total > 0 { emit(.sent(to: name, sightings: total)) }
+            if total > 0 {
+                moved.insert(name)
+                emit(.sent(to: name, sightings: total))
+            }
             send(.done, to: peer)
             sentDone.insert(name)
             finishIfDone(name)
@@ -115,6 +137,7 @@ final class MeshSyncManager: NSObject, ObservableObject {
             let result = store.merge(sightings)
             emit(.received(from: name, added: result.added, improved: result.improved.count, rejected: result.rejected.count))
             if result.changed {
+                moved.insert(name)
                 // nowe ślady idą dalej do pozostałych połączonych telefonów
                 broadcastDigest(except: name)
             }
@@ -129,6 +152,8 @@ final class MeshSyncManager: NSObject, ObservableObject {
         guard sentDone.contains(name), gotDone.contains(name) else { return }
         sentDone.remove(name)
         gotDone.remove(name)
+        // licznik rośnie tylko za wymiany, w których coś przeszło
+        guard moved.remove(name) != nil else { return }
         exchangeCount += 1
         lastExchangeAt = Date()
         emit(.exchangeDone(name))
@@ -156,13 +181,15 @@ final class MeshSyncManager: NSObject, ObservableObject {
 
     private func resetExchanges(for name: String? = nil) {
         if let name = name {
-            awaitingDigest.remove(name)
             sentDone.remove(name)
             gotDone.remove(name)
+            lastAsked[name] = nil
+            moved.remove(name)
         } else {
-            awaitingDigest.removeAll()
             sentDone.removeAll()
             gotDone.removeAll()
+            lastAsked.removeAll()
+            moved.removeAll()
         }
     }
 
@@ -185,6 +212,7 @@ extension MeshSyncManager: MCSessionDelegate {
             case .connected:
                 self.invited.remove(name)
                 self.refreshPeers()
+                self.lastAsked[name] = nil
                 self.emit(.connected(name))
                 // obie strony zaczynają od digestu
                 self.sendDigest(to: peerID)
