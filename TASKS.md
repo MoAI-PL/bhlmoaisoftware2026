@@ -18,7 +18,7 @@
 **Branie zadania (max 60 s):**
 1. `git pull`
 2. Zmień wiersz: `🟢` → `🟡`, wpisz imię i godzinę w „Start”.
-3. `git commit -am "[T13] biorę" && git push` (od razu! kto pierwszy wypchnie, ten ma zadanie).
+3. `git commit -am "[t13] biorę" && git push` (od razu! kto pierwszy wypchnie, ten ma zadanie).
 4. Gdy skończysz: `🟡` → `✅`, wpisz godzinę w „Koniec”, a potem **odblokuj** zadania, które czekały na Twoje: jeśli wszystkie ich zależności są ✅, zmień je z ⛔ na 🟢.
 
 **Zasady:**
@@ -27,6 +27,7 @@
 - Utknąłeś na 30 min? Napisz na czacie, zostaw 🟡 z dopiskiem „pomoc?”.
 - Priorytet: **P0** = bez tego nie ma demo, **P1** = mocno podnosi ocenę, **P2** = efekt „wow” / jeśli zostanie czas.
 - Gałęzie: `t13-sync-server`, krótkie PR-y albo mały commit prosto na `main`. Nie zostawiamy `main` zepsutego.
+- Opisy commitów: bardzo krótko, po polsku, małymi literami i po ludzku, jak wiadomość do kolegi. Bez kropki na końcu i bez wyliczanek po dwukropku. Np. `[t17] zgłoszenie w 3 dotknięciach`, `poprawka mapy na telefonie`. Dotyczy też commitów robionych przez narzędzia, z których korzystamy.
 
 ---
 
