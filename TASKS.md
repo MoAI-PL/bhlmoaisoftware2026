@@ -35,7 +35,7 @@
 | Kiedy | Co | Status |
 |---|---|---|
 | sob 12:00 | Start | ✅ |
-| **sob 14:00** | **Mail z linkiem do repo** (T02) | |
+| **sob 14:00** | **Mail z linkiem do repo** (T02) | ✅ |
 | sob ~20:00 | Główna ścieżka demo działa end-to-end (punkt kontrolny) | |
 | ndz 08:00 | Feature freeze: od teraz tylko poprawki, dokumentacja i prezentacja | |
 | ndz 11:00 | Ostatni deploy, demo nagrane | |
@@ -53,7 +53,7 @@
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
 | T01 | P0 | Wybór pomysłu, nazwy projektu, scenariusza demo (15 min, cała trójka) | – | ✅ | Kamila, Zuzia, Łukasz | 12:30 | 12:47 |
-| T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Moai Software]` | – | 🟡 | Kamila | 12:47 | |
+| T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Moai Software]` | – | ✅ | Kamila | 12:47 | 13:05 |
 | T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | ✅ | Kamila | 12:49 | 12:55 |
 | T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | ✅ | Zuzia | 12:50 | 12:52 |
 | T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | ✅ | Zuzia | 12:54 | 13:01 |
@@ -68,7 +68,7 @@
 | T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | ✅ | Kamila | 12:57 | 13:00 |
 | T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | ⛔ | | | |
 | T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | ⛔ | | | |
-| T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | 🟢 | | | |
+| T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | 🟡 | Kamila | 13:05 | |
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | ⛔ | | | |
 | T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | ⛔ | | | |
 | T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | ⛔ | | | |
