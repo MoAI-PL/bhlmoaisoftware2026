@@ -12,7 +12,7 @@ struct ContentView: View {
             PlaceholderTab(title: "Mapa", systemImage: "map.fill")
                 .tabItem { Label("Mapa", systemImage: "map.fill") }
 
-            PlaceholderTab(title: "Diagnostyka", systemImage: "waveform.path.ecg")
+            DiagnosticsView()
                 .tabItem { Label("Diagnostyka", systemImage: "waveform.path.ecg") }
         }
     }
