@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   encodePacket,
   encodeReceipt,
@@ -12,7 +12,7 @@ import {
   type SyncEvent,
 } from '@moai/shared';
 import { Icon } from '../components/Icon';
-import { demoEvents } from './demoEvents';
+import { ackOutbox, peekOutbox, receiveCourierEvents, toWireEvent } from '../db/local';
 import { PacketReceiver, type ReceivedPacket } from './PacketReceiver';
 import { QrCamera } from './QrCamera';
 import { QrImage } from './QrImage';
@@ -21,9 +21,14 @@ import './courier.css';
 
 type Mode = 'send' | 'receive';
 
-// TODO(T30b): id i nazwa urządzenia z bazy lokalnej
-const DEVICE_ID = 'kurier-demo';
 const RECEIVER_NAME = 'Sztab Praga-Północ';
+// Więcej zdarzeń to dłuższa animacja kodów; resztę zabierze następny kurs.
+const PACKET_LIMIT = 50;
+
+async function loadCourierEvents(): Promise<SyncEvent[]> {
+  const rows = await peekOutbox(PACKET_LIMIT);
+  return rows.map((row) => ({ ...toWireEvent(row), channel: 'qr' }));
+}
 
 export function CourierScreen() {
   const [mode, setMode] = useState<Mode>('send');
@@ -54,20 +59,39 @@ export function CourierScreen() {
   );
 }
 
-/** Kurier: pokazuje paczkę, a potem skanuje potwierdzenie od odbiorcy. */
+/** Kurier: pokazuje paczkę z kolejki wysyłki, a potem skanuje potwierdzenie od odbiorcy. */
 function SendFlow() {
-  const events = useMemo(() => demoEvents(DEVICE_ID), []);
-  const packet = useMemo(() => encodePacket(events), [events]);
+  // Paczka to zdjęcie kolejki z chwili otwarcia, żeby kody nie zmieniały się w trakcie skanowania.
+  const [events, setEvents] = useState<SyncEvent[] | null>(null);
+  useEffect(() => {
+    loadCourierEvents().then(setEvents);
+  }, []);
+
+  const packet = useMemo(() => (events && events.length > 0 ? encodePacket(events) : null), [events]);
   const [step, setStep] = useState<'show' | 'confirm'>('show');
   const [delivered, setDelivered] = useState<{ receipt: Receipt; at: Date } | null>(null);
 
   const onCode = useCallback(
     (text: string) => {
       const receipt = parseReceipt(text);
-      if (receipt?.packetId === packet.id) setDelivered({ receipt, at: new Date() });
+      if (!packet || !events || receipt?.packetId !== packet.id || delivered) return;
+      setDelivered({ receipt, at: new Date() });
+      // Odbiorca ma je u siebie i sam wyśle dalej, więc u nas nie muszą już czekać.
+      ackOutbox(events.map((e) => e.id));
     },
-    [packet.id],
+    [packet, events, delivered],
   );
+
+  if (!events) return <p>Sprawdzam kolejkę wysyłki…</p>;
+
+  if (!packet) {
+    return (
+      <div className="notice" role="status">
+        <Icon name="circle-check" />
+        <span>Nie ma nic do przeniesienia. Wszystkie zgłoszenia z tego telefonu już dotarły.</span>
+      </div>
+    );
+  }
 
   if (delivered) {
     const time = delivered.at.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
@@ -106,10 +130,27 @@ function SendFlow() {
 /** Odbiorca: skanuje paczkę i pokazuje kurierowi kod potwierdzenia. */
 function ReceiveFlow() {
   const [packet, setPacket] = useState<ReceivedPacket | null>(null);
+  const [fresh, setFresh] = useState<number | null>(null);
+  const saving = useRef(false);
 
-  if (!packet) return <PacketReceiver onReceived={setPacket} />;
+  const onReceived = useCallback(async (received: ReceivedPacket) => {
+    if (saving.current) return;
+    saving.current = true;
+    setFresh(await receiveCourierEvents(received.events));
+    setPacket(received);
+  }, []);
 
+  function scanNext() {
+    saving.current = false;
+    setPacket(null);
+    setFresh(null);
+  }
+
+  if (!packet) return <PacketReceiver onReceived={onReceived} />;
+
+  // Potwierdzamy dopiero po zapisie w bazie, więc kurier może bezpiecznie zdjąć je u siebie.
   const receipt = encodeReceipt({ packetId: packet.id, count: packet.events.length, receiver: RECEIVER_NAME });
+  const known = packet.events.length - (fresh ?? 0);
 
   return (
     <div className="stack">
@@ -117,6 +158,7 @@ function ReceiveFlow() {
         <Icon name="circle-check" />
         <span>
           Odebrano {plural(packet.events.length, REPORTS)}, przeniesiono {formatBytes(packet.bytes)}.
+          {known > 0 && ` ${known} z nich już mieliśmy.`} Wyślemy je dalej, gdy będzie sieć.
         </span>
       </div>
       <h2>Potwierdzenie dla kuriera</h2>
@@ -127,7 +169,7 @@ function ReceiveFlow() {
           <ReceivedItem key={e.id} event={e} />
         ))}
       </ul>
-      <button className="btn btn--block" onClick={() => setPacket(null)}>
+      <button className="btn btn--block" onClick={scanNext}>
         Skanuj kolejną paczkę
       </button>
     </div>

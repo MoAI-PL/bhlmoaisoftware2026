@@ -1,7 +1,7 @@
 // Jeden cykl synchronizacji z serwerem: najpierw push outboxa, potem pull delt
 // od kursora (docs/data-model.md §5). Każdy krok jest bezpieczny do powtórzenia:
 // serwer ignoruje znane id zdarzeń, a my ignorujemy zdarzenia już widziane.
-import type { PullResponse, PushRequest, PushResponse, SyncEvent } from '@moai/shared';
+import type { PullResponse, PushRequest, PushResponse } from '@moai/shared';
 import { apiUrl } from '../api';
 import {
   ackOutbox,
@@ -11,8 +11,8 @@ import {
   markOutboxAttempt,
   peekOutbox,
   setSyncCursor,
+  toWireEvent,
 } from '../db/local';
-import type { OutboxRow } from '../db/db';
 import { addTransferredBytes } from './status';
 
 const PUSH_BATCH = 100;
@@ -72,12 +72,6 @@ async function pullChanges(): Promise<number> {
     await setSyncCursor(cursor);
     if (!res.hasMore) return pulled;
   }
-}
-
-// Pola lokalne outboxa (seq, queuedAt, attempts) nie idą do serwera.
-function toWireEvent(row: OutboxRow): SyncEvent {
-  const { id, entity, entityId, op, fields, hlc, base, deviceId, channel } = row;
-  return { id, entity, entityId, op, fields, hlc, ...(base ? { base } : {}), deviceId, channel };
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {

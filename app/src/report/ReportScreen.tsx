@@ -174,6 +174,12 @@ function SentScreen({ eventId }: { eventId: Id }) {
         <Icon name={waiting ? 'clock' : 'circle-check'} />
         {waiting ? MESSAGES.savedOffline : MESSAGES.sent}
       </p>
+      {waiting && (
+        <a className="btn btn--block" href="#kurier">
+          <Icon name="qr-code" />
+          Przekaż kurierem przez kody QR
+        </a>
+      )}
       <a className="btn btn--primary btn--block" href="#">
         Wróć do mapy
       </a>

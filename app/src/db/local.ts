@@ -108,15 +108,31 @@ export function updateEntity<E extends EntityName>(
   return recordLocalChange(entity, entityId, 'update', fields);
 }
 
-/** Zdarzenia z serwera albo z QR. Zwraca, ile było nowych (do paska „przeniesiono 3”). */
-export async function applyRemoteEvents(events: SyncEvent[], channel?: Channel): Promise<number> {
+/** Zdarzenia z serwera. Zwraca, ile było nowych (do paska „przeniesiono 3”). */
+export function applyRemoteEvents(events: SyncEvent[], channel?: Channel): Promise<number> {
+  const withChannel = channel ? events.map((e) => (e.channel ? e : { ...e, channel })) : events;
+  return applyIncoming(withChannel, false);
+}
+
+/**
+ * Paczka od kuriera. Nowe zdarzenia trafiają też do naszego outboxa, żeby
+ * dotarły do serwera, gdy ten telefon złapie sieć, albo poszły dalej kolejnym kurierem.
+ */
+export function receiveCourierEvents(events: SyncEvent[]): Promise<number> {
+  return applyIncoming(events, true);
+}
+
+async function applyIncoming(events: SyncEvent[], forward: boolean): Promise<number> {
   if (events.length === 0) return 0;
-  return db.transaction('rw', [...ENTITY_TABLES.map((t) => db.table(t)), db.seen, db.meta], async () => {
+  const tables = [...ENTITY_TABLES.map((t) => db.table(t)), db.seen, db.meta, db.outbox];
+  return db.transaction('rw', tables, async () => {
     let clock = await readClock();
     let applied = 0;
-    for (const e of events) {
-      const event = channel && !e.channel ? { ...e, channel } : e;
-      if (await applyEvent(event)) applied += 1;
+    for (const event of events) {
+      if (await applyEvent(event)) {
+        applied += 1;
+        if (forward) await db.outbox.add({ ...event, queuedAt: Date.now(), attempts: 0 } as OutboxRow);
+      }
       // także dla znanych zdarzeń: nasza następna zmiana ma być po wszystkim, co widzieliśmy
       clock = receiveHlc(clock, event.hlc, Date.now());
     }
@@ -129,6 +145,12 @@ export async function applyRemoteEvents(events: SyncEvent[], channel?: Channel):
 
 export async function peekOutbox(limit = 100): Promise<OutboxRow[]> {
   return db.outbox.orderBy('seq').limit(limit).toArray();
+}
+
+// Pola lokalne outboxa (seq, queuedAt, attempts) nie wychodzą z telefonu.
+export function toWireEvent(row: OutboxRow): SyncEvent {
+  const { id, entity, entityId, op, fields, hlc, base, deviceId, channel } = row;
+  return { id, entity, entityId, op, fields, hlc, ...(base ? { base } : {}), deviceId, channel };
 }
 
 /** eventIds = PushResponse.accepted */
