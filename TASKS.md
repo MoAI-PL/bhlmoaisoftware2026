@@ -36,8 +36,8 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O08 | P0 | iOS: koordynator i Diagnostyka | O06, O07 | `ios/Odnalezieni/Core/MeshCoordinator.swift`, `ios/Odnalezieni/Views/DiagnosticsView.swift` | zablokowane | | | |
 | O09 | P0 | iOS: Status, Bliscy, QR, token ratownika | O08 | `ios/Odnalezieni/Views/StatusView.swift`, `FollowedView.swift`, `QRCodeViews.swift` | zablokowane | | | |
 | O10 | P0 | iOS: mapa oraz toasty i wibracje trybu demo | O08 | `ios/Odnalezieni/Views/SightingMapView.swift`, `ios/Odnalezieni/ContentView.swift` | zablokowane | | | |
-| O11 | P0 | Silnik symulatora | O02, O04 | `app/src/sim/engine.ts`, `scenarios.ts`, `engine.test.ts` | w trakcie | Łukasz | 20:02 | |
-| O12 | P0 | Interfejs symulatora | O11 | `app/src/App.tsx`, `app/src/components/*`, `app/src/styles.css` | zablokowane | | | |
+| O11 | P0 | Silnik symulatora | O02, O04 | `app/src/sim/engine.ts`, `scenarios.ts`, `engine.test.ts` | gotowe | Łukasz | 20:02 | 20:03 |
+| O12 | P0 | Interfejs symulatora | O11 | `app/src/App.tsx`, `app/src/components/*`, `app/src/styles.css` | do wzięcia | | | |
 | O13 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym i poprawki | O09, O10 | poprawki w `ios/` (kto co poprawia, uzgadnia człowiek) | zablokowane | | | |
 | O14 | P1 | Szczebel 2: czysty BLE GATT | O07 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `Framing.swift` | zablokowane | | | |
 | O15 | P1 | Szczebel 3: skrzynka online | O02, O05 | `server/**`, `render.yaml`, `ios/Odnalezieni/Core/OnlineBox.swift` | zablokowane | | | |
