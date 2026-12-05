@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { HealthResponse } from '@moai/shared';
+import { seedScenario, type HealthResponse } from '@moai/shared';
 import { Icon } from './components/Icon';
 import { ResourceMap } from './map/ResourceMap';
-import { demoResources } from './map/demoResources';
 import { apiUrl } from './api';
 
 type ServerState = 'sprawdzam' | 'dziala' | 'brak';
@@ -10,7 +9,7 @@ type ServerState = 'sprawdzam' | 'dziala' | 'brak';
 export function App() {
   const [server, setServer] = useState<ServerState>('sprawdzam');
   // TODO(T11): zamienić na zasoby z bazy lokalnej (Dexie, useLiveQuery).
-  const resources = useMemo(() => demoResources(), []);
+  const resources = useMemo(() => seedScenario().resources, []);
 
   useEffect(() => {
     fetch(apiUrl('/health'))

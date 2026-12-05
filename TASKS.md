@@ -57,7 +57,7 @@
 | T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | ✅ | Kamila | 12:49 | 12:55 |
 | T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | ✅ | Zuzia | 12:50 | 12:52 |
 | T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | ✅ | Zuzia | 12:54 | 13:01 |
-| T06 | P1 | Dane seed scenariusza: dzielnica Warszawy, ~30 punktów (woda, agregaty, apteki, schrony, szpitale), ekipy, 20 zgłoszeń (w tym duplikaty i fałszywki) | T04 | 🟡 | Kamila | 13:47 | |
+| T06 | P1 | Dane seed scenariusza: dzielnica Warszawy, ~30 punktów (woda, agregaty, apteki, schrony, szpitale), ekipy, 20 zgłoszeń (w tym duplikaty i fałszywki) | T04 | ✅ | Kamila | 13:47 | 13:51 |
 
 ## Faza 1: Rdzeń offline-first (sob 14:00–20:00)
 
@@ -78,7 +78,7 @@
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T20 | P0 | Algorytm deduplikacji: klastrowanie zgłoszeń po odległości + czasie + kategorii (+ podobieństwo tekstu) → Incydent | T04, T06 | ⛔ | | | |
+| T20 | P0 | Algorytm deduplikacji: klastrowanie zgłoszeń po odległości + czasie + kategorii (+ podobieństwo tekstu) → Incydent | T04, T06 | 🟢 | | | |
 | T21 | P0 | Wskaźnik wiarygodności 0–100: liczba niezależnych źródeł, potwierdzenia wolontariuszy, reputacja zgłaszającego, spójność; flaga „podejrzane” | T20 | ⛔ | | | |
 | T22 | P0 | Dashboard sztabu: lista incydentów wg priorytetu (waga × wiarygodność × ludzie zagrożeni), mapa, filtr | T15, T20 | ⛔ | | | |
 | T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | ⛔ | | | |
