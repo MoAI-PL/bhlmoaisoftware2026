@@ -11,7 +11,7 @@ Drużyna: Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny.
 
 | Katalog | Co zawiera |
 |---|---|
-| `app/` | Front: React + Vite + TypeScript (docelowo PWA) |
+| `app/` | Front: React + Vite + TypeScript, PWA działająca offline |
 | `server/` | API: Node + Fastify + TypeScript |
 | `shared/` | Wspólne typy dla frontu i serwera (`shared/types.ts`) |
 
@@ -38,7 +38,23 @@ npm run dev
 | `npm run start` | serwer bez trybu watch |
 | `npm run lint` | ESLint dla całego repo |
 | `npm run typecheck` | sprawdzenie typów TypeScript we wszystkich częściach |
+| `npm run check:contrast` | kontrast kolorów design systemu (WCAG AAA) |
 | `npm test` | testy automatyczne (na razie: endpointy sync serwera) |
+
+## Test offline (PWA)
+
+Service worker działa tylko w buildzie produkcyjnym, nie w `npm run dev`.
+
+```bash
+npm run build
+npm run preview -w app
+```
+
+1. Otwórz http://localhost:4173 i poczekaj chwilę (service worker zapisuje aplikację w cache).
+2. Wyłącz sieć (DevTools → Network → Offline albo tryb samolotowy w telefonie) lub zatrzymaj `preview`.
+3. Przeładuj stronę: aplikacja startuje z pamięci telefonu.
+
+Podgląd design systemu: dopisz `#design` do adresu, np. http://localhost:5173/#design.
 
 ## API serwera (sync)
 
