@@ -32,14 +32,14 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O04 | P0 | Szkielet symulatora i deploy na Pages | O01 | `app/package.json`, `app/index.html`, `app/vite.config.ts`, `app/tsconfig.json`, `app/src/main.tsx`, `.github/workflows/deploy-pages.yml` | gotowe | Zuzanna | 19:57 | 19:59 |
 | O05 | P0 | iOS: modele, krypto, baza | O02, O03 | `ios/Odnalezieni/Core/Models.swift`, `CryptoEngine.swift`, `SightingStore.swift`, `ios/Odnalezieni/Resources/vectors.json` | gotowe | Zuzanna | 20:40 | 21:00 |
 | O06 | P0 | iOS: beacon BLE i GPS | O05 | `ios/Odnalezieni/Mesh/BeaconManager.swift`, `LocationManager.swift` | w trakcie | Kamila | 21:02 | |
-| O07 | P0 | iOS: wymiana przez Multipeer | O05 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift` | w trakcie | Zuzanna | 21:01 | |
+| O07 | P0 | iOS: wymiana przez Multipeer | O05 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift` | gotowe | Zuzanna | 21:01 | 21:04 |
 | O08 | P0 | iOS: koordynator i Diagnostyka | O06, O07 | `ios/Odnalezieni/Core/MeshCoordinator.swift`, `ios/Odnalezieni/Views/DiagnosticsView.swift` | zablokowane | | | |
 | O09 | P0 | iOS: Status, Bliscy, QR, token ratownika | O08 | `ios/Odnalezieni/Views/StatusView.swift`, `FollowedView.swift`, `QRCodeViews.swift` | zablokowane | | | |
 | O10 | P0 | iOS: mapa oraz toasty i wibracje trybu demo | O08 | `ios/Odnalezieni/Views/SightingMapView.swift`, `ios/Odnalezieni/ContentView.swift` | zablokowane | | | |
 | O11 | P0 | Silnik symulatora | O02, O04 | `app/src/sim/engine.ts`, `scenarios.ts`, `engine.test.ts` | gotowe | Łukasz | 20:02 | 20:03 |
 | O12 | P0 | Interfejs symulatora | O11 | `app/src/App.tsx`, `app/src/components/*`, `app/src/styles.css` | gotowe | Łukasz | 20:07 | 20:13 |
 | O13 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym i poprawki | O09, O10 | poprawki w `ios/` (kto co poprawia, uzgadnia człowiek) | zablokowane | | | |
-| O14 | P1 | Szczebel 2: czysty BLE GATT | O07 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `Framing.swift` | zablokowane | | | |
+| O14 | P1 | Szczebel 2: czysty BLE GATT | O07 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `Framing.swift` | do wzięcia | | | |
 | O15 | P1 | Szczebel 3: skrzynka online | O02, O05 | `server/**`, `render.yaml`, `ios/Odnalezieni/Core/OnlineBox.swift` | w trakcie | Łukasz | 21:02 | |
 | O16 | P2 | Szczebel 4: paczka śladów w QR | O09 | `ios/Odnalezieni/Views/BatchQRView.swift` | zablokowane | | | |
 | O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519) | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | zablokowane | | | |
