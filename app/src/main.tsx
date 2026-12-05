@@ -4,6 +4,7 @@ import { App } from './App';
 import { CourierScreen } from './courier/CourierScreen';
 import { DesignPreview } from './DesignPreview';
 import { DbPreview } from './DbPreview';
+import { startAutoSync } from './sync/autoSync';
 import '@moai/shared/design/tokens.css';
 import '@moai/shared/design/base.css';
 import './index.css';
@@ -27,6 +28,8 @@ function Root() {
   const Screen = SCREENS[hash] ?? App;
   return <Screen />;
 }
+
+startAutoSync();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

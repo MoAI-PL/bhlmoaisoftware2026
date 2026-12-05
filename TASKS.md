@@ -66,13 +66,13 @@
 | T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | ✅ | Zuzia | 13:05 | 13:08 |
 | T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | ✅ | Łukasz | 13:05 | 13:45 |
 | T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | ✅ | Kamila | 12:57 | 13:00 |
-| T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | 🟡 | Łukasz | 13:54 | |
-| T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | ⛔ | | | |
+| T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | ✅ | Łukasz | 13:54 | 14:10 |
+| T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | 🟢 | | | |
 | T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | ✅ | Kamila | 13:05 | 13:12 |
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | ✅ | Zuzia | 13:26 | 13:34 |
 | T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | 🟢 | | | |
-| T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | ⛔ | | | |
-| T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | ⛔ | | | |
+| T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | 🟢 | | | |
+| T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | 🟢 | | | |
 
 ## Faza 2: Sztab: weryfikacja i reakcja (sob 18:00–ndz 02:00)
 
@@ -90,14 +90,14 @@
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
 | T30a | P1 | **Kurier QR, transport**: paczka zdarzeń → kompresja → animowana seria kodów QR; skan kamerą na drugim telefonie → odtworzona paczka + licznik bajtów. Działa bez żadnej sieci | T04 | ✅ | Zuzia | 13:42 | 13:46 |
-| T30b | P1 | Kurier QR, integracja: paczka z outboxa, scalenie odebranych zdarzeń z bazą lokalną (idempotentnie, z wykrywaniem konfliktów) | T30a, T11, T13 | ⛔ | | | |
+| T30b | P1 | Kurier QR, integracja: paczka z outboxa, scalenie odebranych zdarzeń z bazą lokalną (idempotentnie, z wykrywaniem konfliktów) | T30a, T11, T13 | 🟢 | | | |
 | T30c | P1 | **Potwierdzenie doręczenia QR**: odbiorca pokazuje kod zwrotny, telefon kuriera oznacza zgłoszenia jako „dostarczone do sztabu” (pętla zwrotna bez sieci) | T30a | ✅ | Zuzia | 13:46 | 13:49 |
 | T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | ⛔ | | | |
 | T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | 🟢 | | | |
 | T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | ⛔ | | | |
-| T34 | P2 | Tryb oszczędzania energii: ciemny ekran, rzadszy sync, brak animacji, GPS na żądanie; wskaźnik baterii (Battery API) | T13, T05 | ⛔ | | | |
+| T34 | P2 | Tryb oszczędzania energii: ciemny ekran, rzadszy sync, brak animacji, GPS na żądanie; wskaźnik baterii (Battery API) | T13, T05 | 🟢 | | | |
 | T35 | P2 | Dane przez dźwięk (modem audio, np. ggwave): przesłanie zgłoszenia głośnikiem do mikrofonu albo przez krótkofalówkę PMR | T31 | ⛔ | | | |
-| T36 | P2 | Priorytetyzacja kolejki: przy słabym łączu najpierw SOS/medyczne, potem reszta | T13 | ⛔ | | | |
+| T36 | P2 | Priorytetyzacja kolejki: przy słabym łączu najpierw SOS/medyczne, potem reszta | T13 | 🟢 | | | |
 
 ## Faza 4: Jakość, wdrożenie, prezentacja (ndz 00:00–11:45)
 
@@ -110,7 +110,7 @@
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | ⛔ | | | |
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | ⛔ | | | |
 | T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | 🟢 | | | |
-| T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | ⛔ | | | |
+| T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | 🟢 | | | |
 | T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | 🟢 | | | |
 | T49 | P0 | Nagranie wideo demo (1:30–2:00) jako plan B, gdyby demo na żywo padło | T43 | ⛔ | | | |
 | T50 | P0 | Próba prezentacji ×3 ze stoperem + lista 10 pytań jury z odpowiedziami | T48 | ⛔ | | | |
