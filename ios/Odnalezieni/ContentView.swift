@@ -26,6 +26,7 @@ struct ContentView: View {
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: coordinator.toast)
+        .onboarding()
     }
 }
 
