@@ -15,6 +15,7 @@ import { Icon } from '../components/Icon';
 import { plural } from '../plural';
 import { useNow } from '../useNow';
 import { IncidentMap } from './IncidentMap';
+import { ResetDemoButton } from './ResetDemoButton';
 import { useIncidents, type ScoredIncident } from './useIncidents';
 import './hq.css';
 
@@ -50,10 +51,13 @@ export function HqScreen() {
       <header className="hq__header">
         <div className="row app-header">
           <h1>Sztab</h1>
-          <a className="btn" href="#">
-            <Icon name="map-pin" />
-            Mapa zasobów
-          </a>
+          <div className="row">
+            <ResetDemoButton />
+            <a className="btn" href="#">
+              <Icon name="map-pin" />
+              Mapa zasobów
+            </a>
+          </div>
         </div>
         <p className="hq__summary">
           {plural(data.reportCount, 'zgłoszenie', 'zgłoszenia', 'zgłoszeń')} →{' '}

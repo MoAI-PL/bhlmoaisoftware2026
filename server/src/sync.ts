@@ -111,7 +111,13 @@ export function pullEvents(db: DatabaseSync, since: number, limit: number): Pull
   const hasMore = rows.length > limit;
   const events = rows.slice(0, limit).map(rowToEvent);
   const cursor = events.length > 0 ? events[events.length - 1].seq : since;
-  return { events, cursor, hasMore };
+  return { events, cursor, hasMore, ...dbInfo(db) };
+}
+
+export function dbInfo(db: DatabaseSync): { dbId: string; resetAt: number | null } {
+  const rows = db.prepare('SELECT key, value FROM meta').all() as unknown as { key: string; value: string }[];
+  const meta = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  return { dbId: meta.dbId, resetAt: meta.resetAt ? Number(meta.resetAt) : null };
 }
 
 export function readState(db: DatabaseSync): Record<string, unknown[]> {

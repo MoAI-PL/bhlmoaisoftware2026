@@ -1,7 +1,8 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import type { DatabaseSync } from 'node:sqlite';
-import type { HealthResponse, PullResponse, PushRequest, PushResponse } from '@moai/shared';
+import type { DemoResetResponse, HealthResponse, PullResponse, PushRequest, PushResponse } from '@moai/shared';
+import { resetDemo } from './demo';
 import {
   DEFAULT_PULL_LIMIT,
   MAX_PULL_LIMIT,
@@ -48,6 +49,9 @@ export async function buildApp(db: DatabaseSync, opts: { logger?: boolean } = {}
   );
 
   app.get('/state', async () => ({ cursor: currentCursor(db), ...readState(db) }));
+
+  // Bez logowania, bo to serwer do pokazu. W prawdziwym wdrożeniu tylko dla sztabu.
+  app.post('/demo/reset', async (): Promise<DemoResetResponse> => resetDemo(db));
 
   return app;
 }

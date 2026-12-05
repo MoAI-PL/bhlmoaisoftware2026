@@ -3,6 +3,7 @@
 import {
   formatHlc,
   HLC_ZERO,
+  parseHlc,
   receiveHlc,
   tickHlc,
   type Channel,
@@ -173,6 +174,54 @@ export async function getSyncCursor(): Promise<number> {
 
 export async function setSyncCursor(cursor: number): Promise<void> {
   await db.meta.put({ key: 'cursor', value: cursor });
+}
+
+/** dbId serwera, od którego pochodzi kursor (PullResponse.dbId). */
+export async function getServerDbId(): Promise<Id | null> {
+  return ((await db.meta.get('serverDbId'))?.value as Id | undefined) ?? null;
+}
+
+export async function setServerDbId(dbId: Id): Promise<void> {
+  await db.meta.put({ key: 'serverDbId', value: dbId });
+}
+
+/**
+ * Serwer stracił bazę: wszystko, co wie telefon, wraca do outboxa. Jedno zdarzenie
+ * na każdy znacznik HLC w rekordzie, więc LWW per pole działa jak przed utratą.
+ * Id zależy tylko od treści, więc dwa telefony z tymi samymi danymi nie zdublują ich na serwerze.
+ */
+export async function queueLocalSnapshot(): Promise<number> {
+  return db.transaction('rw', [...ENTITY_TABLES.map((t) => db.table(t)), db.outbox], async () => {
+    let queued = 0;
+    for (const entity of ENTITY_TABLES) {
+      for (const row of await db.entityTable(entity).toArray()) {
+        const byHlc = new Map<Hlc, Record<string, unknown>>();
+        for (const [field, hlc] of Object.entries(row.fieldHlc) as [string, Hlc][]) {
+          const fields = byHlc.get(hlc) ?? {};
+          fields[field] = (row.data as unknown as Record<string, unknown>)[field];
+          byHlc.set(hlc, fields);
+        }
+        for (const [hlc, fields] of byHlc) {
+          const id = `restore:${entity}:${row.id}:${hlc}`;
+          if ((await db.outbox.where('id').equals(id).count()) > 0) continue;
+          await db.outbox.add({
+            id,
+            entity,
+            entityId: row.id,
+            op: 'update',
+            fields,
+            hlc,
+            deviceId: parseHlc(hlc).deviceId,
+            channel: 'online',
+            queuedAt: Date.now(),
+            attempts: 0,
+          } as OutboxRow);
+          queued += 1;
+        }
+      }
+    }
+    return queued;
+  });
 }
 
 /** Do „Reset demo” (T42). deviceId zostaje. */

@@ -106,7 +106,8 @@
 |---|---|---|---|---|---|---|---|
 | T40 | P0 | Deploy frontendu (Vercel/Netlify/GitHub Pages), HTTPS (wymagany przez PWA i kamerę) | T10 | gotowe | Zuzia | 13:54 | 14:38 |
 | T41 | P0 | Deploy serwera (Render/Fly.io/Railway, darmowo). Uwaga: darmowy Render usypia, więc obudź przed jury | T12 | gotowe | Kamila | 13:27 | 13:45 |
-| T42 | P0 | Przycisk „Reset demo” + skrypt seed, żeby scenariusz dało się powtórzyć w 5 s | T06, T23 | zablokowane | | | |
+| T42a | P0 | Przycisk „Reset demo” + wgrywanie scenariusza na serwerze; `dbId` w `/sync/pull`, żeby telefony po resecie albo uśpieniu Rendera nie zostały ze starym kursorem | T06 | gotowe | Kamila | 14:32 | 14:58 |
+| T42b | P1 | Scenariusz demo ze statusami dyspozycji z T23 (np. jedna ekipa już w drodze) | T42a, T23 | zablokowane | | | |
 | T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | zablokowane | | | |
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | zablokowane | | | |
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | do wzięcia | | | |

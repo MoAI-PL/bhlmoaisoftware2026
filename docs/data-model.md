@@ -85,12 +85,16 @@ Każdy rekord lokalny (`LocalRecord`) pamięta znacznik HLC ostatniej zmiany **k
 | Metoda | Ścieżka | Wejście | Wyjście |
 |---|---|---|---|
 | `POST` | `/sync/push` | `PushRequest { deviceId, events[] }` | `PushResponse { accepted[], rejected[], cursor }` |
-| `GET` | `/sync/pull?since=<seq>&limit=<n>` | – | `PullResponse { events[], cursor, hasMore }` |
+| `GET` | `/sync/pull?since=<seq>&limit=<n>` | – | `PullResponse { events[], cursor, hasMore, dbId, resetAt }` |
+| `POST` | `/demo/reset` | – | `DemoResetResponse { dbId, events }` |
 
 - Serwer zapisuje zdarzenia w tabeli dziennika i nadaje im rosnący `seq`.
 - Klient pamięta `cursor` i pobiera tylko nowsze zdarzenia (delty). Gdy `hasMore = true`, pobiera dalej.
 - Kolejność cyklu: najpierw `push` outboxa, potem `pull`. Przy błędzie sieci ponawiamy z rosnącym odstępem (backoff).
-- Serwer też stosuje LWW per pole do swojej tabeli stanu (wygodne do podglądu i resetu demo), ale prawdą jest dziennik.
+- Serwer też stosuje LWW per pole do swojej tabeli stanu (wygodne do podglądu), ale prawdą jest dziennik.
+- **Nowa baza serwera.** Każda baza ma własne `dbId`. Gdy telefon dostanie inne niż zapamiętane, kursor jest nieważny (numeracja zaczęła się od zera):
+  - `resetAt = null` (baza zniknęła, np. uśpiony Render): telefon zeruje kursor i wkłada do outboxa cały swój stan, po jednym zdarzeniu na każdy znacznik HLC w rekordzie. Id tych zdarzeń zależy tylko od treści (`restore:<encja>:<id>:<hlc>`), więc kilka telefonów nie zdubluje danych.
+  - `resetAt` ustawione (ktoś kliknął „Reset demo”): telefon czyści swoją bazę (zostaje `deviceId`) i pobiera scenariusz od zera.
 
 ## 6. Formaty kompaktowe (szczeble drabiny łączności)
 

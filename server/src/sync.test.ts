@@ -68,7 +68,10 @@ test('pull zwraca tylko deltę od kursora i stronicuje', async () => {
   assert.equal(next.body.hasMore, false);
 
   const empty = await pull(app, 'since=5');
-  assert.deepEqual(empty.body, { events: [], cursor: 5, hasMore: false });
+  assert.deepEqual(
+    { events: empty.body.events, cursor: empty.body.cursor, hasMore: empty.body.hasMore },
+    { events: [], cursor: 5, hasMore: false },
+  );
 });
 
 test('stan na serwerze: LWW per pole, niezależnie od kolejności przyjścia', async () => {

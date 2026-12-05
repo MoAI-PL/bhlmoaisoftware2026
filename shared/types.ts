@@ -218,6 +218,13 @@ export interface PullResponse {
   events: StoredEvent[];
   cursor: number;
   hasMore: boolean;
+  /**
+   * Id bazy serwera. Inne niż ostatnio znaczy, że serwer zaczął od zera
+   * (uśpiony Render traci dysk albo ktoś kliknął „Reset demo”), więc kursor trzeba wyzerować.
+   */
+  dbId: Id;
+  /** kiedy bazę wyczyszczono przyciskiem „Reset demo”; null, gdy po prostu powstała od nowa */
+  resetAt: Millis | null;
 }
 
 // Stałe

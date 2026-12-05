@@ -68,7 +68,8 @@ Jaki problem rozwiązujemy i czego brakuje obecnym rozwiązaniom: [docs/problem.
 | `GET` | `/health` | czy serwer żyje |
 | `POST` | `/sync/push` | przyjmuje paczkę zdarzeń z outboxa; znane `id` są pomijane (idempotencja) |
 | `GET` | `/sync/pull?since=<seq>&limit=<n>` | zdarzenia nowsze niż kursor, z `hasMore` do stronicowania |
-| `GET` | `/state` | aktualny stan encji po LWW per pole (podgląd, reset demo) |
+| `GET` | `/state` | aktualny stan encji po LWW per pole (podgląd) |
+| `POST` | `/demo/reset` | czyści bazę i wgrywa scenariusz demo (`shared/seed/scenario.ts`) |
 
 Baza: SQLite przez wbudowany moduł `node:sqlite` (bez kompilacji natywnej). Plik domyślnie w `server/data/`, ścieżkę zmienia zmienna `DB_PATH`.
 
@@ -89,7 +90,9 @@ Konfiguracja jest w [render.yaml](render.yaml): darmowy plan, region Frankfurt, 
 2. Serwer działa pod adresem **https://cyfrowa-tarcza-api.onrender.com** (sprawdzenie: `/health`).
 3. Front dostaje ten adres w zmiennej `VITE_API_URL` (przykład w `app/.env.example`).
 
-Darmowy Render usypia serwer po ok. 15 min bez ruchu, a pierwsze zapytanie budzi go przez ok. minutę. Dysk nie jest trwały: każde uśpienie i każdy deploy kasuje bazę SQLite, dlatego potrzebny jest „Reset demo” (T42).
+Darmowy Render usypia serwer po ok. 15 min bez ruchu, a pierwsze zapytanie budzi go przez ok. minutę. Dysk nie jest trwały: każde uśpienie i każdy deploy kasuje bazę SQLite. Telefony poznają to po nowym `dbId` w odpowiedzi `/sync/pull` i same odsyłają serwerowi wszystko, co mają, więc dane wracają przy pierwszej synchronizacji.
+
+**Przed pokazem:** w widoku sztabu (`#sztab`) kliknąć **Reset demo**. Serwer wgrywa scenariusz od nowa, a telefony same czyszczą swoje bazy i pobierają go.
 
 **Budzik:** workflow [keep-awake.yml](.github/workflows/keep-awake.yml) co 5 min woła `/health`. Harmonogram GitHuba potrafi się spóźnić, więc 10 min przed pokazem ktoś i tak otwiera ręcznie https://cyfrowa-tarcza-api.onrender.com/health.
 

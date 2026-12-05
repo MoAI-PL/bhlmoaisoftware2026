@@ -1,15 +1,19 @@
 // Jeden cykl synchronizacji z serwerem: najpierw push outboxa, potem pull delt
 // od kursora (docs/data-model.md §5). Każdy krok jest bezpieczny do powtórzenia:
 // serwer ignoruje znane id zdarzeń, a my ignorujemy zdarzenia już widziane.
-import type { PullResponse, PushRequest, PushResponse } from '@moai/shared';
+import type { DemoResetResponse, PullResponse, PushRequest, PushResponse } from '@moai/shared';
 import { apiUrl } from '../api';
 import {
   ackOutbox,
   applyRemoteEvents,
+  clearLocalData,
   getDeviceId,
+  getServerDbId,
   getSyncCursor,
   markOutboxAttempt,
   peekOutbox,
+  queueLocalSnapshot,
+  setServerDbId,
   setSyncCursor,
   toWireEvent,
 } from '../db/local';
@@ -26,8 +30,10 @@ export interface SyncResult {
 }
 
 export async function runSync(): Promise<SyncResult> {
-  const pushed = await pushOutbox();
+  let pushed = await pushOutbox();
   const pulled = await pullChanges();
+  // po utracie bazy serwera pull dokłada do outboxa stan telefonu, wysyłamy go od razu
+  pushed += await pushOutbox();
   return { pushed, pulled };
 }
 
@@ -66,12 +72,46 @@ async function pullChanges(): Promise<number> {
 
   for (;;) {
     const res = await request<PullResponse>(`/sync/pull?since=${cursor}&limit=${PULL_LIMIT}`);
+    if (await adoptServerDb(res, cursor)) {
+      cursor = 0;
+      continue;
+    }
     pulled += await applyRemoteEvents(res.events);
     // kursor zapisujemy dopiero po zastosowaniu zdarzeń, więc przerwany pull niczego nie gubi
     cursor = res.cursor;
     await setSyncCursor(cursor);
     if (!res.hasMore) return pulled;
   }
+}
+
+/**
+ * Serwer z nową bazą numeruje zdarzenia od zera, więc stary kursor pokazywałby w pustkę.
+ * Po „Reset demo” czyścimy też telefon, a po zwykłej utracie bazy (uśpiony Render)
+ * odsyłamy serwerowi wszystko, co wiemy. Zwraca true, gdy trzeba pobierać od nowa.
+ */
+async function adoptServerDb(res: PullResponse, cursor: number): Promise<boolean> {
+  const known = await getServerDbId();
+  if (known === res.dbId) return false;
+
+  const firstContact = known === null && cursor === 0;
+  if (!firstContact) {
+    if (res.resetAt !== null) await clearLocalData();
+    else await queueLocalSnapshot();
+  }
+  await setServerDbId(res.dbId);
+  await setSyncCursor(0);
+  return !firstContact;
+}
+
+/**
+ * Przycisk „Reset demo”: serwer wgrywa scenariusz od nowa, telefon czyści swoją bazę.
+ * dbId celowo zostaje puste: jeśli trwający właśnie pull zapisze stary kursor,
+ * następny pull uzna to za reset i wyczyści telefon jeszcze raz.
+ */
+export async function resetDemo(): Promise<DemoResetResponse> {
+  const res = await request<DemoResetResponse>('/demo/reset', { method: 'POST' });
+  await clearLocalData();
+  return res;
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
