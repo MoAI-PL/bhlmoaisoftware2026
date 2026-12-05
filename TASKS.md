@@ -35,7 +35,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O07 | P0 | iOS: wymiana przez Multipeer | O05 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift` | gotowe | Zuzanna | 21:01 | 21:04 |
 | O08 | P0 | iOS: koordynator i Diagnostyka | O06, O07 | `ios/Odnalezieni/Core/MeshCoordinator.swift`, `ios/Odnalezieni/Views/DiagnosticsView.swift` | gotowe | Kamila | 21:05 | 21:14 |
 | O09 | P0 | iOS: Status, Bliscy, QR, token ratownika | O08 | `ios/Odnalezieni/Views/StatusView.swift`, `FollowedView.swift`, `QRCodeViews.swift` | w trakcie | Łukasz | 22:16 | |
-| O10 | P0 | iOS: mapa oraz toasty i wibracje trybu demo | O08 | `ios/Odnalezieni/Views/SightingMapView.swift`, `ios/Odnalezieni/ContentView.swift` | w trakcie | Kamila | 22:13 | |
+| O10 | P0 | iOS: mapa oraz toasty i wibracje trybu demo | O08 | `ios/Odnalezieni/Views/SightingMapView.swift`, `ios/Odnalezieni/ContentView.swift` | gotowe | Kamila | 22:13 | 22:21 |
 | O11 | P0 | Silnik symulatora | O02, O04 | `app/src/sim/engine.ts`, `scenarios.ts`, `engine.test.ts` | gotowe | Łukasz | 20:02 | 20:03 |
 | O12 | P0 | Interfejs symulatora | O11 | `app/src/App.tsx`, `app/src/components/*`, `app/src/styles.css` | gotowe | Łukasz | 20:07 | 20:13 |
 | O13 | P0 | Test A → B → C na 3 iPhone’ach w trybie samolotowym i poprawki | O09, O10 | poprawki w `ios/` (kto co poprawia, uzgadnia człowiek) | zablokowane | | | |
