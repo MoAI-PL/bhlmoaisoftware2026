@@ -4,6 +4,8 @@ import { App } from './App';
 import { CourierScreen } from './courier/CourierScreen';
 import { DesignPreview } from './DesignPreview';
 import { DbPreview } from './DbPreview';
+import { ensureDemoData } from './db/demoData';
+import { ReportScreen } from './report/ReportScreen';
 import { startAutoSync } from './sync/autoSync';
 import '@moai/shared/design/tokens.css';
 import '@moai/shared/design/base.css';
@@ -11,6 +13,7 @@ import './index.css';
 
 // Proste przełączanie ekranów po #, bez biblioteki routingu.
 const SCREENS: Record<string, () => React.JSX.Element> = {
+  '#zglos': ReportScreen,
   '#kurier': CourierScreen,
   '#design': DesignPreview,
   '#db': DbPreview,
@@ -29,6 +32,7 @@ function Root() {
   return <Screen />;
 }
 
+void ensureDemoData();
 startAutoSync();
 
 createRoot(document.getElementById('root')!).render(

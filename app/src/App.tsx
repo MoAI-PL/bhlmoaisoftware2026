@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
-import { seedScenario, type HealthResponse } from '@moai/shared';
+import { useEffect, useState } from 'react';
+import type { HealthResponse } from '@moai/shared';
 import { Icon } from './components/Icon';
 import { ResourceMap } from './map/ResourceMap';
 import { apiUrl } from './api';
+import { useEntities } from './db/hooks';
 
 type ServerState = 'sprawdzam' | 'dziala' | 'brak';
 
 export function App() {
   const [server, setServer] = useState<ServerState>('sprawdzam');
-  // TODO(T11): zamienić na zasoby z bazy lokalnej (Dexie, useLiveQuery).
-  const resources = useMemo(() => seedScenario().resources, []);
+  const resources = useEntities('resource') ?? [];
 
   useEffect(() => {
     fetch(apiUrl('/health'))
@@ -28,6 +28,10 @@ export function App() {
           {server === 'brak' && '○ Brak serwera'}
         </span>
       </header>
+      <a className="btn btn--sos btn--block" href="#zglos">
+        <Icon name="triangle-alert" />
+        Zgłoś
+      </a>
       <ResourceMap resources={resources} />
       <a className="btn btn--block" href="#kurier">
         <Icon name="qr-code" />

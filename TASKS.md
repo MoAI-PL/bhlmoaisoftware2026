@@ -70,7 +70,7 @@
 | T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | 🟢 | | | |
 | T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | ✅ | Kamila | 13:05 | 13:12 |
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | ✅ | Zuzia | 13:26 | 13:34 |
-| T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | 🟡 | Łukasz | 13:58 | |
+| T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | ✅ | Łukasz | 13:58 | 14:25 |
 | T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | 🟢 | | | |
 | T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | 🟢 | | | |
 
@@ -92,7 +92,7 @@
 | T30a | P1 | **Kurier QR, transport**: paczka zdarzeń → kompresja → animowana seria kodów QR; skan kamerą na drugim telefonie → odtworzona paczka + licznik bajtów. Działa bez żadnej sieci | T04 | ✅ | Zuzia | 13:42 | 13:46 |
 | T30b | P1 | Kurier QR, integracja: paczka z outboxa, scalenie odebranych zdarzeń z bazą lokalną (idempotentnie, z wykrywaniem konfliktów) | T30a, T11, T13 | 🟢 | | | |
 | T30c | P1 | **Potwierdzenie doręczenia QR**: odbiorca pokazuje kod zwrotny, telefon kuriera oznacza zgłoszenia jako „dostarczone do sztabu” (pętla zwrotna bez sieci) | T30a | ✅ | Zuzia | 13:46 | 13:49 |
-| T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | ⛔ | | | |
+| T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | 🟢 | | | |
 | T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | 🟢 | | | |
 | T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | ⛔ | | | |
 | T34 | P2 | Tryb oszczędzania energii: ciemny ekran, rzadszy sync, brak animacji, GPS na żądanie; wskaźnik baterii (Battery API) | T13, T05 | 🟢 | | | |
