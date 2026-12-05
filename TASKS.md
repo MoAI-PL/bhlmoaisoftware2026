@@ -1,42 +1,42 @@
-# 📋 Tablica zadań
+# Tablica zadań
 
 **Drużyna:** Moai Software (Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny)  
 **Koncept (T01):** jeden system z „drabiną łączności”: rdzeń offline-first (zgłoszenie → weryfikacja → reakcja) + transport QR/SMS + symulator przetrwania obiektu.
 
-> Dzielimy pracę na **zadania**, nie na role. Każdy bierze to, co jest 🟢 wolne.
+> Dzielimy pracę na **zadania**, nie na role. Każdy bierze to, co jest „do wzięcia”.
 
 ## Jak to działa
 
-| Symbol | Znaczenie |
+| Status | Znaczenie |
 |---|---|
-| ⛔ | **Zablokowane**: czeka na zadania z kolumny „Zależy od” |
-| 🟢 | **Wolne**: wszystkie zależności są ✅, można brać |
-| 🟡 | **W toku**: ktoś pracuje (kolumna „Kto” + godzina startu) |
-| 🔍 | **Do sprawdzenia**: zrobione, czeka na szybki test drugiej osoby |
-| ✅ | **Zrobione**: zmergowane do `main`, działa |
+| zablokowane | czeka na zadania z kolumny „Zależy od” |
+| do wzięcia | wszystkie zależności są gotowe, można brać |
+| w trakcie | ktoś pracuje (kolumna „Kto” + godzina startu) |
+| do sprawdzenia | zrobione, czeka na szybki test drugiej osoby |
+| gotowe | wypchnięte na `main` i działa |
 
 **Branie zadania (max 60 s):**
 1. `git pull`
-2. Zmień wiersz: `🟢` → `🟡`, wpisz imię i godzinę w „Start”.
+2. Zmień status na „w trakcie”, wpisz imię i godzinę w „Start”.
 3. `git commit -am "[t13] biorę" && git push` (od razu! kto pierwszy wypchnie, ten ma zadanie).
-4. Gdy skończysz: `🟡` → `✅`, wpisz godzinę w „Koniec”, a potem **odblokuj** zadania, które czekały na Twoje: jeśli wszystkie ich zależności są ✅, zmień je z ⛔ na 🟢.
+4. Gdy skończysz: status „gotowe”, wpisz godzinę w „Koniec”, a potem **odblokuj** zadania, które czekały na Twoje: jeśli wszystkie ich zależności są gotowe, zmień je z „zablokowane” na „do wzięcia”.
 
 **Zasady:**
-- Jedna osoba ma **jedno** zadanie 🟡 naraz.
+- Jedna osoba ma **jedno** zadanie w trakcie naraz.
 - Zadanie > 2 h? Podziel je na mniejsze (np. T13a, T13b).
-- Utknąłeś na 30 min? Napisz na czacie, zostaw 🟡 z dopiskiem „pomoc?”.
+- Utknąłeś na 30 min? Napisz na czacie, zostaw „w trakcie” z dopiskiem „pomoc?”.
 - Priorytet: **P0** = bez tego nie ma demo, **P1** = mocno podnosi ocenę, **P2** = efekt „wow” / jeśli zostanie czas.
 - Gałęzie: `t13-sync-server`, krótkie PR-y albo mały commit prosto na `main`. Nie zostawiamy `main` zepsutego.
 - Opisy commitów: bardzo krótko, po polsku, małymi literami i po ludzku, jak wiadomość do kolegi. Bez kropki na końcu i bez wyliczanek po dwukropku. Np. `[t17] zgłoszenie w 3 dotknięciach`, `poprawka mapy na telefonie`. Dotyczy też commitów robionych przez narzędzia, z których korzystamy.
 
 ---
 
-## ⏰ Terminy
+## Terminy
 
 | Kiedy | Co | Status |
 |---|---|---|
-| sob 12:00 | Start | ✅ |
-| **sob 14:00** | **Mail z linkiem do repo** (T02) | ✅ |
+| sob 12:00 | Start | gotowe |
+| **sob 14:00** | **Mail z linkiem do repo** (T02) | gotowe |
 | sob ~20:00 | Główna ścieżka demo działa end-to-end (punkt kontrolny) | |
 | ndz 08:00 | Feature freeze: od teraz tylko poprawki, dokumentacja i prezentacja | |
 | ndz 11:00 | Ostatni deploy, demo nagrane | |
@@ -53,68 +53,68 @@
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T01 | P0 | Wybór pomysłu, nazwy projektu, scenariusza demo (15 min, cała trójka) | – | ✅ | Kamila, Zuzia, Łukasz | 12:30 | 12:47 |
-| T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Moai Software]` | – | ✅ | Kamila | 12:47 | 13:05 |
-| T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | ✅ | Kamila | 12:49 | 12:55 |
-| T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | ✅ | Zuzia | 12:50 | 12:52 |
-| T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | ✅ | Zuzia | 12:54 | 13:01 |
-| T06 | P1 | Dane seed scenariusza: dzielnica Warszawy, ~30 punktów (woda, agregaty, apteki, schrony, szpitale), ekipy, 20 zgłoszeń (w tym duplikaty i fałszywki) | T04 | ✅ | Kamila | 13:47 | 13:51 |
+| T01 | P0 | Wybór pomysłu, nazwy projektu, scenariusza demo (15 min, cała trójka) | – | gotowe | Kamila, Zuzia, Łukasz | 12:30 | 12:47 |
+| T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Moai Software]` | – | gotowe | Kamila | 12:47 | 13:05 |
+| T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | gotowe | Kamila | 12:49 | 12:55 |
+| T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | gotowe | Zuzia | 12:50 | 12:52 |
+| T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | gotowe | Zuzia | 12:54 | 13:01 |
+| T06 | P1 | Dane seed scenariusza: dzielnica Warszawy, ~30 punktów (woda, agregaty, apteki, schrony, szpitale), ekipy, 20 zgłoszeń (w tym duplikaty i fałszywki) | T04 | gotowe | Kamila | 13:47 | 13:51 |
 
 ## Faza 1: Rdzeń offline-first (sob 14:00–20:00)
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | ✅ | Zuzia | 13:05 | 13:08 |
-| T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | ✅ | Łukasz | 13:05 | 13:45 |
-| T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | ✅ | Kamila | 12:57 | 13:00 |
-| T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | ✅ | Łukasz | 13:54 | 14:10 |
-| T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | 🟢 | | | |
-| T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | ✅ | Kamila | 13:05 | 13:12 |
-| T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | ✅ | Zuzia | 13:26 | 13:34 |
-| T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | ✅ | Łukasz | 13:58 | 14:25 |
-| T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | ✅ | Łukasz | 14:05 | 14:20 |
-| T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | 🟢 | | | |
+| T10 | P0 | PWA: manifest, service worker, cache app shell → aplikacja startuje bez sieci (test: tryb samolotowy + reload) | T03 | gotowe | Zuzia | 13:05 | 13:08 |
+| T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | gotowe | Łukasz | 13:05 | 13:45 |
+| T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | gotowe | Kamila | 12:57 | 13:00 |
+| T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | gotowe | Łukasz | 13:54 | 14:10 |
+| T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | do wzięcia | | | |
+| T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | gotowe | Kamila | 13:05 | 13:12 |
+| T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | gotowe | Zuzia | 13:26 | 13:34 |
+| T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | gotowe | Łukasz | 13:58 | 14:25 |
+| T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | gotowe | Łukasz | 14:05 | 14:20 |
+| T19 | P1 | Minimalizacja transferu: kompaktowy format (krótkie klucze/MessagePack + gzip), tylko delty; pokaż „X B zamiast Y KB” | T13 | do wzięcia | | | |
 
 ## Faza 2: Sztab: weryfikacja i reakcja (sob 18:00–ndz 02:00)
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T20 | P0 | Algorytm deduplikacji: klastrowanie zgłoszeń po odległości + czasie + kategorii (+ podobieństwo tekstu) → Incydent | T04, T06 | ✅ | Kamila | 13:53 | 13:55 |
-| T21 | P0 | Wskaźnik wiarygodności 0–100: liczba niezależnych źródeł, potwierdzenia wolontariuszy, reputacja zgłaszającego, spójność; flaga „podejrzane” | T20 | ✅ | Kamila | 13:57 | 14:00 |
-| T22 | P0 | Dashboard sztabu: lista incydentów wg priorytetu (waga × wiarygodność × ludzie zagrożeni), mapa, filtr | T15, T20 | ✅ | Kamila | 14:01 | 14:04 |
-| T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | 🟢 | | | |
-| T24 | P1 | Informacja zwrotna dla obywatela: status jego zgłoszenia + „potwierdź/zaprzecz” zgłoszenia innych w pobliżu | T23 | ⛔ | | | |
-| T25 | P1 | Wyjaśnialność: „dlaczego wiarygodne/podejrzane?”, rozpiska punktów przy incydencie | T21, T22 | 🟢 | | | |
+| T20 | P0 | Algorytm deduplikacji: klastrowanie zgłoszeń po odległości + czasie + kategorii (+ podobieństwo tekstu) → Incydent | T04, T06 | gotowe | Kamila | 13:53 | 13:55 |
+| T21 | P0 | Wskaźnik wiarygodności 0–100: liczba niezależnych źródeł, potwierdzenia wolontariuszy, reputacja zgłaszającego, spójność; flaga „podejrzane” | T20 | gotowe | Kamila | 13:57 | 14:00 |
+| T22 | P0 | Dashboard sztabu: lista incydentów wg priorytetu (waga × wiarygodność × ludzie zagrożeni), mapa, filtr | T15, T20 | gotowe | Kamila | 14:01 | 14:04 |
+| T23 | P0 | Dyspozycja: przypisanie ekipy, statusy `zgłoszone → zweryfikowane → w drodze → rozwiązane`, synchronizowane do wszystkich | T22, T13 | do wzięcia | | | |
+| T24 | P1 | Informacja zwrotna dla obywatela: status jego zgłoszenia + „potwierdź/zaprzecz” zgłoszenia innych w pobliżu | T23 | zablokowane | | | |
+| T25 | P1 | Wyjaśnialność: „dlaczego wiarygodne/podejrzane?”, rozpiska punktów przy incydencie | T21, T22 | do wzięcia | | | |
 
 ## Faza 3: Efekt WOW (sob 20:00–ndz 06:00, po działającym rdzeniu)
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T30a | P1 | **Kurier QR, transport**: paczka zdarzeń → kompresja → animowana seria kodów QR; skan kamerą na drugim telefonie → odtworzona paczka + licznik bajtów. Działa bez żadnej sieci | T04 | ✅ | Zuzia | 13:42 | 13:46 |
-| T30b | P1 | Kurier QR, integracja: paczka z outboxa, scalenie odebranych zdarzeń z bazą lokalną (idempotentnie, z wykrywaniem konfliktów) | T30a, T11, T13 | 🟢 | | | |
-| T30c | P1 | **Potwierdzenie doręczenia QR**: odbiorca pokazuje kod zwrotny, telefon kuriera oznacza zgłoszenia jako „dostarczone do sztabu” (pętla zwrotna bez sieci) | T30a | ✅ | Zuzia | 13:46 | 13:49 |
-| T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | 🟢 | | | |
-| T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | 🟢 | | | |
-| T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | ⛔ | | | |
-| T34 | P2 | Tryb oszczędzania energii: ciemny ekran, rzadszy sync, brak animacji, GPS na żądanie; wskaźnik baterii (Battery API) | T13, T05 | 🟢 | | | |
-| T35 | P2 | Dane przez dźwięk (modem audio, np. ggwave): przesłanie zgłoszenia głośnikiem do mikrofonu albo przez krótkofalówkę PMR | T31 | ⛔ | | | |
-| T36 | P2 | Priorytetyzacja kolejki: przy słabym łączu najpierw SOS/medyczne, potem reszta | T13 | 🟢 | | | |
+| T30a | P1 | **Kurier QR, transport**: paczka zdarzeń → kompresja → animowana seria kodów QR; skan kamerą na drugim telefonie → odtworzona paczka + licznik bajtów. Działa bez żadnej sieci | T04 | gotowe | Zuzia | 13:42 | 13:46 |
+| T30b | P1 | Kurier QR, integracja: paczka z outboxa, scalenie odebranych zdarzeń z bazą lokalną (idempotentnie, z wykrywaniem konfliktów) | T30a, T11, T13 | do wzięcia | | | |
+| T30c | P1 | **Potwierdzenie doręczenia QR**: odbiorca pokazuje kod zwrotny, telefon kuriera oznacza zgłoszenia jako „dostarczone do sztabu” (pętla zwrotna bez sieci) | T30a | gotowe | Zuzia | 13:46 | 13:49 |
+| T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | do wzięcia | | | |
+| T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | do wzięcia | | | |
+| T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | zablokowane | | | |
+| T34 | P2 | Tryb oszczędzania energii: ciemny ekran, rzadszy sync, brak animacji, GPS na żądanie; wskaźnik baterii (Battery API) | T13, T05 | do wzięcia | | | |
+| T35 | P2 | Dane przez dźwięk (modem audio, np. ggwave): przesłanie zgłoszenia głośnikiem do mikrofonu albo przez krótkofalówkę PMR | T31 | zablokowane | | | |
+| T36 | P2 | Priorytetyzacja kolejki: przy słabym łączu najpierw SOS/medyczne, potem reszta | T13 | do wzięcia | | | |
 
 ## Faza 4: Jakość, wdrożenie, prezentacja (ndz 00:00–11:45)
 
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
-| T40 | P0 | Deploy frontendu (Vercel/Netlify/GitHub Pages), HTTPS (wymagany przez PWA i kamerę) | T10 | 🟡 | Zuzia | 13:54 | |
-| T41 | P0 | Deploy serwera (Render/Fly.io/Railway, darmowo). Uwaga: darmowy Render usypia, więc obudź przed jury | T12 | ✅ | Kamila | 13:27 | 13:45 |
-| T42 | P0 | Przycisk „Reset demo” + skrypt seed, żeby scenariusz dało się powtórzyć w 5 s | T06, T23 | ⛔ | | | |
-| T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | ⛔ | | | |
-| T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | ⛔ | | | |
-| T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | 🟢 | | | |
-| T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | 🟢 | | | |
-| T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | 🟢 | | | |
-| T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | 🟢 | | | |
-| T49 | P0 | Nagranie wideo demo (1:30–2:00) jako plan B, gdyby demo na żywo padło | T43 | ⛔ | | | |
-| T50 | P0 | Próba prezentacji ×3 ze stoperem + lista 10 pytań jury z odpowiedziami | T48 | ⛔ | | | |
-| T51 | P0 | Przegląd kodu na głos: każde z nas umie wyjaśnić każdy moduł (jury robi rozmowy techniczne, §3.2b) | T43 | ⛔ | | | |
-| T52 | P0 | **Mail z prezentacją do 11:45.** Do: katarzyna.kowalska@best.pw.edu.pl, temat `[BHL][SW][Nazwa drużyny]` | T48 | ⛔ | | | |
-| T53 | P0 | Code freeze 11:30: ostatni push, tag `v1.0-final`, sprawdzenie, że deploy = `main` | T46 | ⛔ | | | |
+| T40 | P0 | Deploy frontendu (Vercel/Netlify/GitHub Pages), HTTPS (wymagany przez PWA i kamerę) | T10 | w trakcie | Zuzia | 13:54 | |
+| T41 | P0 | Deploy serwera (Render/Fly.io/Railway, darmowo). Uwaga: darmowy Render usypia, więc obudź przed jury | T12 | gotowe | Kamila | 13:27 | 13:45 |
+| T42 | P0 | Przycisk „Reset demo” + skrypt seed, żeby scenariusz dało się powtórzyć w 5 s | T06, T23 | zablokowane | | | |
+| T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | zablokowane | | | |
+| T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | zablokowane | | | |
+| T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | do wzięcia | | | |
+| T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | do wzięcia | | | |
+| T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | do wzięcia | | | |
+| T48 | P0 | Prezentacja (PDF + PPTX): problem → demo → innowacje → odporność → wdrożenie. Max 8–10 slajdów, na 5 min | T01 | do wzięcia | | | |
+| T49 | P0 | Nagranie wideo demo (1:30–2:00) jako plan B, gdyby demo na żywo padło | T43 | zablokowane | | | |
+| T50 | P0 | Próba prezentacji ×3 ze stoperem + lista 10 pytań jury z odpowiedziami | T48 | zablokowane | | | |
+| T51 | P0 | Przegląd kodu na głos: każde z nas umie wyjaśnić każdy moduł (jury robi rozmowy techniczne, §3.2b) | T43 | zablokowane | | | |
+| T52 | P0 | **Mail z prezentacją do 11:45.** Do: katarzyna.kowalska@best.pw.edu.pl, temat `[BHL][SW][Nazwa drużyny]` | T48 | zablokowane | | | |
+| T53 | P0 | Code freeze 11:30: ostatni push, tag `v1.0-final`, sprawdzenie, że deploy = `main` | T46 | zablokowane | | | |
