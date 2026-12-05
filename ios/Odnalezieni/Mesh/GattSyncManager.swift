@@ -61,7 +61,7 @@ final class GattSyncManager: NSObject, ObservableObject {
     private var lastAttempt: [UUID: Date] = [:]
     private var notifyQueue: [(central: CBCentral, frame: Data)] = []
 
-    private var retryInterval: TimeInterval { demoMode ? 30 : 120 }
+    private var retryInterval: TimeInterval { demoMode ? 10 : 120 }
 
     init(store: SightingStore) {
         self.store = store

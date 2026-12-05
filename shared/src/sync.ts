@@ -27,11 +27,21 @@ export function makeDigest(sightings: Iterable<Sighting>, nowSeconds: number): D
   return { type: 'digest', ids: newestFirst(alive).slice(0, DIGEST_LIMIT).map((s) => s.id) };
 }
 
-// Odpowiedź na cudzy digest: to, czego druga strona nie ma, z hops + 1, po 50 w paczce
+// Odpowiedź na cudzy digest: to, czego druga strona nie ma, z hops + 1, po 50 w paczce,
+// razem maks. 200 najnowszych. Pełny digest (200 id) pokazuje tylko najnowsze wpisy drugiej strony,
+// więc starszych od najstarszego z nich, który znamy, nie wysyłamy: pewnie już je ma.
 export function makeBatches(sightings: Iterable<Sighting>, theirIds: Iterable<string>, nowSeconds: number): BatchMessage[] {
   const known = new Set(theirIds);
-  const toSend = newestFirst(sightings)
-    .filter((s) => !known.has(s.id) && s.expiresAt > nowSeconds && s.hops < MAX_HOPS)
+  const all = newestFirst(sightings);
+  let cutoff = -Infinity;
+  if (known.size >= DIGEST_LIMIT) {
+    for (const s of all) {
+      if (known.has(s.id)) cutoff = s.seenAt;
+    }
+  }
+  const toSend = all
+    .filter((s) => !known.has(s.id) && s.expiresAt > nowSeconds && s.hops < MAX_HOPS && s.seenAt >= cutoff)
+    .slice(0, DIGEST_LIMIT)
     .map((s) => ({ ...s, hops: s.hops + 1 }));
 
   const batches: BatchMessage[] = [];

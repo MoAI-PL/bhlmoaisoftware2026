@@ -50,6 +50,23 @@ test('batch: tylko brakujące, hops + 1, po 50, bez hops >= 10', async () => {
   assert.equal(list[2].hops, 0, 'oryginał nie może się zmienić');
 });
 
+test('batch: maks. 200 najnowszych, a przy pełnym digest nic starszego niż jego najstarszy znany wpis', async () => {
+  const list = await many(450);
+  // druga strona nie ma nic z naszych wpisów: wysyłamy 200 najnowszych
+  const none = makeBatches(list, [], NOW).flatMap((b) => b.sightings);
+  assert.equal(none.length, 200);
+  assert.equal(none[0].id, list[0].id);
+
+  // obie strony mają te same 450 wpisów: pełny digest to 200 najnowszych, a starszych nie odsyłamy
+  const same = makeBatches(list, makeDigest(list, NOW).ids, NOW);
+  assert.equal(same.length, 0);
+
+  // druga strona ma 400 starszych, brakuje jej 50 najnowszych
+  const theirs = makeDigest(list.slice(50), NOW).ids;
+  const sent = makeBatches(list, theirs, NOW).flatMap((b) => b.sightings);
+  assert.deepEqual(sent.map((s) => s.id), list.slice(0, 50).map((s) => s.id));
+});
+
 test('pełna wymiana A ↔ B kończy się tym samym zbiorem', async () => {
   const a = new Map((await many(30, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaa')).map((s) => [s.id, s]));
   const b = new Map((await many(20, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbb')).map((s) => [s.id, s]));

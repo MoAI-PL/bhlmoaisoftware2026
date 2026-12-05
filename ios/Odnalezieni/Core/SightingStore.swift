@@ -82,11 +82,21 @@ struct SightingBook {
         Array(newestFirst().filter { $0.expiresAt > now }.prefix(Proto.digestLimit).map(\.id))
     }
 
-    // Odpowiedź na cudzy digest: czego tamci nie mają, z hops + 1, po 50 w paczce
+    // Odpowiedź na cudzy digest: czego tamci nie mają, z hops + 1, po 50 w paczce, razem maks. 200 najnowszych.
+    // Pełny digest (200 id) to tylko najnowsze wpisy drugiej strony, więc starszych od najstarszego
+    // znanego z niego wpisu nie wysyłamy: pewnie już je ma. Jak makeBatches w shared/src/sync.ts.
     func batches(theirIds: [String], now: Int) -> [[Sighting]] {
         let known = Set(theirIds)
-        let toSend: [Sighting] = newestFirst()
-            .filter { !known.contains($0.id) && $0.expiresAt > now && $0.hops < Proto.maxHops }
+        let all = newestFirst()
+        var cutoff = Int.min
+        if known.count >= Proto.digestLimit {
+            for item in all where known.contains(item.id) {
+                cutoff = item.seenAt
+            }
+        }
+        let toSend: [Sighting] = all
+            .filter { !known.contains($0.id) && $0.expiresAt > now && $0.hops < Proto.maxHops && $0.seenAt >= cutoff }
+            .prefix(Proto.digestLimit)
             .map { var s = $0; s.hops += 1; return s }
         return stride(from: 0, to: toSend.count, by: Proto.batchLimit).map {
             Array(toSend[$0..<min($0 + Proto.batchLimit, toSend.count)])
