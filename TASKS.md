@@ -100,7 +100,7 @@
 | T35 | P2 | Dane przez dźwięk (modem audio, np. ggwave): przesłanie zgłoszenia głośnikiem do mikrofonu albo przez krótkofalówkę PMR | T31 | zablokowane | | | |
 | T36 | P2 | Priorytetyzacja kolejki: przy słabym łączu najpierw SOS/medyczne, potem reszta | T13 | do wzięcia | | | |
 | T37 | P1 | **Jestem bezpieczny**: jedno dotknięcie, ile osób i gdzie; idzie każdą drogą (sieć, kurier), sztab widzi, ile osób się odezwało | T13, T30b | gotowe | Zuzia | 15:00 | 15:03 |
-| T38 | P1 | **Mapa ciszy**: kwadraty ok. 150 m, z których od dawna nikt nic nie wysłał; dla sztabu znak, gdzie może nie być zasięgu i trzeba wysłać kuriera | T37, T22 | w trakcie | Zuzia | 15:03 | |
+| T38 | P1 | **Mapa ciszy**: kwadraty ok. 150 m, z których od dawna nikt nic nie wysłał; dla sztabu znak, gdzie może nie być zasięgu i trzeba wysłać kuriera | T37, T22 | gotowe | Zuzia | 15:03 | 15:07 |
 
 ## Faza 4: Jakość, wdrożenie, prezentacja (ndz 00:00–11:45)
 
