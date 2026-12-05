@@ -8,6 +8,7 @@ import {
   type ResourceCategory,
 } from '@moai/shared';
 import { Icon } from '../components/Icon';
+import { createBaseLayer, MAP_BOUNDS, MAP_MAX_ZOOM, MAP_MIN_ZOOM } from './baseLayer';
 import { freshness } from './freshness';
 import { pinIcon } from './pinIcon';
 import './map.css';
@@ -31,14 +32,17 @@ export function ResourceMap({ resources }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const now = useNow(60_000);
 
-  // kafelki offline: T16
+  // podkład z lokalnego pliku, działa offline
   useEffect(() => {
     if (!mapEl.current || map.current) return;
-    const m = L.map(mapEl.current, { zoomControl: true }).setView(DEMO_CENTER, DEMO_ZOOM);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">Współtwórcy OpenStreetMap</a>',
-    }).addTo(m);
+    const m = L.map(mapEl.current, {
+      zoomControl: true,
+      minZoom: MAP_MIN_ZOOM,
+      maxZoom: MAP_MAX_ZOOM,
+      maxBounds: MAP_BOUNDS.pad(0.1),
+    }).setView(DEMO_CENTER, DEMO_ZOOM);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    createBaseLayer(dark).addTo(m);
     layer.current = L.layerGroup().addTo(m);
     m.on('click', () => setSelectedId(null));
     map.current = m;

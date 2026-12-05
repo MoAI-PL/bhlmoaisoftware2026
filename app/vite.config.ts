@@ -34,7 +34,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,pmtiles}'],
+        // plik mapy ma ok. 2,2 MB, domyślny limit to 2 MB
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: '/index.html',
         // dane idą przez IndexedDB i sync, API nigdy nie odpowiada z cache
         navigateFallbackDenylist: [/^\/api/],
