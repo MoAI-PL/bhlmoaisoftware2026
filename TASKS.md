@@ -104,7 +104,7 @@
 | ID | P | Zadanie | Zależy od | Status | Kto | Start | Koniec |
 |---|---|---|---|---|---|---|---|
 | T40 | P0 | Deploy frontendu (Vercel/Netlify/GitHub Pages), HTTPS (wymagany przez PWA i kamerę) | T10 | 🟢 | | | |
-| T41 | P0 | Deploy serwera (Render/Fly.io/Railway, darmowo). Uwaga: darmowy Render usypia, więc obudź przed jury | T12 | 🟡 | Kamila | 13:27 | |
+| T41 | P0 | Deploy serwera (Render/Fly.io/Railway, darmowo). Uwaga: darmowy Render usypia, więc obudź przed jury | T12 | ✅ | Kamila | 13:27 | 13:45 |
 | T42 | P0 | Przycisk „Reset demo” + skrypt seed, żeby scenariusz dało się powtórzyć w 5 s | T06, T23 | ⛔ | | | |
 | T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | ⛔ | | | |
 | T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | ⛔ | | | |
