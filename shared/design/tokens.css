@@ -1,0 +1,120 @@
+/*
+ * Tokeny design systemu (T05).
+ *
+ * Zasady „projektowania na stres”:
+ * - kontrast tekstu ≥ 7:1 (WCAG AAA); sprawdza to skrypt contrast-check.mjs,
+ * - tekst bazowy 18 px, przyciski min. 56 px wysokości,
+ * - kolor nigdy nie jest jedynym nośnikiem informacji (zawsze ikona + tekst),
+ * - tylko czcionki systemowe: nic nie pobieramy z sieci, działa offline.
+ *
+ * Motywy:
+ * - jasny (domyślny): czytelny w słońcu,
+ * - ciemny `data-theme="dark"`: czarne tło oszczędza baterię na ekranach OLED,
+ * - tryb oszczędny `data-power="saver"`: ciemny motyw + brak animacji.
+ *
+ * Każda para „-on-” to kolor tekstu/ikony na danym tle (np. --c-on-sos na --c-sos).
+ */
+
+:root {
+  /* --- Kolory: motyw jasny --- */
+  --c-bg: #ffffff;
+  --c-surface: #f0f0f0;
+  --c-text: #0b0b0b;
+  --c-text-muted: #3d3d3d;
+  --c-border: #595959;
+  --c-focus: #0047ab;
+
+  --c-primary: #0b3d91;
+  --c-on-primary: #ffffff;
+  --c-sos: #a3001b;
+  --c-on-sos: #ffffff;
+
+  /* Stany (punkt zasobu, połączenie, incydent) */
+  --c-ok: #0a5c27;
+  --c-on-ok: #ffffff;
+  --c-warn: #ffc233;
+  --c-on-warn: #000000;
+  --c-danger: #a3001b;
+  --c-on-danger: #ffffff;
+  --c-unknown: #4a4a4a;
+  --c-on-unknown: #ffffff;
+
+  /* Grupy wagi zgłoszeń (Severity w shared/types.ts) */
+  --c-sev-life: #a3001b;
+  --c-on-sev-life: #ffffff;
+  --c-sev-health: #8a3b00;
+  --c-on-sev-health: #ffffff;
+  --c-sev-infrastructure: #0b3d91;
+  --c-on-sev-infrastructure: #ffffff;
+  --c-sev-info: #4a4a4a;
+  --c-on-sev-info: #ffffff;
+
+  /* --- Typografia --- */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-base: 18px;
+  --fs-sm: 16px; /* tylko etykiety pomocnicze, nigdy treść krytyczna */
+  --fs-lg: 22px;
+  --fs-xl: 28px;
+  --fs-xxl: 36px;
+  --lh: 1.4;
+  --fw-normal: 400;
+  --fw-bold: 700;
+
+  /* --- Wymiary --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 12px;
+  --tap-min: 56px;   /* minimalna wysokość elementu dotykowego */
+  --tap-sos: 96px;   /* główny przycisk ZGŁOŚ */
+  --border-w: 2px;
+  --focus-w: 4px;
+
+  --transition: 120ms ease-out;
+
+  color-scheme: light;
+}
+
+/* Motyw ciemny = motyw oszczędny (czarne tło OLED) */
+:root[data-theme="dark"],
+:root[data-power="saver"] {
+  --c-bg: #000000;
+  --c-surface: #141414;
+  --c-text: #ffffff;
+  --c-text-muted: #c8c8c8;
+  --c-border: #8a8a8a;
+  --c-focus: #8ab4ff;
+
+  --c-primary: #8ab4ff;
+  --c-on-primary: #000000;
+  --c-sos: #ff6b6b;
+  --c-on-sos: #000000;
+
+  --c-ok: #6ee08a;
+  --c-on-ok: #000000;
+  --c-warn: #ffd166;
+  --c-on-warn: #000000;
+  --c-danger: #ff6b6b;
+  --c-on-danger: #000000;
+  --c-unknown: #bdbdbd;
+  --c-on-unknown: #000000;
+
+  --c-sev-life: #ff6b6b;
+  --c-on-sev-life: #000000;
+  --c-sev-health: #ffb366;
+  --c-on-sev-health: #000000;
+  --c-sev-infrastructure: #8ab4ff;
+  --c-on-sev-infrastructure: #000000;
+  --c-sev-info: #bdbdbd;
+  --c-on-sev-info: #000000;
+
+  color-scheme: dark;
+}
+
+/* Tryb oszczędny: zero animacji (mniej pracy GPU = mniej prądu) */
+:root[data-power="saver"] {
+  --transition: 0ms;
+}

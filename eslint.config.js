@@ -14,7 +14,7 @@ export default tseslint.config(
     rules: reactHooks.configs.recommended.rules,
   },
   {
-    files: ['server/**/*.ts', '*.js'],
+    files: ['server/**/*.ts', '*.js', 'shared/**/*.mjs'],
     languageOptions: { globals: globals.node },
   },
 );

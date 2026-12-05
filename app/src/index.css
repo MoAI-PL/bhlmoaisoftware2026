@@ -1,24 +1,10 @@
-/* Tymczasowe style szkieletu. Docelowe tokeny (kolory, typografia, przyciski) — T05. */
-:root {
-  color-scheme: dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 18px;
-  background: #000;
-  color: #fff;
-}
-
-body {
-  margin: 0;
-}
+/* Style aplikacji. Kolory, typografia i komponenty pochodzą z design systemu:
+   shared/design/tokens.css i shared/design/base.css (T05). Tu tylko układ ekranów. */
 
 .screen {
-  padding: 24px;
+  padding: var(--space-5);
 }
 
-.status--dziala {
-  color: #7dff9a;
-}
-
-.status--brak {
-  color: #ffd166;
+.status {
+  font-weight: var(--fw-bold);
 }

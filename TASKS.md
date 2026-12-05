@@ -56,7 +56,7 @@
 | T02 | P0 | **Mail z linkiem do repo do 14:00.** Do: katarzyna.kowalska@best.pw.edu.pl, DW: besthackingleague@best.pw.edu.pl. Temat: `[BHL][SW][Moai Software]` | – | 🟡 | Kamila | 12:47 | |
 | T03 | P0 | Szkielet repo: monorepo `app/` (front) + `server/` (API), `.gitignore`, skrypty `dev`, lint, działa „hello world” | T01 | ✅ | Kamila | 12:49 | 12:55 |
 | T04 | P0 | Wspólny kontrakt danych: typy encji (Zasób, Zgłoszenie, Incydent, Ekipa), format zdarzeń sync, plik `shared/types.ts` + `docs/data-model.md` | T01 | ✅ | Zuzia | 12:50 | 12:52 |
-| T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | 🟡 | Zuzia | 12:54 | |
+| T05 | P0 | Design system: paleta wysokiego kontrastu (WCAG AAA), typografia, duże przyciski (min 56 px), ikony kategorii, tryb ciemny/oszczędny | T01 | ✅ | Zuzia | 12:54 | 13:01 |
 | T06 | P1 | Dane seed scenariusza: dzielnica Warszawy, ~30 punktów (woda, agregaty, apteki, schrony, szpitale), ekipy, 20 zgłoszeń (w tym duplikaty i fałszywki) | T04 | 🟢 | | | |
 
 ## Faza 1: Rdzeń offline-first (sob 14:00–20:00)
@@ -68,7 +68,7 @@
 | T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | ✅ | Kamila | 12:57 | 13:00 |
 | T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | ⛔ | | | |
 | T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | ⛔ | | | |
-| T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | ⛔ | | | |
+| T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | 🟢 | | | |
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | ⛔ | | | |
 | T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | ⛔ | | | |
 | T18 | P0 | Pasek stanu: online/offline, ile w kolejce, ostatni sync, **licznik przesłanych bajtów** | T13 | ⛔ | | | |
@@ -91,7 +91,7 @@
 |---|---|---|---|---|---|---|---|
 | T30 | P1 | **Sneakernet przez QR**: eksport paczki zmian (skompresowanej) jako sekwencja kodów QR → skan kamerą na drugim telefonie → merge. Synchronizacja bez żadnej sieci | T13, T19 | ⛔ | | | |
 | T31 | P1 | **Tryb SMS**: zgłoszenie zakodowane w ≤160 znakach (`sms:` link) + parser po stronie sztabu (wklej/odbierz SMS → zgłoszenie) | T17, T04 | ⛔ | | | |
-| T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | ⛔ | | | |
+| T32 | P1 | **Symulator przetrwania obiektu**: zapasy (paliwo, woda, prąd), zużycie, suwaki „co jeśli”, wykres i godzina wyczerpania, rekomendacje racjonowania | T05 | 🟢 | | | |
 | T33 | P2 | Trasy ekip z omijaniem zablokowanych ulic (graf, Dijkstra/A*, zgłoszenie „zalana ulica” wyłącza krawędź) | T23 | ⛔ | | | |
 | T34 | P2 | Tryb oszczędzania energii: ciemny ekran, rzadszy sync, brak animacji, GPS na żądanie; wskaźnik baterii (Battery API) | T13, T05 | ⛔ | | | |
 | T35 | P2 | Dane przez dźwięk (modem audio, np. ggwave): przesłanie zgłoszenia głośnikiem do mikrofonu albo przez krótkofalówkę PMR | T31 | ⛔ | | | |
