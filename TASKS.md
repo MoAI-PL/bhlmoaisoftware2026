@@ -68,7 +68,7 @@
 | T11 | P0 | Lokalna baza w przeglądarce (IndexedDB/Dexie): encje + kolejka wychodząca (outbox) | T03, T04 | gotowe | Łukasz | 13:05 | 13:45 |
 | T12 | P0 | Serwer: SQLite + endpointy `POST /sync/push`, `GET /sync/pull?since=` (log zdarzeń, kursor) | T03, T04 | gotowe | Kamila | 12:57 | 13:00 |
 | T13 | P0 | Klient sync: wysyłka outboxa, pobieranie delty, retry z backoffem, auto-sync po `online` | T11, T12 | gotowe | Łukasz | 13:54 | 14:10 |
-| T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | w trakcie | Łukasz | 14:46 | |
+| T14 | P0 | Rozwiązywanie konfliktów: zegar HLC + LWW per pole; dla pól krytycznych (status punktu, ilość) ekran „konflikt: wybierz/scal” | T13 | gotowe | Łukasz | 14:46 | 15:20 |
 | T15 | P0 | Mapa zasobów (Leaflet): pinezki wg kategorii, status, „świeżość” danych (np. „sprawdzone 12 min temu”) | T03, T05 | gotowe | Kamila | 13:05 | 13:12 |
 | T16 | P1 | Kafelki mapy offline: pre-cache obszaru demo + atrybucja OSM | T15, T10 | gotowe | Zuzia | 13:26 | 13:34 |
 | T17 | P0 | Zgłoszenie obywatela w ≤3 dotknięciach: kategoria → lokalizacja (GPS/klik) → wyślij; działa offline, trafia do outboxa | T11, T05 | gotowe | Łukasz | 13:58 | 14:25 |
@@ -109,7 +109,7 @@
 | T42a | P0 | Przycisk „Reset demo” + wgrywanie scenariusza na serwerze; `dbId` w `/sync/pull`, żeby telefony po resecie albo uśpieniu Rendera nie zostały ze starym kursorem | T06 | gotowe | Kamila | 14:32 | 14:58 |
 | T42b | P1 | Scenariusz demo ze statusami dyspozycji z T23 (np. jedna ekipa już w drodze) | T42a, T23 | zablokowane | | | |
 | T43 | P0 | Testy odporności: offline → zmiany na 2 urządzeniach → online → konflikt; serwer wyłączony; reload offline. Spisać wyniki | T14, T23 | zablokowane | | | |
-| T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | zablokowane | | | |
+| T44 | P1 | Testy automatyczne kluczowej logiki (dedup, wiarygodność, merge konfliktów) | T14, T21 | do wzięcia | | | |
 | T45 | P1 | Przegląd UX: kontrast, liczba kliknięć na ścieżce krytycznej, test „bez instrukcji” na kimś obcym | T17, T22 | do wzięcia | | | |
 | T46 | P0 | **README / dokumentacja**: problem, rozwiązanie, technologie (wymóg!), architektura, jak uruchomić, link do demo, decyzje i ograniczenia | T03 | do wzięcia | | | |
 | T47 | P1 | Diagram architektury + diagram przepływu sync (do README i slajdów) | T13 | do wzięcia | | | |

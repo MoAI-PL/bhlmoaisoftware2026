@@ -137,3 +137,22 @@
 .res-card__fresh--stale {
   font-weight: var(--fw-bold);
 }
+
+/* Aktualizacja punktu na miejscu (T14) */
+.res-update summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.res-update__options {
+  flex-wrap: wrap;
+}
+
+.res-update__options .btn[aria-pressed='true'] {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border-color: var(--c-primary);
+}

@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { ConflictPrompt } from './components/ConflictPrompt';
 import { ConnectionBar } from './components/ConnectionBar';
 import { CourierScreen } from './courier/CourierScreen';
 import { DesignPreview } from './DesignPreview';
@@ -37,6 +38,7 @@ function Root() {
       {/* podgląd design systemu pokazuje własne warianty paska */}
       {hash !== '#design' && <ConnectionBar />}
       <Screen />
+      <ConflictPrompt />
     </>
   );
 }

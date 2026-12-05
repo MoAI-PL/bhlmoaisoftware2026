@@ -17,3 +17,31 @@
 .app-header h1 {
   margin: 0;
 }
+
+/* Ekran konfliktu (T14): na wierzchu, nad mapą i paskiem łączności */
+.conflict {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
+  background: var(--c-bg);
+}
+
+.conflict__options {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.conflict__option {
+  flex-direction: column;
+  min-height: 96px;
+}
+
+.conflict__value {
+  font-size: var(--fs-xl);
+}
+
+.conflict__who {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-normal);
+}

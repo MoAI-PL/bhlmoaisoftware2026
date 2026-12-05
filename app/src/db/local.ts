@@ -3,19 +3,21 @@
 import {
   formatHlc,
   HLC_ZERO,
+  mergeFields,
   parseHlc,
   receiveHlc,
   tickHlc,
   type Channel,
   type EntityMap,
   type EntityName,
+  type FieldConflict,
   type Hlc,
   type HlcState,
+  type MergeState,
   type Id,
   type SyncEvent,
 } from '@moai/shared';
-import { db, type OutboxRow } from './db';
-import { mergeEvent } from './merge';
+import { db, type EntityRow, type OutboxRow } from './db';
 
 const ENTITY_TABLES = ['resource', 'report', 'vote', 'incident', 'team'] as const;
 
@@ -33,6 +35,11 @@ export async function getDeviceId(): Promise<Id> {
   return (deviceIdCache = id);
 }
 
+/** Do porównań w UI („Twoja zmiana”); null, zanim baza się wczyta. */
+export function getDeviceIdSync(): Id | null {
+  return deviceIdCache;
+}
+
 async function readClock(): Promise<HlcState> {
   return ((await db.meta.get('hlc'))?.value as HlcState | undefined) ?? HLC_ZERO;
 }
@@ -46,13 +53,25 @@ async function nextLocalHlc(deviceId: Id): Promise<Hlc> {
 
 // --- zdarzenia ---
 
-/** Zwraca false, gdy zdarzenie było już znane. Wołać wewnątrz transakcji z tabelą encji i seen. */
+/** Zwraca false, gdy zdarzenie było już znane. Wołać wewnątrz transakcji z tabelą encji, seen i conflicts. */
 async function applyEvent(event: SyncEvent): Promise<boolean> {
   if (await db.seen.get(event.id)) return false;
   const table = db.entityTable(event.entity);
   const current = await table.get(event.entityId);
-  const { row } = mergeEvent(current, event);
-  await table.put(row);
+  const { state, changedFields, conflicts } = mergeFields(current as MergeState | undefined, event);
+  await table.put({ id: event.entityId, ...state } as unknown as EntityRow);
+
+  // zmiana nowsza niż obie wersje konfliktu (np. czyjeś rozstrzygnięcie) zamyka go
+  for (const field of changedFields) {
+    await db.conflicts
+      .where({ entity: event.entity, entityId: event.entityId })
+      .filter((c) => c.field === field && c.local.hlc < event.hlc && c.remote.hlc < event.hlc)
+      .delete();
+  }
+  for (const c of conflicts) {
+    await db.conflicts.add({ ...c, id: crypto.randomUUID(), detectedAt: Date.now() });
+  }
+
   await db.seen.put({ id: event.id });
   return true;
 }
@@ -65,7 +84,7 @@ async function recordLocalChange<E extends EntityName>(
   fields: Partial<EntityMap[E]>,
 ): Promise<SyncEvent<E>> {
   const deviceId = await getDeviceId();
-  return db.transaction('rw', [db.table(entity), db.seen, db.outbox, db.meta], async () => {
+  return db.transaction('rw', [db.table(entity), db.seen, db.outbox, db.meta, db.conflicts], async () => {
     const current = await db.entityTable(entity).get(entityId);
     // base = HLC pól sprzed zmiany; po nim T14 pozna, że ktoś równolegle zmienił to samo pole
     const base =
@@ -125,7 +144,7 @@ export function receiveCourierEvents(events: SyncEvent[]): Promise<number> {
 
 async function applyIncoming(events: SyncEvent[], forward: boolean): Promise<number> {
   if (events.length === 0) return 0;
-  const tables = [...ENTITY_TABLES.map((t) => db.table(t)), db.seen, db.meta, db.outbox];
+  const tables = [...ENTITY_TABLES.map((t) => db.table(t)), db.seen, db.meta, db.outbox, db.conflicts];
   return db.transaction('rw', tables, async () => {
     let clock = await readClock();
     let applied = 0;
@@ -140,6 +159,15 @@ async function applyIncoming(events: SyncEvent[], forward: boolean): Promise<num
     await db.meta.put({ key: 'hlc', value: clock });
     return applied;
   });
+}
+
+/**
+ * Rozstrzygnięcie konfliktu to zwykła zmiana z nowym HLC: trafia do outboxa
+ * i u innych zamyka ten sam konflikt, bo jest nowsza od obu wersji.
+ */
+export async function resolveConflict(conflict: FieldConflict, value: unknown): Promise<void> {
+  await updateEntity(conflict.entity, conflict.entityId, { [conflict.field]: value } as Partial<EntityMap[EntityName]>);
+  await db.conflicts.delete(conflict.id);
 }
 
 // --- outbox (T13, T18) ---

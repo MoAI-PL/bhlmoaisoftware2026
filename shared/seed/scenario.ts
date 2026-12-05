@@ -209,7 +209,9 @@ export function seedEvents(now = Date.now()): SyncEvent[] {
     entityId: data.id,
     op: 'create',
     fields: data,
-    hlc: formatHlc({ ms: now, counter: i }, SEED_DEVICE),
+    // Stały, najstarszy możliwy znacznik: każdy telefon wgrywa scenariusz o innej
+    // porze, a każda prawdziwa zmiana ma wygrać ze scenariuszem i nie dawać fałszywych konfliktów.
+    hlc: formatHlc({ ms: 0, counter: i }, SEED_DEVICE),
     deviceId: SEED_DEVICE,
     channel,
   }));

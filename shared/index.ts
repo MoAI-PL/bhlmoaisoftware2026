@@ -7,3 +7,4 @@ export * from './seed/scenario';
 export * from './geo';
 export * from './incidents/dedup';
 export * from './incidents/credibility';
+export * from './sync/merge';

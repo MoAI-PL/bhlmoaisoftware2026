@@ -6,7 +6,7 @@
   "main": "index.ts",
   "types": "index.ts",
   "scripts": {
-    "test": "tsx --test courier/*.test.ts seed/*.test.ts incidents/*.test.ts",
+    "test": "tsx --test courier/*.test.ts seed/*.test.ts incidents/*.test.ts sync/*.test.ts",
     "typecheck": "tsc -p ."
   },
   "dependencies": {

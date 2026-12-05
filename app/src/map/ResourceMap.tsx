@@ -10,6 +10,7 @@ import { Icon } from '../components/Icon';
 import { useNow } from '../useNow';
 import { freshness } from './freshness';
 import { pinIcon } from './pinIcon';
+import { ResourceUpdate } from './ResourceUpdate';
 import { useBaseMap } from './useBaseMap';
 import './map.css';
 
@@ -118,6 +119,8 @@ function ResourceCard({ resource: r, now, onClose }: { resource: Resource; now: 
       </p>
 
       {r.note && <p>{r.note}</p>}
+
+      <ResourceUpdate resource={r} />
 
       <button type="button" className="btn btn--block" onClick={onClose}>
         Zamknij
