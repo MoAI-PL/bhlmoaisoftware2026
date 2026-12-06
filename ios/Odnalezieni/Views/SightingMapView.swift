@@ -109,7 +109,7 @@ struct SightingMapView: View {
         var found: [(personId: String, name: String, sighting: Sighting)] = []
 
         for person in coordinator.followed {
-            guard let s = coordinator.latestSighting(for: person), s.hasLocation else { continue }
+            guard let s = coordinator.latestLocatedSighting(for: person) else { continue }
             followedIds.insert(s.id)
             found.append((person.id, person.name, s))
         }

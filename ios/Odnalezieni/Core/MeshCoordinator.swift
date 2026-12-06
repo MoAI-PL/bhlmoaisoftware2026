@@ -262,6 +262,17 @@ final class MeshCoordinator: ObservableObject {
         return store.latest(for: person, demo: profile.demoMode)
     }
 
+    // Najświeższy ślad z pozycją GPS, do mapy i prowadzenia do miejsca.
+    // Najnowszy ślad bywa bez GPS, a starszy z pozycją nadal pomaga w szukaniu.
+    func latestLocatedSighting(for person: FollowedPerson) -> Sighting? {
+        guard let ids = matchIndex[person.id] else {
+            return latestSighting(for: person).flatMap { $0.hasLocation ? $0 : nil }
+        }
+        return store.book.byId.values
+            .filter { ids.contains($0.beaconIdHex) && $0.hasLocation }
+            .max { ($0.seenAt, -$0.hops) < ($1.seenAt, -$1.hops) }
+    }
+
     // Najświeższy status, który osoba wysłała sama (może być starszy niż ostatnie „widziano”)
     func latestStatus(for person: FollowedPerson) -> Sighting? {
         guard let ids = matchIndex[person.id] else { return nil }
@@ -465,9 +476,15 @@ final class MeshCoordinator: ObservableObject {
 
     private func notifyIfFollowed(_ sightings: [Sighting]) {
         for (person, sighting) in followedMatching(sightings) {
-            let status = Labels.status(sighting, now: Clock.now)
-            addLog(.info, "\(person.name): \(status)")
-            showToast(person.name, status)
+            // status od samej osoby ma pierwszeństwo przed zwykłym „widziano” z tej samej paczki
+            let ids = matchIndex[person.id] ?? []
+            let statusHit = sightings
+                .filter { ids.contains($0.beaconIdHex) && $0.status != nil }
+                .max { $0.seenAt < $1.seenAt }
+            let shown = statusHit ?? sighting
+            let text = Labels.status(shown, now: Clock.now)
+            addLog(.info, "\(person.name): \(text)")
+            showToast(person.name, text, haptic: shown.status?.isUrgent == true ? .warning : .success)
         }
     }
 

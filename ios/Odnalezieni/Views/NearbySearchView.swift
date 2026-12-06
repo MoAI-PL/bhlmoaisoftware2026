@@ -105,12 +105,13 @@ struct NearbySearchView: View {
     // Bez sygnału na żywo prowadzimy do ostatniego zapisu lokalizacji, żeby było od czego zacząć
     private var noSignalBlock: some View {
         let last = coordinator.latestSighting(for: person)
+        let located = coordinator.latestLocatedSighting(for: person)
         return VStack(spacing: 14) {
             Label("Brak sygnału na żywo", systemImage: "antenna.radiowaves.left.and.right.slash")
                 .font(.headline)
                 .opacity(0.8)
-            if let last, last.hasLocation {
-                lastRecordBlock(last)
+            if let located {
+                lastRecordBlock(located)
             } else {
                 Text(last == nil
                      ? "Nie ma jeszcze żadnego zapisu tej osoby. Zostań w zasięgu telefonów, ślad może dotrzeć później."
@@ -127,6 +128,8 @@ struct NearbySearchView: View {
         // niepewność miejsca: GPS telefonu, który zapisał ślad, plus odległość z siły sygnału
         let radius = max(10, s.accuracyM + min(s.distanceMeters, 50))
         let distance = me.accuracyM < 0 ? nil : Geo.distance(from: me, to: target)
+        // w budynku GPS bywa niedokładny o setki metrów, wtedy uczciwie o tym mówimy
+        let myGpsPoor = me.accuracyM > 100
 
         return VStack(spacing: 14) {
             VStack(spacing: 6) {
@@ -143,7 +146,7 @@ struct NearbySearchView: View {
             .background(Color.yellow, in: RoundedRectangle(cornerRadius: 16))
 
             if let distance {
-                if distance <= radius {
+                if distance <= radius + min(me.accuracyM, 30) {
                     Image(systemName: "scope")
                         .font(.system(size: 88, weight: .bold))
                     Text("Jesteś w miejscu ostatniego zapisu")
@@ -164,6 +167,11 @@ struct NearbySearchView: View {
                     Text("do miejsca zapisu, \(Geo.directionText(bearing))")
                         .font(.title3.weight(.semibold))
                         .multilineTextAlignment(.center)
+                    if myGpsPoor {
+                        Text("Twój GPS jest niedokładny (±\(Int(me.accuracyM)) m). Podejdź do okna albo wyjdź na zewnątrz.")
+                            .font(.callout.weight(.semibold))
+                            .multilineTextAlignment(.center)
+                    }
                     if compass.heading == nil {
                         Text("Kompas niedostępny: strzałka zakłada, że góra ekranu to północ.")
                             .font(.footnote)

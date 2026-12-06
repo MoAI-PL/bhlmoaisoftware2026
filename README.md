@@ -27,8 +27,12 @@ Każdy telefon z aplikacją nadaje po Bluetooth zahaszowany identyfikator, któr
    | 4. Kod QR | nic innego nie działa | paczka śladów w kodzie QR |
 
    Na każdym szczeblu płynie ten sam JSON i wyłącznie hashe.
-5. **Odnalezienie:** rodzina zna sekret, więc liczy hashe z ostatnich 48 h i szuka ich w swojej bazie. Wynik to np. „Ania, widziana 12 min temu, ok. 15 m (1 skok)”. Gdy nic nie ma, apka pisze „Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)”.
-6. **Ratownicy** dostają token z hashami tylko z wybranych 6 godzin, a nie stały sekret.
+5. **Odnalezienie:** rodzina zna sekret, więc liczy hashe z ostatnich 48 h i szuka ich w swojej bazie. Wynik to np. „Kamila: widziano 12 min temu, ok. 15 m (1 skok)”. Gdy nic nie ma, apka pisze „Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)”.
+6. **Daj znać bliskim:** szukana osoba jednym dotknięciem wysyła „Wszystko w porządku”, „Potrzebuję pomocy” albo „Potrzebna pomoc medyczna”. Status idzie siatką jako zwykły anonimowy wpis z jej hashem i jej pozycją GPS, więc po drodze nikt nie wie, czyj to status. Rodzina widzi np. „Prosi o pomoc, 3 min temu (2 skoki)”.
+7. **Szukaj w pobliżu:** na miejscu rodzina otwiera ekran, który prowadzi do osoby:
+   - gdy telefon słyszy ją na żywo: „NA ŻYWO”, odległość z siły sygnału, kolor od niebieskiego do czerwonego i coraz częstsza wibracja;
+   - gdy jej nie słyszy: wyraźny **ostatni zapis lokalizacji** z godziną, strzałka z kompasu, odległość i kierunek do miejsca zapisu (działa w trybie samolotowym).
+8. **Ratownicy** dostają token z hashami tylko z wybranych 6 godzin, a nie stały sekret.
 
 ## Architektura
 
@@ -53,6 +57,7 @@ Najważniejsze szczegóły protokołu:
 - `beaconId` = pierwsze 14 bajtów `HMAC-SHA256(sekret, numer okna)`, okno 15 min (w trybie demo 30 s);
 - UUID beaconu = `0DA1` + `beaconId`, bo iOS pozwala nadawać tylko UUID serwisu;
 - wymiana `digest` → `batch` → `done`, maks. 200 identyfikatorów w digest, 50 wpisów w paczce, maks. 10 skoków;
+- opcjonalne pole `status` (`ok`, `help`, `medical`) we wpisie wysłanym przez samą osobę;
 - wpisy wygasają po 48 h, odległość z RSSI to zawsze przybliżenie.
 
 ## Technologie i licencje
@@ -118,7 +123,9 @@ Podpis z darmowego Apple ID jest ważny 7 dni.
 
 - Apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - Jedna wymiana przenosi najwyżej 200 najnowszych brakujących wpisów, żeby zmieściła się w kilka sekund przez sam Bluetooth i oszczędzała baterię. W dużym tłumie starszy ślad (np. sprzed 2 h) może przez to dotrzeć później albo wcale. Do wdrożenia: priorytet dla rzadkich i świeżych śladów.
-- Odległość z siły sygnału to zawsze przybliżenie, a pozycja to GPS telefonu, który zapisał ślad.
+- Odległość z siły sygnału to zawsze przybliżenie, a pozycja to GPS telefonu, który zapisał ślad. W budynku GPS bywa niedokładny o setki metrów, apka to pokazuje.
+- Wpisy nie są podpisane. Identyfikatora nie da się podrobić bez sekretu, ale ktoś mógłby powtórzyć cudzy hash z fałszywą pozycją. Do wdrożenia: podpis telefonu, który zapisał ślad.
+- Mapa w trybie samolotowym pokazuje tylko podkład, który telefon wcześniej zapamiętał. Strzałka i odległość w „Szukaj w pobliżu” działają bez mapy.
 - Podpis z darmowego Apple ID jest ważny 7 dni.
 
 ## Postęp prac
