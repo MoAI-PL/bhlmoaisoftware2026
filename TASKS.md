@@ -42,16 +42,16 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O14 | P1 | Szczebel 2: czysty BLE GATT | O07 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `Framing.swift` | do sprawdzenia | Zuzanna | 21:06 | 21:12 |
 | O15 | P1 | Szczebel 3: skrzynka online | O02, O05 | `server/**`, `render.yaml`, `ios/Odnalezieni/Core/OnlineBox.swift` | do sprawdzenia | Łukasz | 21:02 | 21:05 |
 | O16 | P2 | Szczebel 4: paczka śladów w QR | O09 | `ios/Odnalezieni/Views/BatchQRView.swift` | do sprawdzenia | Zuzanna | 00:09 | 00:31 |
-| O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519) | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | do wzięcia | | | |
+| O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519). Poza zakresem hackathonu: w README jako ograniczenie, w prezentacji jako następny krok | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | zablokowane | | | |
 | O18 | P0 | README: problem, rozwiązanie, architektura, technologie i licencje, link do symulatora, instalacja | O10, O12 | `README.md` | gotowe | Kamila | 22:25 | 22:26 |
 | O19 | P0 | Prezentacja: treść slajdów, scenka co do minuty, odpowiedzi na pytania jury | O13, O18 | `docs/prezentacja.md` | gotowe | Kamila | 00:27 | 00:28 |
-| O20 | P0 | Nagranie wideo scenki (plan awaryjny) i code freeze 11:30 (później, po pracy w apce) | O21, O22, O24, O28 | – | zablokowane | | | |
+| O20 | P0 | Nagranie wideo scenki (plan awaryjny i link w prezentacji dla preeliminacji) i code freeze 11:30 | O21, O22, O24, O28 | – | zablokowane | do wzięcia | | |
 | O21 | P1 | Za dużo wymian: przy 3 telefonach licznik „Wymiany” doszedł do 2958 w ok. 20 min; sprawdzić pętlę digest → batch między telefonami i wymieniać tylko, gdy są nowe wpisy | O13 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift`, `GattSyncManager.swift` | do sprawdzenia | Zuzanna | 00:31 | 00:35 |
 | O22 | P1 | Porządek w Bliskich: ta sama osoba dodana drugi raz (QR albo token) nie robi duplikatu, wpisy z wygasłym tokenem ratownika znikają same | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift` | do sprawdzenia | Kamila | 00:31 | 00:33 |
 | O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | gotowe | Kamila | 02:26 | 02:28 |
 | O24 | P1 | Ekran powitalny przy pierwszym uruchomieniu: imię, które zobaczą bliscy, i „jak to działa” w 3 krokach | O13 | `ios/Odnalezieni/Views/OnboardingView.swift`, jedna linia w `ios/Odnalezieni/ContentView.swift` (zgoda Kamili jest) | do sprawdzenia | Łukasz | 00:36 | 00:37 |
 | O25 | P1 | Symulator: start od razu ze 150 osobami, duże liczby czytelne z daleka, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | gotowe | Zuzanna | 00:43 | 00:48 |
-| O26 | P0 | Slajdy graficznie na podstawie `docs/prezentacja.md` (później, po pracy w apce) | O19, O20 | poza repo | zablokowane | | | |
+| O26 | P0 | Slajdy graficznie na podstawie `docs/prezentacja.md`, z filmikiem i screenami z testów | O19, O20 | poza repo | zablokowane | do wzięcia | | |
 | O27 | P0 | Próba generalna i mail z prezentacją do 11:45 (później, po pracy w apce) | O20, O26 | – | zablokowane | | | |
 | O28 | P1 | Bliscy: przy osobie odległość i kierunek od Ciebie (np. „ok. 120 m na północny wschód”), liczone z GPS bez internetu | O13 | `ios/Odnalezieni/Views/FollowedView.swift` | do sprawdzenia | Łukasz | 00:32 | 00:34 |
 | O29 | P1 | Mapa: przycisk „pokaż mnie i bliskich” (wyśrodkowanie), w trybie demo anonimowe ślady domyślnie ukryte, żeby czerwona pinezka była od razu widoczna | O13 | `ios/Odnalezieni/Views/SightingMapView.swift` | do sprawdzenia | Kamila | 02:08 | 02:11 |
@@ -66,6 +66,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O38 | P0 | „Szukaj w pobliżu” bez sygnału na żywo: prowadzi do OSTATNIEGO ZAPISU LOKALIZACJI osoby (wyraźnie podkreślone, że to nie pozycja na żywo): czas zapisu, strzałka z kompasu, odległość i kierunek z GPS, dokładność; po dojściu na miejsce „rozejrzyj się” | O36 | `ios/Odnalezieni/Views/NearbySearchView.swift` (plik Łukasza, zmiana na prośbę Kamili) | do sprawdzenia | Kamila | 03:17 | 03:25 |
 | O39 | P1 | Licencje: usunąć nieużywany `react-leaflet` (licencja Hippocratic 2.1) z symulatora i z tabeli w README, dodać plik `LICENSE` (MIT, Moai Software) | – | `app/package.json` (zgoda Zuzanny), `README.md`, nowy `LICENSE` | gotowe | Kamila | 03:49 | 03:50 |
 | O40 | P1 | Spójność szukania: ramka odległości w Bliskich bierze `latestLocatedSighting` (jak „Szukaj w pobliżu”); strzałka w Bliskich obraca się z kompasem (`Compass` z `NearbySearchView.swift`, zgoda Kamili); stopka w „Szukaj w pobliżu” zależy od trybu: na żywo „z siły sygnału”, ostatni zapis „z GPS” | O38 | `ios/Odnalezieni/Views/FollowedView.swift`, `ios/Odnalezieni/Views/NearbySearchView.swift` (tylko stopka) | do sprawdzenia | Łukasz | 03:53 | 03:55 |
+| O41 | P0 | Prezentacja i filmik na papierze: w `docs/prezentacja.md` prawdziwe imiona, nowa scenka (status, „Szukaj w pobliżu”, 1 skok), scenariusz filmiku i testów; w README miejsce na screeny | O40 | `docs/prezentacja.md`, `README.md`, nowy `docs/screenshots/` | w trakcie | Kamila | 05:13 | |
 
 ## Kiedy zadanie jest gotowe
 
@@ -111,3 +112,4 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O38 | u Zuzi daleko od Kamili ekran pokazuje „OSTATNI ZAPIS LOKALIZACJI” z czasem, strzałka obraca się razem z telefonem i wskazuje miejsce zapisu, odległość maleje przy podchodzeniu |
 | O39 | `npm test` i `npm run build -w app` przechodzą, GitHub pokazuje licencję MIT przy repo |
 | O40 | gdy najnowszy ślad jest bez GPS, Bliscy i „Szukaj w pobliżu” pokazują ten sam ślad z GPS; strzałka w Bliskich obraca się z telefonem |
+| O41 | prezentacja i scenariusz bez fikcyjnych imion, mieszczą się w 5 min, README ma sekcję ze screenami |
