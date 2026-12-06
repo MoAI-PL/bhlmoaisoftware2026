@@ -43,6 +43,21 @@ Apple Find My i Google Find My Device szukają rzeczy, a nie ludzi, i potrzebuj�
 
 Gdy żadnego śladu nie ma, aplikacja pisze uczciwie: „Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)”.
 
+## Na prawdziwych telefonach
+
+Zrzuty z testu na trzech iPhone’ach. Telefon Kamili był w trybie samolotowym, a telefon Zuzanny ani razu nie był w jego zasięgu.
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/screenshots/03-status-rodzina.jpg" width="200" alt="Bliscy u rodziny: Kamila prosi o pomoc"><br><b>Rodzina dostaje status</b><br>„Prosi o pomoc”, bez internetu</td>
+<td align="center" width="25%"><img src="docs/screenshots/05-szukaj-blisko.jpg" width="200" alt="Szukaj w pobliżu: czerwony ekran, mniej niż 1 m"><br><b>Szukaj w pobliżu</b><br>od turkusu przy 20 m do czerwieni tuż obok</td>
+<td align="center" width="25%"><img src="docs/screenshots/06-ostatni-zapis.jpg" width="200" alt="Ostatni zapis lokalizacji po utracie sygnału"><br><b>Bez sygnału</b><br>prowadzenie do ostatniego zapisu</td>
+<td align="center" width="25%"><img src="docs/screenshots/08-przez-przechodnia.jpg" width="200" alt="Status u Zuzanny z dopiskiem 2 skoki"><br><b>Przez przechodnia</b><br>Kamila → Łukasz → Zuzanna, „2 skoki”</td>
+</tr>
+</table>
+
+Wszystkie zrzuty z opisem: [docs/screenshots](docs/screenshots/README.md).
+
 ## Prywatność w prostych słowach
 
 - **Obcy nie wiedzą, komu pomagają.** Widzą tylko losowe znaki, które zmieniają się co 15 minut. Imię i twarz zna wyłącznie rodzina.

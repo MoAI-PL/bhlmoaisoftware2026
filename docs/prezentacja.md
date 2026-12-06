@@ -151,7 +151,7 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 
 ## Pokaz na żywo (1:40–3:20)
 
-Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu” na dwóch telefonach. Przekazanie przez obcego (1 skok) pokazujemy we fragmencie filmiku, bo w sali trudno rozstawić trzy telefony poza zasięgiem.
+Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu” na dwóch telefonach. Przekazanie przez obcego (2 skoki: Kamila → Łukasz → Zuzanna) pokazujemy we fragmencie filmiku, bo w sali trudno rozstawić trzy telefony poza zasięgiem.
 
 **Przygotowanie przed wejściem:**
 - Telefony Kamili i Łukasza z tą samą wersją apki, naładowane, Tryb niskiego zużycia i „Nie przeszkadzać” wyłączone.
@@ -170,7 +170,7 @@ Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu
 | 2:15 | Łukasz stuka „Szukaj w pobliżu”. Zielony napis „NA ŻYWO”. | „Teraz Łukasz jej szuka. W ruinach albo w tłumie nie widać, gdzie kto jest.” |
 | 2:25 | Łukasz idzie powoli do Kamili. Ekran zmienia się z niebieskiego przez żółty na czerwony, liczba metrów spada. | „Kolor i wibracje mówią, czy jest bliżej. Ciepło, cieplej…” |
 | 2:50 | Przy Kamili czerwony ekran „Tuż obok, rozejrzyj się”. | „Znalazł ją.” |
-| 2:55 | Na rzutniku 20 s filmiku: obcy przechodzień przenosi ślad, u rodziny „Prosi o pomoc… (1 skok)” i pinezka na mapie. | „A gdy rodzina jest daleko, ślad przenoszą obcy ludzie. Ich telefony nie wiedzą, kogo minęły. Jeden skok, jeden przechodzień.” |
+| 2:55 | Na rzutniku 20 s filmiku: obcy przechodzień przenosi ślad, u rodziny „Daje znać: wszystko w porządku, 2 skoki” i pinezka na mapie. | „A gdy rodzina jest daleko, ślad przenoszą obcy ludzie. Ich telefony nie wiedzą, kogo minęły. Dwa skoki: od Kamili do przechodnia i od przechodnia do rodziny.” |
 | 3:20 | Koniec pokazu, slajd 6. | |
 
 **Ekran telefonu Łukasza na rzutniku (sprawdzić rano):**
@@ -198,7 +198,7 @@ Do prezentacji wysyłanej mailem (link na slajdzie 5) i jako plan awaryjny w fin
 | 1 | Telefon Kamili w trybie samolotowym | „Kamila: brak sieci i internetu” | nagranie ekranu Kamili |
 | 2 | Kamila stuka „Potrzebuję pomocy” | „Jedno dotknięcie: daj znać bliskim” | nagranie ekranu Kamili |
 | 3 | Łukasz idzie obok Kamili i dalej do Zuzanny | „Obcy przechodzień przenosi anonimowy ślad” | kamera |
-| 4 | U Zuzanny komunikat z wibracją, „Prosi o pomoc… (1 skok)” | „Rodzina dostaje wiadomość przez jeden skok” | nagranie ekranu Zuzanny |
+| 4 | U Zuzanny komunikat z wibracją, „Daje znać: wszystko w porządku, 2 skoki” | „Rodzina dostaje wiadomość przez przechodnia” | nagranie ekranu Zuzanny |
 | 5 | Mapa z pinezką Kamili | „Gdzie i kiedy ją widziano” | nagranie ekranu Zuzanny |
 | 6 | „Szukaj w pobliżu”: przejście od niebieskiego do czerwonego | „Szukaj w pobliżu: ciepło-zimno po sygnale” | kamera i nagranie ekranu obok |
 | 7 | Bez sygnału: żółty „OSTATNI ZAPIS LOKALIZACJI” ze strzałką | „Bez sygnału: strzałka do ostatniego zapisu” | nagranie ekranu |
@@ -230,7 +230,7 @@ Na wszystkich telefonach Tryb demo (30 s) i apka otwarta na ekranie. Komunikat o
 
 **Test 1 (Kamila szukana, Łukasz rodzina):** wykrycie bez klikania („Widziano przed chwilą”), trzy statusy i „Już wysłane” przy powtórce, „Szukaj w pobliżu” na 10–15 m (zapisać, przy ilu metrach jest żółto i czerwono), ostatni zapis lokalizacji po wyłączeniu Bluetooth u Kamili i powrót do „NA ŻYWO” po włączeniu, mapa, „Sprawdź online”. Przy okazji nagrania ekranu do filmiku i screeny do README.
 
-**Test 2 (Kamila szukana, Łukasz przechodzień, Zuzanna rodzina):** Kamila i Zuzanna na dwóch końcach budynku, Zuzanna nie słyszy Kamili bezpośrednio. Kamila stuka „Potrzebuję pomocy”, Łukasz stoi przy niej 30 s, wyłącza Bluetooth, idzie do Zuzanny i włącza Bluetooth dopiero przy niej. U Zuzanny „Prosi o pomoc… (1 skok)”, pinezka na mapie i „OSTATNI ZAPIS LOKALIZACJI” ze źródłem „wpis wysłany przez samą osobę (1 skok)”. Potem scena z kamery do filmiku i próba pokazu z rzutnikiem.
+**Test 2 (Kamila szukana, Łukasz przechodzień, Zuzanna rodzina):** Kamila i Zuzanna na dwóch końcach budynku, Zuzanna nie słyszy Kamili bezpośrednio. Kamila stuka „Potrzebuję pomocy”, Łukasz stoi przy niej 30 s, wyłącza Bluetooth, idzie do Zuzanny i włącza Bluetooth dopiero przy niej. U Zuzanny status z dopiskiem „2 skoki” (Kamila → Łukasz → Zuzanna), pinezka na mapie i „OSTATNI ZAPIS LOKALIZACJI”. Skok to jedno przekazanie między telefonami. Potem scena z kamery do filmiku i próba pokazu z rzutnikiem.
 
 ## Odpowiedzi na pytania jury
 
@@ -240,7 +240,7 @@ Na wszystkich telefonach Tryb demo (30 s) i apka otwarta na ekranie. Komunikat o
 - **Co, gdy jeden kanał nie działa?** Drabina łączności: telefon–telefon, sam Bluetooth, skrzynka online, kody QR. Każdy szczebel działa bez masztów.
 - **Ograniczenia?** W prototypie apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - **Czym różnicie się od Bridgefy i Briar?** Tamte to komunikatory. My odnajdujemy ludzi i chronimy ich tożsamość, a przechodzień nie musi nic robić.
-- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 5. Symulator pokazuje to samo w skali miasta: przechodnie łączą skupiska ludzi w jedną siatkę, a ślad dociera do rodziny w innym skupisku.
+- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: telefon Zuzanny nigdy nie spotkał telefonu Kamili, a mimo to zobaczył jej status „Wszystko w porządku” z dopiskiem „2 skoki”, bo przyniósł go telefon Łukasza. Zrzuty są w `docs/screenshots`. Filmik z testu jest na slajdzie 5. Symulator pokazuje to samo w skali miasta: przechodnie łączą skupiska ludzi w jedną siatkę, a ślad dociera do rodziny w innym skupisku.
 - **Telefon na rzutniku ma internet?** Tylko po to, żeby pokazać ekran na rzutniku. Telefon Kamili jest w trybie samolotowym, a wiadomość idzie przez Bluetooth.
 - **A GPS w budynku?** Bywa niedokładny o setki metrów, więc apka mówi to wprost. „Szukaj w pobliżu” prowadzi wtedy po sile sygnału Bluetooth, które działa wszędzie.
 - **Kto to zainstaluje przed kryzysem?** Ludzie instalują to, czego używają. Na koncertach, juwenaliach, festiwalach, maratonach i w górach sieć pada z przeciążenia albo jej nie ma, a ludzie gubią znajomych i dzieci. Organizator wydarzenia może polecić apkę na bilecie. Tak apka trafia na telefony, zanim przyjdzie blackout.
