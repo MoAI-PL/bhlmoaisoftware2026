@@ -7,11 +7,13 @@ Maksymalnie 5 minut, 8 slajdów, ciemne tło, duży tekst. Mówimy we troje, ka�
 | 0:00–0:40 | 1. Problem | Kamila |
 | 0:40–1:10 | 2. Rozwiązanie w jednym zdaniu | Kamila |
 | 1:10–1:40 | 3. Jak to działa: A → B → C | Zuzanna |
-| 1:40–3:20 | 4. Scenka na żywo (wideo jako plan awaryjny) | Łukasz prowadzi, Kamila i Zuzanna grają |
+| 1:40–3:20 | 4. Pokaz na żywo (filmik jako plan awaryjny) | Zuzanna prowadzi, Kamila i Łukasz grają |
 | 3:20–3:45 | 5. Prywatność: haszowanie | Zuzanna |
-| 3:45–4:10 | 6. Drabina łączności | Zuzanna |
+| 3:45–4:10 | 6. Drabina łączności | Łukasz |
 | 4:10–4:40 | 7. Skala: symulator | Łukasz |
-| 4:40–5:00 | 8. Wdrożenie i podziękowanie | Kamila |
+| 4:40–5:00 | 8. Na co dzień i wdrożenie | Kamila |
+
+Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego slajd 4 ma link do filmiku, a slajdy mają screeny z prawdziwych telefonów, żeby jury bez nas zobaczyło, że to działa.
 
 ## Slajdy
 
@@ -41,12 +43,14 @@ nadaje zmienny hash        zapisuje „widziałem” + GPS          zna sekret A
 - Przed kryzysem: A daje bliskim swój kod QR (sekret).
 - B nie wie, kogo minął. Widzi tylko losowe bajty.
 - C przelicza hashe i znajduje A na mapie.
+- A może jednym dotknięciem dać znać: „Wszystko w porządku”, „Potrzebuję pomocy” albo „Potrzebna pomoc medyczna”. Ta wiadomość idzie tą samą drogą.
+- C idzie do A: „Szukaj w pobliżu” prowadzi po sile sygnału (ciepło-zimno), a bez sygnału strzałką do ostatniego zapisu lokalizacji.
 
-### 4. Scenka na żywo
+### 4. Pokaz na żywo
 
-**Na slajdzie:** tytuł „Pokaz: 3 iPhone’y w trybie samolotowym” i miejsce na wideo z O20, gdyby Bluetooth w sali zawiódł.
+**Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, 2–3 screeny (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście) i link do filmiku. W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
 
-Przebieg co do sekundy jest niżej w sekcji „Scenka”.
+Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 
 ### 5. Prywatność: haszowanie
 
@@ -75,7 +79,7 @@ Przebieg co do sekundy jest niżej w sekcji „Scenka”.
 
 **Na slajdzie:** zrzut symulatora i link https://moai-pl.github.io/bhlmoaisoftware2026/
 
-**Pokazujemy:** symulator ze 150 osobami, scenariusz „ewakuacja dworca”, przyspieszenie 10×. Czekamy na komunikat, po ilu minutach ślad dotarł do rodziny.
+**Pokazujemy:** symulator ze 150 osobami, scenariusz „ewakuacja dworca”, przyspieszenie 20×. Czekamy na komunikat, po ilu minutach ślad dotarł do rodziny.
 
 **Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje, że przy 150 osobach na Pradze ślad dociera do rodziny w kilka minut, bez jednego masztu.”
 
@@ -91,40 +95,60 @@ Przebieg co do sekundy jest niżej w sekcji „Scenka”.
 
 **Mówimy:** „Apka kryzysowa, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni są przydatni na co dzień: na juwenaliach czy koncercie, gdzie przy tysiącach ludzi sieć i tak nie działa, znajomi i rodzice dzieci odnajdują się tą samą siatką. Kiedy przyjdzie blackout, apka jest już na telefonach. Dziękujemy. Chętnie odpowiemy na pytania.”
 
-## Scenka (1:40–3:20)
+## Pokaz na żywo (1:40–3:20)
+
+Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu” na dwóch telefonach. Przekazanie przez obcego (1 skok) pokazujemy we fragmencie filmiku, bo w sali trudno rozstawić trzy telefony poza zasięgiem.
 
 **Przygotowanie przed wejściem:**
-- 3 iPhone’y z tą samą wersją apki, naładowane, Tryb niskiego zużycia wyłączony.
-- Wszędzie tryb samolotowy, a Bluetooth i Wi-Fi z powrotem włączone.
-- Tryb demo (30 s) włączony, ekrany nie gasną.
-- Bazy wyczyszczone (Diagnostyka → Wyczyść bazę).
-- **Mapa offline:** jeszcze z internetem, w sali, każdy otwiera zakładkę Mapa i chwilę przesuwa i przybliża okolicę. W trybie samolotowym MapKit pokazuje tylko podkład z pamięci, a bez tego mapa jest szara (tak było na teście o 01:57).
-- **GPS:** przed scenką telefony leżą chwilę przy oknie; w Diagnostyce GPS ma mieć dokładność poniżej 100 m (na teście był moment z ±1035 m po dłuższym czasie w budynku).
-- Na telefonie A imię „Ania”, u C (rodzina) Ania jest w Bliskich ze statusem „Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)”.
-- U C otwarta zakładka Bliscy, u B otwarta Diagnostyka.
-- C stoi po drugiej stronie sali, poza zasięgiem A (sprawdzić na próbie, w sali to ok. 20–30 m).
-- Kabel HDMI albo AirPlay z telefonu C na rzutnik, żeby jury widziało ekran rodziny.
+- Telefony Kamili i Łukasza z tą samą wersją apki, naładowane, Tryb niskiego zużycia i „Nie przeszkadzać” wyłączone.
+- U Kamili tryb samolotowy z włączonym z powrotem Bluetooth. Telefon Łukasza ma internet tylko do pokazania ekranu na rzutniku.
+- Na obu telefonach włączony Tryb demo (30 s), apka otwarta na ekranie.
+- U Łukasza Kamila jest w Bliskich (QR zeskanowany wcześniej).
+- Ekran telefonu Łukasza na rzutniku: udostępnianie ekranu w rozmowie (Discord albo Teams) na laptopie przy rzutniku, sprawdzone na próbie.
+- Na próbie w tej sali sprawdzamy, z jakiej odległości ekran „Szukaj w pobliżu” jest zielony lub niebieski. Tam stoi Łukasz na starcie, zwykle 10–15 m od Kamili.
+- Filmik otwarty w drugiej karcie, gotowy do puszczenia.
 
-| Czas | Co się dzieje | Co mówi Łukasz |
+| Czas | Co się dzieje | Co mówi Zuzanna |
 |---|---|---|
-| 1:40 | Kamila (A, „Ania”) stoi przy jury, Zuzanna (C, „rodzina”) na drugim końcu sali. Pokazujemy tryb samolotowy. | „Wszystkie trzy telefony są w trybie samolotowym. Nie ma sieci ani internetu.” |
-| 1:55 | Na rzutniku ekran C: Ania, „Brak sygnału w siatce”. | „Mama szuka Ani. Jej telefon nic o niej nie wie.” |
-| 2:05 | Łukasz (B, przechodzień) przechodzi obok Ani i chwilę stoi. | „Jestem przypadkowym przechodniem. Nie znam Ani.” |
-| 2:25 | U B wibracja i pomarańczowy komunikat „Zapisano anonimowy ślad #…, ok. 2 m”. Łukasz pokazuje ekran jury. | „Mój telefon zapisał anonimowy ślad i pozycję GPS. Nie wiem, czyj to ślad, widzę tylko losowe bajty.” |
-| 2:40 | Łukasz idzie do Zuzanny i staje obok. | „Idę dalej, jak zwykły człowiek na ewakuacji.” |
-| 2:55 | Telefony same wymieniają ślady. U C wibracja i komunikat, na liście: „Ania, widziana przed chwilą (1 skok)”. | „Telefony same wymieniły się śladami, bez internetu.” |
-| 3:05 | Zuzanna przełącza na zakładkę Mapa: czerwona pinezka Ani z okręgiem. | „Mama widzi, gdzie i kiedy widziano Anię. Znalezione przez jednego przechodnia.” |
-| 3:20 | Koniec scenki, slajd 5. | |
+| 1:40 | Kamila stoi w rogu sali i pokazuje tryb samolotowy. Łukasz przy rzutniku, na ekranie jego zakładka Bliscy. | „Kamila nie ma sieci ani internetu. Łukasz to jej rodzina.” |
+| 1:50 | Kamila stuka „Potrzebuję pomocy”. | „Kamila jednym dotknięciem daje znać, że potrzebuje pomocy.” |
+| 2:00 | U Łukasza wibracja i powiadomienie, na liście „Prosi o pomoc, przed chwilą”. | „Wiadomość przyszła przez Bluetooth, bez masztów. Telefony obok podałyby ją dalej, ale przeczytać może tylko rodzina.” |
+| 2:15 | Łukasz stuka „Szukaj w pobliżu”. Zielony napis „NA ŻYWO”. | „Teraz Łukasz jej szuka. W ruinach albo w tłumie nie widać, gdzie kto jest.” |
+| 2:25 | Łukasz idzie powoli do Kamili. Ekran zmienia się z niebieskiego przez żółty na czerwony, liczba metrów spada. | „Kolor i wibracje mówią, czy jest bliżej. Ciepło, cieplej…” |
+| 2:50 | Przy Kamili czerwony ekran „Tuż obok, rozejrzyj się”. | „Znalazł ją.” |
+| 2:55 | Na rzutniku 20 s filmiku: obcy przechodzień przenosi ślad, u rodziny „Prosi o pomoc… (1 skok)” i pinezka na mapie. | „A gdy rodzina jest daleko, ślad przenoszą obcy ludzie. Ich telefony nie wiedzą, kogo minęły. Jeden skok, jeden przechodzień.” |
+| 3:20 | Koniec pokazu, slajd 5. | |
 
-**Jeśli scenka nie ruszy w ciągu 30 s od przejścia B:** nie czekamy, Łukasz mówi „Mamy nagranie tej samej scenki z prób” i puszczamy wideo z O20 na slajdzie 4.
+**Jeśli pokaz nie ruszy w ciągu 20 s:** nie czekamy. Zuzanna mówi „Mamy nagranie tego samego z prób” i puszczamy filmik od początku.
 
-## Wideo (O20, plan awaryjny)
+**Pytanie o GPS w sali:** w budynku GPS bywa niedokładny o setki metrów. Apka mówi to wprost i prowadzi wtedy po sygnale Bluetooth, który działa wszędzie.
 
-- Długość 60–80 s, poziomo, telefon nagrywający na statywie albo opartym.
-- Ta sama scenka co wyżej, ale pokazana z bliska: tryb samolotowy, mijanie, komunikat u B, ekran C z „Ania, widziana przed chwilą (1 skok)” i mapa.
-- Krótkie napisy na dole zamiast dźwięku: „Tryb samolotowy”, „Przechodzień mija Anię”, „Ślad zapisany”, „Przechodzień mija rodzinę”, „Rodzina widzi Anię”.
-- Na końcu 3 s planszy z nazwą „Odnalezieni”.
-- Plik wklejony na slajd 4, osobna kopia na pendrivie i na laptopie.
+## Filmik (O20)
+
+Do prezentacji wysyłanej mailem (link na slajdzie 4) i jako plan awaryjny w finale.
+
+- Długość 60–90 s, poziomo. Nagrania ekranu telefonów (Centrum sterowania → Nagrywanie ekranu) obok obrazu z kamery.
+- Telefony biorące udział w siatce nie filmują aparatem, bo apka schodzi wtedy w tło i iOS ogranicza Bluetooth. Scenę z boku filmuje osoba, której telefon akurat nie bierze udziału.
+- Napisy na dole zamiast dźwięku, bez fikcyjnych imion.
+
+| Nr | Ujęcie | Napis | Źródło |
+|---|---|---|---|
+| 1 | Telefon Kamili w trybie samolotowym | „Kamila: brak sieci i internetu” | nagranie ekranu Kamili |
+| 2 | Kamila stuka „Potrzebuję pomocy” | „Jedno dotknięcie: daj znać bliskim” | nagranie ekranu Kamili |
+| 3 | Łukasz idzie obok Kamili i dalej do Zuzanny | „Obcy przechodzień przenosi anonimowy ślad” | kamera |
+| 4 | U Zuzanny powiadomienie, „Prosi o pomoc… (1 skok)” | „Rodzina dostaje wiadomość przez jeden skok” | nagranie ekranu Zuzanny |
+| 5 | Mapa z pinezką Kamili | „Gdzie i kiedy ją widziano” | nagranie ekranu Zuzanny |
+| 6 | „Szukaj w pobliżu”: przejście od niebieskiego do czerwonego | „Szukaj w pobliżu: ciepło-zimno po sygnale” | kamera i nagranie ekranu obok |
+| 7 | Bez sygnału: żółty „OSTATNI ZAPIS LOKALIZACJI” ze strzałką | „Bez sygnału: strzałka do ostatniego zapisu” | nagranie ekranu |
+| 8 | Plansza „Odnalezieni” i link do repo | | |
+
+- Plik: na laptopie, na pendrivie i jako link (YouTube niepubliczny albo dysk z dostępem przez link) na slajdzie 4.
+
+## Testy przed prezentacją
+
+**Test 1 (Kamila szukana, Łukasz rodzina):** wykrycie bez klikania („Widziano przed chwilą”), trzy statusy i „Już wysłane” przy powtórce, „Szukaj w pobliżu” na 10–15 m (zapisać, przy ilu metrach jest żółto i czerwono), ostatni zapis lokalizacji po wyłączeniu Bluetooth u Kamili i powrót do „NA ŻYWO” po włączeniu, mapa, „Sprawdź online”. Przy okazji nagrania ekranu do filmiku i screeny do README.
+
+**Test 2 (Kamila szukana, Łukasz przechodzień, Zuzanna rodzina):** Kamila i Zuzanna na dwóch końcach budynku, Zuzanna nie słyszy Kamili bezpośrednio. Kamila stuka „Potrzebuję pomocy”, Łukasz stoi przy niej 30 s, wyłącza Bluetooth, idzie do Zuzanny i włącza Bluetooth dopiero przy niej. U Zuzanny „Prosi o pomoc… (1 skok)”, pinezka na mapie i „OSTATNI ZAPIS LOKALIZACJI” ze źródłem „wpis wysłany przez samą osobę (1 skok)”. Potem scena z kamery do filmiku i próba pokazu z rzutnikiem.
 
 ## Odpowiedzi na pytania jury
 
@@ -134,6 +158,8 @@ Przebieg co do sekundy jest niżej w sekcji „Scenka”.
 - **Co, gdy jeden kanał nie działa?** Drabina łączności: telefon–telefon, sam Bluetooth, skrzynka online, kody QR. Każdy szczebel działa bez masztów.
 - **Ograniczenia?** W prototypie apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - **Czym różnicie się od Bridgefy i Briar?** Tamte to komunikatory. My odnajdujemy ludzi i chronimy ich tożsamość, a przechodzień nie musi nic robić.
-- **Skąd pewność, że to działa?** Wczoraj w nocy zrobiliśmy test na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „widziana przed chwilą, ok. 5 m (1 skok)” na mapie. Symulator pokazuje to samo przy 150 osobach.
+- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 4. Symulator pokazuje to samo przy 150 osobach.
+- **Telefon na rzutniku ma internet?** Tylko po to, żeby pokazać ekran na rzutniku. Telefon Kamili jest w trybie samolotowym, a wiadomość idzie przez Bluetooth.
+- **A GPS w budynku?** Bywa niedokładny o setki metrów, więc apka mówi to wprost. „Szukaj w pobliżu” prowadzi wtedy po sile sygnału Bluetooth, które działa wszędzie.
 - **Kto to zainstaluje przed kryzysem?** Ludzie instalują to, czego używają. Na koncertach, juwenaliach, festiwalach, maratonach i w górach sieć pada z przeciążenia albo jej nie ma, a ludzie gubią znajomych i dzieci. Organizator wydarzenia może polecić apkę na bilecie. Tak apka trafia na telefony, zanim przyjdzie blackout.
 - **Ile kosztuje wdrożenie?** Apka działa na telefonach, które ludzie już mają. Serwer skrzynki to jedna mała usługa, a cała reszta działa bez infrastruktury.
