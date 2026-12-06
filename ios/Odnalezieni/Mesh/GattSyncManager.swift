@@ -58,10 +58,29 @@ final class GattSyncManager: NSObject, ObservableObject {
 
     private var outgoing: [UUID: Link] = [:]
     private var incoming: [UUID: Link] = [:]
-    private var lastAttempt: [UUID: Date] = [:]
+    // najwcześniejsza pora kolejnego połączenia z danym telefonem
+    private var nextAttempt: [UUID: Date] = [:]
+    // błędy z rzędu, do wydłużania przerwy
+    private var failures: [UUID: Int] = [:]
     private var notifyQueue: [(central: CBCentral, frame: Data)] = []
 
-    private var retryInterval: TimeInterval { demoMode ? 10 : 120 }
+    // Po błędzie albo gdy coś przeszło: krótko, bo może być więcej do wymiany
+    private var shortRetry: TimeInterval { demoMode ? 10 : 120 }
+    // Po pustej wymianie: dłużej, żeby nie łączyć się w kółko i nie jeść baterii
+    private var quietRetry: TimeInterval { demoMode ? 30 : 300 }
+    // Górna granica przerwy przy błędach z rzędu
+    private var maxRetry: TimeInterval { demoMode ? 60 : 600 }
+
+    private func retryDelay(after link: Link, id: UUID) -> TimeInterval {
+        if !link.finished {
+            let n = (failures[id] ?? 0) + 1
+            failures[id] = n
+            // 10 s, 20 s, 40 s… do granicy
+            return min(shortRetry * pow(2, Double(min(n, 8) - 1)), maxRetry)
+        }
+        failures[id] = nil
+        return link.moved ? shortRetry : quietRetry
+    }
 
     init(store: SightingStore) {
         self.store = store
@@ -183,8 +202,7 @@ final class GattSyncManager: NSObject, ObservableObject {
         guard let mine = myBeaconIdHex(), mine < theirHex else { return }
         let id = peripheral.identifier
         guard outgoing[id] == nil, incoming[id] == nil else { return }
-        if let last = lastAttempt[id], Date().timeIntervalSince(last) < retryInterval { return }
-        lastAttempt[id] = Date()
+        if let next = nextAttempt[id], Date() < next { return }
 
         let link = Link(name: Self.shortName(id))
         link.peripheral = peripheral
@@ -203,7 +221,8 @@ final class GattSyncManager: NSObject, ObservableObject {
     }
 
     private func dropOutgoing(_ id: UUID) {
-        guard outgoing.removeValue(forKey: id) != nil else { return }
+        guard let link = outgoing.removeValue(forKey: id) else { return }
+        nextAttempt[id] = Date().addingTimeInterval(retryDelay(after: link, id: id))
         updateCounts()
     }
 

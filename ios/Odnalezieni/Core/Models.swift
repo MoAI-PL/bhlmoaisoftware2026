@@ -277,11 +277,11 @@ enum Labels {
         return "\(minutes / 60) h \(minutes % 60) min temu"
     }
 
-    // np. „Widziana 12 min temu, ok. 15 m (1 skok)”
+    // np. „Widziano 12 min temu, ok. 15 m (1 skok)”, forma neutralna, bo bliskim może być każdy
     static func status(_ sighting: Sighting?, now: Int) -> String {
         guard let s = sighting else { return noSignal }
         let when = ago(seconds: max(0, now - s.seenAt))
-        return "Widziana \(when), \(distance(meters: s.distanceMeters)) (\(hops(s.hops)))"
+        return "Widziano \(when), \(distance(meters: s.distanceMeters)) (\(hops(s.hops)))"
     }
 }
 
