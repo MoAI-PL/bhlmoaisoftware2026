@@ -77,8 +77,8 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O49 | P0 | Zrzuty 01–08 w `docs/screenshots`, statusy O14–O40 po testach, zrzuty i nagrania przekazane Zuzannie do slajdu 5 i filmiku | O48 | `docs/screenshots/**`, `TASKS.md` | zablokowane | Kamila | | |
 | O50 | P1 | Symulator: realistyczne skupiska i ruch ludzi (ulice zamiast latania po polu, przystanki, wejścia, chodzenie grupkami, postoje), czytelniejszy wygląd siatki połączeń | O46 | nowe `app/src/sim/crowd.ts` i `app/src/sim/streets.ts` (ulice z OpenStreetMap), `app/src/sim/scenarios.ts`, `app/src/sim/engine.ts`, `app/src/sim/engine.test.ts`, `app/src/components/SimMap.tsx` | gotowe | Łukasz | 08:47 | 09:01 |
 | O51 | P1 | Scenariusz prezentacji bez stadionu: slajdy 3, 5, 6, 7 i 8 opisują symulator ze skupiskami, nowy zrzut na slajdzie 8 | O46 | `docs/prezentacja.md` | gotowe | Zuzanna | 08:52 | 08:56 |
-| O52 | P0 | Film 3D do maila: wszystko w szarościach, połączeni ludzie i linie połączeń w mocnym kolorze widocznym z daleka, maks. 20 s | – | poza repo (`odnalezieni-3d-mail.mp4`) | w trakcie | Łukasz | 09:30 | |
-| O53 | P0 | Prezentacja od nowa (zamiast obecnej, która wygląda sztucznie i jest niezrozumiała dla widowni): prosta historia pod jury, duże obrazy, mało tekstu, miejsca na zrzuty z testów | – | poza repo (`Odnalezieni.pptx`) | w trakcie | Łukasz | 09:30 | |
+| O52 | P0 | Film 3D do maila: wszystko w szarościach, połączeni ludzie i linie połączeń w mocnym kolorze widocznym z daleka, maks. 20 s | – | poza repo (`odnalezieni-3d-mail.mp4`) | do sprawdzenia | Łukasz | 09:30 | 09:39 |
+| O53 | P0 | Prezentacja od nowa (zamiast obecnej, która wygląda sztucznie i jest niezrozumiała dla widowni): prosta historia pod jury, duże obrazy, mało tekstu, miejsca na zrzuty z testów | – | poza repo (`Odnalezieni.pptx`) | do sprawdzenia | Łukasz | 09:30 | 09:39 |
 
 ## Kiedy zadanie jest gotowe
 
