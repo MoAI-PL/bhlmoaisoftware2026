@@ -8,7 +8,7 @@
 |---|---|---|---|
 | [problem i trzy pokazy w jednym filmie](prezentacja/odnalezieni-film-calosc.mp4) | [otwórz w przeglądarce](https://moai-pl.github.io/bhlmoaisoftware2026/) | [PDF](prezentacja/Odnalezieni.pdf) · [PPTX](prezentacja/Odnalezieni.pptx) | [zrzuty](#na-prawdziwych-telefonach) · [nagranie 1:54](prezentacja/odnalezieni-test-na-telefonach.mp4) |
 
-**Spis treści:** [Problem](#problem) · [Rozwiązanie](#rozwiązanie) · [Czym się wyróżniamy](#czym-się-wyróżniamy) · [Zrzuty](#na-prawdziwych-telefonach) · [Stack](#technologie-i-licencje) · [Uruchomienie](#instalacja-i-uruchomienie) · [Ograniczenia](#ograniczenia-prototypu)
+**Spis treści:** [Problem](#problem) · [Rozwiązanie](#rozwiązanie) · [Czym się wyróżniamy](#czym-się-wyróżniamy) · [Dla kogo](#dla-kogo-i-jak-to-wdrożyć) · [Zrzuty](#na-prawdziwych-telefonach) · [Stack](#technologie-i-licencje) · [Uruchomienie](#instalacja-i-uruchomienie) · [Ograniczenia](#ograniczenia-prototypu)
 
 ---
 
@@ -82,9 +82,23 @@ W folderze [`prezentacja/`](prezentacja/README.md): **[film dla jury](prezentacj
 - **Nie ma centralnej bazy.** Ślady są tylko na telefonach i znikają po 48 godzinach.
 - **Ratownik dostaje tyle, ile trzeba.** Rodzina może przekazać policji albo PCK dostęp do śladów tylko z wybranych 6 godzin.
 
-## Na co dzień, zanim przyjdzie kryzys
+## Dla kogo i jak to wdrożyć
 
-Aplikacja, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni przydają się też tam, gdzie sieć pada z przeciążenia na co dzień: na koncertach, juwenaliach, festiwalach, maratonach, stadionach i w górach bez zasięgu. Kiedy przyjdzie alarm, aplikacja już jest na telefonach.
+**Dla kogo:**
+
+- **Rodziny**, które w alarmie są rozdzielone: dzieci w szkole, rodzice w pracy, dziadkowie w domu.
+- **Gminy i wojewodowie**: aplikacja może być częścią planu zarządzania kryzysowego obok Alertu RCB. Alert mówi ludziom, co się dzieje, a Odnalezieni pomagają im odnaleźć bliskich.
+- **Organizatorzy wydarzeń**: koncerty, juwenalia, festiwale, maratony i stadiony, gdzie sieć pada z przeciążenia co tydzień i ludzie się gubią.
+- **Policja, straż i PCK**: rodzina może dać im token ratownika z dostępem do śladów tylko z wybranych 6 godzin.
+
+**Jak to wdrożyć:**
+
+1. **Najpierw na co dzień.** Aplikacja, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego zaczynamy od wydarzeń masowych: organizator poleca aplikację przy bilecie, a znajomi łatwo znajdują się w tłumie. Kiedy przyjdzie alarm, aplikacja już jest na telefonach.
+2. **Pilotaż na jednym wydarzeniu.** Mierzymy baterię, zasięg i to, jak szybko ślad dociera do rodziny w prawdziwym tłumie.
+3. **Gmina.** Z wynikami pilotażu idziemy do gminy, żeby wpisała aplikację do planu zarządzania kryzysowego i polecała ją w szkołach i urzędach.
+4. **Skala.** Android, praca w tle i współpraca z producentami systemów, tak jak przy covidowych aplikacjach Google i Apple.
+
+**Koszt:** prawie żaden. Wszystko działa na telefonach, które ludzie już mają. Nie trzeba stawiać masztów ani budować infrastruktury, a skrzynka online to jedna mała usługa. Dla ludzi aplikacja jest darmowa, bo inaczej siatka nie urośnie.
 
 ## Sprawdź w minutę
 
