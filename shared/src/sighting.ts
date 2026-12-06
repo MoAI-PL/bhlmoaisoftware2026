@@ -5,6 +5,16 @@ export const MAX_HOPS = 10;
 export const MAX_FUTURE_SKEW_SECONDS = 5 * 60;
 export const STORE_LIMIT = 5000;
 
+// Status, który szukana osoba wysyła sama („Daj znać bliskim”)
+export const PERSON_STATUSES = ['ok', 'help', 'medical'] as const;
+export type PersonStatus = (typeof PERSON_STATUSES)[number];
+
+export const PERSON_STATUS_TEXT: Record<PersonStatus, string> = {
+  ok: 'Daje znać: wszystko w porządku',
+  help: 'Prosi o pomoc',
+  medical: 'Potrzebna pomoc medyczna',
+};
+
 export interface Sighting {
   id: string;
   beaconIdHex: string;
@@ -15,11 +25,15 @@ export interface Sighting {
   rssi: number;
   hops: number;
   expiresAt: number;
+  // tylko we wpisie wysłanym przez samą osobę
+  status?: PersonStatus;
 }
 
-// id = pierwsze 16 znaków hex z SHA-256(beaconIdHex + "_" + minuta)
-export async function sightingId(beaconIdHex: string, seenAt: number): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', utf8(`${beaconIdHex}_${Math.floor(seenAt / 60)}`) as BufferSource);
+// id = pierwsze 16 znaków hex z SHA-256(beaconIdHex + status + "_" + minuta);
+// bez statusu to po prostu beaconIdHex + "_" + minuta
+export async function sightingId(beaconIdHex: string, seenAt: number, status?: PersonStatus): Promise<string> {
+  const source = `${beaconIdHex}${status ?? ''}_${Math.floor(seenAt / 60)}`;
+  const digest = await crypto.subtle.digest('SHA-256', utf8(source) as BufferSource);
   return toHex(new Uint8Array(digest)).slice(0, 16);
 }
 
@@ -31,11 +45,12 @@ export interface NewSighting {
   accuracyM: number;
   rssi: number;
   hops?: number;
+  status?: PersonStatus;
 }
 
 export async function makeSighting(input: NewSighting): Promise<Sighting> {
-  return {
-    id: await sightingId(input.beaconIdHex, input.seenAt),
+  const sighting: Sighting = {
+    id: await sightingId(input.beaconIdHex, input.seenAt, input.status),
     beaconIdHex: input.beaconIdHex,
     seenAt: input.seenAt,
     lat: input.lat,
@@ -45,6 +60,8 @@ export async function makeSighting(input: NewSighting): Promise<Sighting> {
     hops: input.hops ?? 0,
     expiresAt: input.seenAt + SIGHTING_TTL_SECONDS,
   };
+  if (input.status) sighting.status = input.status;
+  return sighting;
 }
 
 function isNum(value: unknown): value is number {
@@ -67,6 +84,7 @@ export function sightingProblem(value: unknown, nowSeconds: number): string | nu
   if (seenAt > nowSeconds + MAX_FUTURE_SKEW_SECONDS) return 'czas z przyszłości';
   if (!Number.isInteger(hops) || hops < 0 || hops > MAX_HOPS) return 'zła liczba skoków';
   if (Math.abs(s.lat as number) > 90 || Math.abs(s.lon as number) > 180) return 'współrzędne spoza zakresu';
+  if (s.status !== undefined && !PERSON_STATUSES.includes(s.status as PersonStatus)) return 'nieznany status';
   return null;
 }
 
@@ -76,8 +94,10 @@ export function isValidSighting(value: unknown, nowSeconds: number): value is Si
 
 // Bierze tylko pola z protokołu, żeby do bazy nie trafiło nic więcej
 function clean(s: Sighting): Sighting {
-  const { id, beaconIdHex, seenAt, lat, lon, accuracyM, rssi, hops, expiresAt } = s;
-  return { id, beaconIdHex, seenAt, lat, lon, accuracyM, rssi, hops, expiresAt };
+  const { id, beaconIdHex, seenAt, lat, lon, accuracyM, rssi, hops, expiresAt, status } = s;
+  const out: Sighting = { id, beaconIdHex, seenAt, lat, lon, accuracyM, rssi, hops, expiresAt };
+  if (status) out.status = status;
+  return out;
 }
 
 export interface MergeResult {

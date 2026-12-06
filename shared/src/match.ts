@@ -1,5 +1,5 @@
 import { candidateBeaconIds, secretFromBase64Url } from './beacon.ts';
-import { distanceFromRssi, distanceLabel } from './sighting.ts';
+import { distanceFromRssi, distanceLabel, PERSON_STATUS_TEXT } from './sighting.ts';
 import type { Sighting } from './sighting.ts';
 
 export const NO_SIGNAL_TEXT = 'Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)';
@@ -62,6 +62,7 @@ export function agoLabel(seconds: number): string {
 export function statusText(sighting: Sighting | null, nowSeconds: number): string {
   if (!sighting) return NO_SIGNAL_TEXT;
   const ago = agoLabel(Math.max(0, nowSeconds - sighting.seenAt));
+  if (sighting.status) return `${PERSON_STATUS_TEXT[sighting.status]}, ${ago} (${hopsLabel(sighting.hops)})`;
   const distance = distanceLabel(distanceFromRssi(sighting.rssi));
   return `Widziano ${ago}, ${distance} (${hopsLabel(sighting.hops)})`;
 }

@@ -108,3 +108,19 @@ test('najświeższy ślad osoby', async () => {
   assert.equal(latestSighting(ids, [old, fresh, freshCloser, other]), freshCloser);
   assert.equal(latestSighting(new Set(['bbbbbbbbbbbbbbbbbbbbbbbbbbbb']), [old, other]), null);
 });
+
+test('status od samej osoby: osobne id, walidacja, scalanie i tekst', async () => {
+  const seen = await base({ seenAt: NOW - 30 });
+  const help = await base({ seenAt: NOW - 30, rssi: -40, status: 'help' });
+  assert.notEqual(help.id, seen.id);
+  assert.equal(help.status, 'help');
+  assert.equal('status' in seen, false);
+  assert.equal(sightingProblem(help, NOW), null);
+  assert.equal(sightingProblem({ ...help, status: 'zaginęła' }, NOW), 'nieznany status');
+
+  const store = new Map<string, Sighting>();
+  const merged = mergeSightings(store, [help, seen], NOW);
+  assert.equal(merged.added.length, 2);
+  assert.equal(store.get(help.id)?.status, 'help');
+  assert.equal(statusText({ ...help, hops: 2 }, NOW), 'Prosi o pomoc, przed chwilą (2 skoki)');
+});

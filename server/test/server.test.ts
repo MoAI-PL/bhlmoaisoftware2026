@@ -95,3 +95,15 @@ test('limity i błędy', async () => {
   assert.equal(health.status, 200);
   assert.equal(((await health.json()) as { ok: boolean }).ok, true);
 });
+
+test('status od samej osoby trafia do skrzynki i wraca do rodziny', async () => {
+  const beacon = 'dddddddddddddddddddddddddddd';
+  const ok = await makeSighting({ beaconIdHex: beacon, seenAt: NOW - 20, lat: 52.25, lon: 21.03, accuracyM: 8, rssi: -40, hops: 1, status: 'ok' });
+  assert.deepEqual((await post('/sightings', { sightings: [ok, { ...ok, id: 'eeeeeeeeeeeeeeee', status: 'xyz' }] })).body, {
+    saved: 1,
+    duplicates: 0,
+    rejected: 1,
+  });
+  const found = (await post('/lookup', { beaconIds: [beacon] })).body.sightings as Sighting[];
+  assert.deepEqual(found, [ok]);
+});

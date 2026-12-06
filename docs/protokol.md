@@ -47,7 +47,7 @@ Ustalenia:
 
 | Pole | Typ | Znaczenie |
 |---|---|---|
-| `id` | string | pierwsze 16 znaków hex z `SHA-256(beaconIdHex + "_" + floor(seenAt / 60))` |
+| `id` | string | pierwsze 16 znaków hex z `SHA-256(beaconIdHex + status + "_" + floor(seenAt / 60))`, bez statusu `status` to pusty napis |
 | `beaconIdHex` | string | 28 znaków hex |
 | `seenAt` | number | sekundy Unix |
 | `lat`, `lon` | number | pozycja telefonu, który odebrał sygnał |
@@ -55,6 +55,7 @@ Ustalenia:
 | `rssi` | number | siła sygnału w dBm |
 | `hops` | number | 0 = własne wykrycie, każde przekazanie +1, maks. 10 |
 | `expiresAt` | number | `seenAt + 48 h` |
+| `status` | string, opcjonalne | tylko we wpisie wysłanym przez samą osobę: `ok`, `help` albo `medical` |
 
 Ten sam beacon w tej samej minucie daje to samo `id`, niezależnie od tego, kto go zobaczył. Przy powtórce zostaje wersja z mniejszym `hops`.
 
@@ -65,9 +66,22 @@ Odrzucamy wpis, gdy:
 - `hops` nie jest liczbą całkowitą od 0 do 10;
 - `id` albo `beaconIdHex` ma zły format (małe litery hex, 16 i 28 znaków);
 - `|lat| > 90` albo `|lon| > 180`;
-- brakuje któregoś pola liczbowego.
+- brakuje któregoś pola liczbowego;
+- `status` jest podany, ale spoza listy `ok`, `help`, `medical`.
 
 Do bazy zapisujemy tylko pola z tabeli, nadmiarowe pola są wycinane.
+
+### Status od samej osoby („Daj znać bliskim”)
+
+Szukana osoba jednym dotknięciem tworzy wpis ze swoim bieżącym `beaconIdHex`, swoją pozycją GPS, `hops = 0`, `rssi = -40` i polem `status`. Wpis idzie siatką jak każdy inny, więc po drodze nikt nie wie, czyj to status. Rodzina dopasowuje go po hashach jak zwykły ślad i pokazuje np. `Prosi o pomoc, 3 min temu (2 skoki)`.
+
+| `status` | Tekst u bliskich |
+|---|---|
+| `ok` | Daje znać: wszystko w porządku |
+| `help` | Prosi o pomoc |
+| `medical` | Potrzebna pomoc medyczna |
+
+Status jest częścią `id`, więc nie nadpisuje „widziałem” z tej samej minuty. Starsze wersje apki pole `status` pomijają i traktują wpis jak zwykły ślad.
 
 Baza w telefonie: plik JSON w Documents, zapis atomowy, czyszczenie wygasłych przy starcie i co 5 min, limit 5000 wpisów (najstarsze po `seenAt` wypadają).
 
