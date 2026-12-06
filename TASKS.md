@@ -45,7 +45,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O17 | P2 | Szyfrowanie pozycji kluczem publicznym (Curve25519). Poza zakresem hackathonu: w README jako ograniczenie, w prezentacji jako następny krok | O13 | `ios/Odnalezieni/Core/CryptoEngine.swift` | zablokowane | | | |
 | O18 | P0 | README: problem, rozwiązanie, architektura, technologie i licencje, link do symulatora, instalacja | O10, O12 | `README.md` | gotowe | Kamila | 22:25 | 22:26 |
 | O19 | P0 | Prezentacja: treść slajdów, scenka co do minuty, odpowiedzi na pytania jury | O13, O18 | `docs/prezentacja.md` | gotowe | Kamila | 00:27 | 00:28 |
-| O20 | P0 | Nagranie wideo scenki (plan awaryjny i link w prezentacji dla preeliminacji) i code freeze 11:30 | O21, O22, O24, O28 | – | zablokowane | do wzięcia | | |
+| O20 | P0 | Nagranie wideo scenki (plan awaryjny i link w prezentacji dla preeliminacji) i code freeze 11:30 | O21, O22, O24, O28 | – | do wzięcia | | | |
 | O21 | P1 | Za dużo wymian: przy 3 telefonach licznik „Wymiany” doszedł do 2958 w ok. 20 min; sprawdzić pętlę digest → batch między telefonami i wymieniać tylko, gdy są nowe wpisy | O13 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift`, `GattSyncManager.swift` | do sprawdzenia | Zuzanna | 00:31 | 00:35 |
 | O22 | P1 | Porządek w Bliskich: ta sama osoba dodana drugi raz (QR albo token) nie robi duplikatu, wpisy z wygasłym tokenem ratownika znikają same | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift` | do sprawdzenia | Kamila | 00:31 | 00:33 |
 | O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | gotowe | Kamila | 02:26 | 02:28 |
