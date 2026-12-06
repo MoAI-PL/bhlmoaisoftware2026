@@ -72,6 +72,9 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O44 | P1 | Plan prezentacji: przez cały czas mówi Zuzanna (Kamila i Łukasz grają w pokazie i obsługują symulator), slajd 5 z kadrami z filmu 3D, dopóki nie ma zrzutów z testu | O43 | `docs/prezentacja.md` | gotowe | Zuzanna | 07:23 | 07:26 |
 | O45 | P2 | Symulator na telefonie: mniejsze kafelki z liczbami i wyższa mapa poniżej 520 px, żeby kafelki nie zasłaniały tramwaju i stadionu | O42 | `app/src/styles.css` | gotowe | Zuzanna | 07:27 | 07:27 |
 | O46 | P1 | Symulator bez stadionu: domyślny scenariusz „Skupiska ludzi w mieście” (losowe skupiska, przechodnie między nimi), obszar 700 m, żeby z bliska było widać połączenia | O42 | `app/src/sim/scenarios.ts`, `app/src/sim/engine.test.ts`, `app/src/App.tsx`, `app/src/components/**`, `README.md` | w trakcie | Zuzanna | 08:32 | |
+| O47 | P0 | Wgranie O40 na telefon Zuzanny i przygotowanie trzech telefonów do testów (instrukcja niżej) | O40 | – | w trakcie | Kamila | 08:36 | |
+| O48 | P0 | Test 1 i Test 2 na trzech telefonach według `docs/prezentacja.md`, nagrania ekranu do filmiku i zrzuty 01–08 | O47 | – | zablokowane | Kamila | | |
+| O49 | P0 | Zrzuty 01–08 w `docs/screenshots`, statusy O14–O40 po testach, zrzuty i nagrania przekazane Zuzannie do slajdu 5 i filmiku | O48 | `docs/screenshots/**`, `TASKS.md` | zablokowane | Kamila | | |
 
 ## Kiedy zadanie jest gotowe
 
@@ -123,3 +126,34 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O44 | tabela „Kto mówi” i opisy slajdów zgadzają się z notatkami w PPTX; jasne, co zrobić ze zrzutami po teście |
 | O45 | na ekranie 375 px kafelki zajmują najwyżej jedną trzecią wysokości mapy, a tramwaj i stadion są widoczne; desktop bez zmian |
 | O46 | po otwarciu strony rusza scenariusz ze skupiskami, nie ma stadionu ani tramwaju; ślad dociera do rodziny w najwyżej 10 skokach; testy przechodzą |
+| O47 | na trzech telefonach ta sama wersja apki, tryb demo włączony, u Zuzanny Kamila w Bliskich |
+| O48 | są zrzuty 01–08 i nagrania ujęć 1–7; zapisane, przy ilu metrach ekran „Szukaj w pobliżu” jest żółty i czerwony |
+| O49 | zrzuty w repo, statusy zadań „do sprawdzenia” zgodne z wynikiem testów, Zuzanna ma `screen-1`–`screen-3` i nagrania |
+
+## Plan dnia (niedziela)
+
+Mail z prezentacją wysyłamy **11:15–11:30**, bo regulamin daje czas tylko do 11:45. Code freeze 11:30. Zuzanna mówi całe 5 minut, więc ma pierwszeństwo na próbę.
+
+| Godzina | Zuzanna | Kamila | Łukasz |
+|---|---|---|---|
+| 8:40–8:55 | O46 symulator | O47 telefon Zuzanny | ustawia swój telefon |
+| 8:55–9:30 | Test 1 (filmuje ujęcie 6a), Test 2 (rodzina, nagrywa ekran) | prowadzi testy, gra osobę szukaną | rodzina w Teście 1, przechodzień w Teście 2 |
+| 9:30–10:15 | slajd 5 ze zrzutami, montaż filmiku, PDF | O49 i sekcja ze screenami w README (O41) | udostępnianie ekranu w sali, odległości kolorów, odpowiedzi dla jury |
+| 10:15–11:00 | próba ze stoperem 2–3 razy | próba pokazu | próba pokazu i symulatora |
+| 11:00–11:15 | filmik i film 3D na dysk z linkiem, PDF ostatecznie | ostatni commit, przegląd repo | PDF, linki i kod QR na innym urządzeniu |
+| 11:15–11:30 | 💻 wysyła mail | sprawdza, czy mail doszedł | sprawdza, czy mail doszedł |
+
+Jeśli coś nie działa przez 5 minut, nagrywamy to, co działa, i idziemy dalej. Nowy film 3D tylko wtedy, gdy zostanie czas po próbie.
+
+### O47 krok po kroku
+
+Telefony Kamili i Łukasza mają już O40 (wgrane w nocy). Telefon Zuzanny ma starą wersję O36, bez ekranu „ostatni zapis lokalizacji” (O38) i strzałki z kompasem (O40), a w Teście 2 to właśnie Zuzanna jest rodziną i sprawdza te ekrany. Dlatego podłączamy tylko jej telefon. Wszystkie trzy telefony muszą mieć tę samą wersję, żeby wynik testu był pewny.
+
+1. Telefon Zuzanny kablem do laptopa Kamili, odblokowany. Na telefonie „Zaufaj” i kod telefonu.
+2. Sideloadly: w polu „iDevice” telefon Zuzanny (jeśli go nie ma, odświeżanie obok).
+3. Ikona IPA: `Pulpit\Odnalezieni-ipa\o40\Odnalezieni-unsigned.ipa`.
+4. Apple ID ten sam co przy pozostałych telefonach, Start. Hasło wpisuje człowiek.
+5. W logu „Done”. Jeśli apka się nie otwiera: Ustawienia → Ogólne → VPN i zarządzanie urządzeniem → zaufaj profilowi.
+6. W apce Zuzanny: Tryb demo włączony, w Bliskich zeskanowany kod QR Kamili.
+7. Na wszystkich trzech telefonach: Tryb demo włączony, Tryb niskiego zużycia i „Nie przeszkadzać” wyłączone, apka otwarta.
+8. Kamila: tryb samolotowy, potem z powrotem włączony Bluetooth. Zuzanna na czas Testu 1: tryb samolotowy i wyłączony Bluetooth, żeby jej telefon nie złapał statusu przed Testem 2 (inaczej nie będzie „1 skoku”).
