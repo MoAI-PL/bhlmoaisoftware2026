@@ -51,7 +51,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | gotowe | Kamila | 02:26 | 02:28 |
 | O24 | P1 | Ekran powitalny przy pierwszym uruchomieniu: imię, które zobaczą bliscy, i „jak to działa” w 3 krokach | O13 | `ios/Odnalezieni/Views/OnboardingView.swift`, jedna linia w `ios/Odnalezieni/ContentView.swift` (zgoda Kamili jest) | do sprawdzenia | Łukasz | 00:36 | 00:37 |
 | O25 | P1 | Symulator: start od razu ze 150 osobami, duże liczby czytelne z daleka, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | gotowe | Zuzanna | 00:43 | 00:48 |
-| O26 | P0 | Slajdy graficznie na podstawie `docs/prezentacja.md`, z filmikiem i screenami z testów | O19, O20 | poza repo | zablokowane | do wzięcia | | |
+| O26 | P0 | Slajdy graficznie na podstawie `docs/prezentacja.md`, z filmikiem i screenami z testów | O19, O20 | poza repo | w trakcie | Zuzanna | 05:35 | |
 | O27 | P0 | Próba generalna i mail z prezentacją do 11:45 (później, po pracy w apce) | O20, O26 | – | zablokowane | | | |
 | O28 | P1 | Bliscy: przy osobie odległość i kierunek od Ciebie (np. „ok. 120 m na północny wschód”), liczone z GPS bez internetu | O13 | `ios/Odnalezieni/Views/FollowedView.swift` | do sprawdzenia | Łukasz | 00:32 | 00:34 |
 | O29 | P1 | Mapa: przycisk „pokaż mnie i bliskich” (wyśrodkowanie), w trybie demo anonimowe ślady domyślnie ukryte, żeby czerwona pinezka była od razu widoczna | O13 | `ios/Odnalezieni/Views/SightingMapView.swift` | do sprawdzenia | Kamila | 02:08 | 02:11 |
