@@ -1,16 +1,73 @@
 # Odnalezieni
 
-**Siatka telefonów, która odnajduje ludzi bez internetu.**
+**Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Bez internetu i bez masztów.**
 
-Projekt drużyny Moai Software (Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny) na 12. BEST Hacking League, kategoria Software, zadanie „Cyfrowa Tarcza”.
+[![Symulator: tramwaj przez Most Poniatowskiego łączy Stadion Narodowy z resztą siatki, ślad dociera do rodziny](docs/screenshots/symulator-miasto.jpg)](https://moai-pl.github.io/bhlmoaisoftware2026/)
 
-**Symulator siatki (działa w przeglądarce):** https://moai-pl.github.io/bhlmoaisoftware2026/
+**[▶ Otwórz symulator w przeglądarce](https://moai-pl.github.io/bhlmoaisoftware2026/)** · [Jak to działa](#jak-to-działa-w-trzech-krokach) · [Uruchom u siebie](#instalacja-i-uruchomienie)
 
-## Problem
+---
 
-W blackoucie, powodzi albo przy ewakuacji sieć komórkowa i internet padają albo są przeciążone. Rodziny się rozdzielają, gubią się dzieci i osoby starsze, a bliscy godzinami nie wiedzą, gdzie kto jest. Apple Find My i Google Find My Device szukają rzeczy, a nie ludzi, i wysyłają raporty przez internet na serwery jednej firmy.
+## Dwunasta cztery
 
-## Rozwiązanie
+Telefony wyją Alertem RCB, na ulicach słychać syreny. Dwie minuty później sieć jest przeciążona i każde połączenie kończy się komunikatem „Brak usługi”.
+
+Twoje dziecko jest w schronie przy szkole. Ty jesteś w innym, na drugim końcu miasta. Dzwonisz, piszesz, odświeżasz. Nic.
+
+Tak wygląda pierwsza godzina kryzysu: bliscy są kilka kilometrów od siebie, ale nie mogą się odnaleźć, bo wszystkie znane nam aplikacje potrzebują internetu. **Odnalezieni działają wtedy, gdy internetu nie ma.**
+
+## To się już dzieje
+
+- **34 godziny bez telefonu i internetu** w Strefie Gazy w październiku 2023 roku. Rodziny przez kilka dni nie wiedziały, czy ich bliscy żyją (NPR, 31.10.2023).
+- **Alert RCB w trzech województwach** (lubelskim, podkarpackim i podlaskim) 10 września 2025 roku, gdy nad wschodem Polski były drony (Polsat News, 10.09.2025). We wrześniu 2026 roku syreny wyły w Lublinie (Euronews, 17.09.2026).
+- **Cztery osoby, cztery miejsca.** W zwykły dzień dzieci są w szkole, rodzice w pracy, dziadkowie w domu. W alarmie każdy trafia do innego schronu.
+
+Apple Find My i Google Find My Device szukają rzeczy, a nie ludzi, i potrzebują internetu. Komunikatory bez sieci (np. Bridgefy) przesyłają wiadomości, ale nie powiedzą, gdzie jest Twoje dziecko.
+
+## Jak to działa w trzech krokach
+
+1. 📡 **Twój telefon nadaje sygnał.** Przez Bluetooth, także w trybie samolotowym. Sygnał zmienia się co 15 minut, więc obcy nie wiedzą, czyj jest.
+2. 🤝 **Obcy pomagają, nie wiedząc komu.** Telefon przechodnia zapisuje „widziałem ten sygnał tu i teraz” i podaje dalej kolejnym telefonom: w schronie, na ulicy, w tramwaju.
+3. 👪 **Rodzina dostaje ślad.** Tylko Twoi bliscy, którzy wcześniej zeskanowali Twój kod QR, rozpoznają go: „Widziano 3 min temu, ok. 400 m na północ”.
+
+**Przykład z symulatora:** szukana osoba czeka na przystanku przy Muzeum Narodowym, a jej rodzina jest na meczu na Stadionie Narodowym, po drugiej stronie Wisły. Dopóki nikt nie przejedzie przez rzekę, to dwa osobne światy. Wystarczy jeden pasażer tramwaju na Moście Poniatowskiego: w chwili, gdy dojeżdża pod stadion, 360 osób dołącza do siatki, a ślad po kilku sekundach jest u rodziny.
+
+## Co potrafi aplikacja
+
+| | |
+|---|---|
+| ✅ **Daj znać bliskim** | Jedno dotknięcie: „Wszystko w porządku”, „Potrzebuję pomocy” albo „Potrzebna pomoc medyczna”. Status idzie tą samą siatką. |
+| 🧭 **Szukaj w pobliżu** | Na miejscu ekran prowadzi do osoby jak w grze w ciepło-zimno: kolor od niebieskiego do czerwonego, coraz częstsza wibracja. |
+| 📍 **Ostatni zapis lokalizacji** | Gdy sygnału już nie słychać, strzałka i odległość do miejsca, w którym ostatnio widziano osobę. |
+| ✈️ **Bez sieci** | Działa w trybie samolotowym. Gdy ktoś po drodze złapie internet, ślad może dodatkowo pojechać skrzynką online. |
+
+Gdy żadnego śladu nie ma, aplikacja pisze uczciwie: „Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)”.
+
+## Prywatność w prostych słowach
+
+- **Obcy nie wiedzą, komu pomagają.** Widzą tylko losowe znaki, które zmieniają się co 15 minut. Imię i twarz zna wyłącznie rodzina.
+- **Nie ma centralnej bazy.** Ślady są tylko na telefonach i znikają po 48 godzinach.
+- **Ratownik dostaje tyle, ile trzeba.** Rodzina może przekazać policji albo PCK dostęp do śladów tylko z wybranych 6 godzin.
+
+## Na co dzień, zanim przyjdzie kryzys
+
+Aplikacja, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni przydają się też tam, gdzie sieć pada z przeciążenia na co dzień: na koncertach, juwenaliach, festiwalach, maratonach, stadionach i w górach bez zasięgu. Kiedy przyjdzie alarm, aplikacja już jest na telefonach.
+
+## Sprawdź w minutę
+
+1. Otwórz [symulator](https://moai-pl.github.io/bhlmoaisoftware2026/). Scenariusz „Miasto w czasie alarmu” rusza sam.
+2. Patrz na tramwaj na Moście Poniatowskiego. Po ok. 25 sekundach dojeżdża pod stadion, licznik „połączeni w jednej siatce” skacze, a na dole pojawia się „Ślad dotarł do rodziny”.
+3. Przyciskami po prawej przełączysz inne scenariusze, a suwakami zmienisz liczbę ludzi, zasięg Bluetooth i tempo.
+
+## Kto to zrobił
+
+Drużyna **Moai Software**: Kamila Bąk, Zuzanna Marciniak i Łukasz Konieczny. Projekt na 12. BEST Hacking League, kategoria Software, zadanie „Cyfrowa Tarcza”.
+
+---
+
+Dalej szczegóły dla osób technicznych: protokół, architektura, instalacja i ograniczenia prototypu.
+
+## Jak działa protokół
 
 Każdy telefon z aplikacją nadaje po Bluetooth zahaszowany identyfikator, który zmienia się co 15 minut. Telefony w pobliżu zapisują wpis „widziałem” z pozycją GPS i podają go dalej, aż ślad dotrze do rodziny.
 
