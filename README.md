@@ -99,7 +99,7 @@ npm test
 npm run start -w server
 ```
 
-Konfiguracja wdrożenia na Render jest w `render.yaml`. Na darmowym planie baza znika po uśpieniu serwera.
+Działająca skrzynka: https://odnalezieni-skrzynka.onrender.com (adres główny zwraca stan i liczbę śladów). Konfiguracja wdrożenia na Render jest w `render.yaml`, każdy push na `main` wdraża się sam. Na darmowym planie baza znika po uśpieniu serwera.
 
 ### Aplikacja iOS bez Maca
 
@@ -114,7 +114,7 @@ Podpis z darmowego Apple ID jest ważny 7 dni.
 ### Pokaz na kilku telefonach
 
 1. Na każdym telefonie otwórz apkę i zezwól na Bluetooth, lokalizację i sieć lokalną.
-2. W zakładce Status włącz **Tryb demo (30 s)**: identyfikator zmienia się co 30 s, a przy złapaniu sygnału pojawia się duży komunikat i wibracja.
+2. W zakładce Status włącz **Tryb demo (30 s)** na wszystkich telefonach: identyfikator zmienia się co 30 s, a przy złapaniu sygnału pojawia się duży komunikat i wibracja. Rodzina z wyłączonym trybem demo nie rozpozna osoby, która nadaje w trybie demo.
 3. Sparuj rodzinę: na telefonie osoby szukanej pokaż kod QR, a na telefonie rodziny w zakładce Bliscy zeskanuj go.
 4. Włącz tryb samolotowy z włączonym Bluetooth i Wi-Fi. Gdy telefony są blisko siebie, ślad przechodzi od osoby szukanej przez przechodnia do rodziny i pojawia się na mapie.
 5. Zakładka Diagnostyka pokazuje na żywo nadawane i odebrane identyfikatory, połączenia i wymiany.
@@ -124,6 +124,8 @@ Podpis z darmowego Apple ID jest ważny 7 dni.
 - Apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - Jedna wymiana przenosi najwyżej 200 najnowszych brakujących wpisów, żeby zmieściła się w kilka sekund przez sam Bluetooth i oszczędzała baterię. W dużym tłumie starszy ślad (np. sprzed 2 h) może przez to dotrzeć później albo wcale. Do wdrożenia: priorytet dla rzadkich i świeżych śladów.
 - Odległość z siły sygnału to zawsze przybliżenie, a pozycja to GPS telefonu, który zapisał ślad. W budynku GPS bywa niedokładny o setki metrów, apka to pokazuje.
+- Pozycja we wpisie nie jest szyfrowana. Przechodzień widzi współrzędne miejsca, ale nie wie, czyj to ślad. Do wdrożenia: szyfrowanie pozycji kluczem publicznym rodziny (Curve25519).
+- Status bliskiej osoby pokazuje się jako komunikat z wibracją w otwartej apce, w trybie demo. Do wdrożenia: powiadomienia systemowe, także gdy apka jest w tle.
 - Wpisy nie są podpisane. Identyfikatora nie da się podrobić bez sekretu, ale ktoś mógłby powtórzyć cudzy hash z fałszywą pozycją. Do wdrożenia: podpis telefonu, który zapisał ślad.
 - Mapa w trybie samolotowym pokazuje tylko podkład, który telefon wcześniej zapamiętał. Strzałka i odległość w „Szukaj w pobliżu” działają bez mapy.
 - Podpis z darmowego Apple ID jest ważny 7 dni.
@@ -134,4 +136,4 @@ Tablica zadań: [`TASKS.md`](TASKS.md).
 
 ## Licencja
 
-MIT
+MIT, pełny tekst w pliku [`LICENSE`](LICENSE).
