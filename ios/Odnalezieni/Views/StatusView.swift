@@ -140,8 +140,10 @@ struct StatusView: View {
 
     private var countersRow: some View {
         HStack(spacing: 12) {
-            counter("\(phonesNearby)", "telefonów obok", systemImage: "iphone.radiowaves.left.and.right")
-            counter("\(coordinator.store.count)", "wpisów w bazie", systemImage: "tray.full.fill")
+            counter("\(phonesNearby)", Plural.word(phonesNearby, "telefon", "telefony", "telefonów") + " obok",
+                    systemImage: "iphone.radiowaves.left.and.right")
+            counter("\(coordinator.store.count)", Plural.word(coordinator.store.count, "wpis", "wpisy", "wpisów") + " w bazie",
+                    systemImage: "tray.full.fill")
         }
     }
 
@@ -234,6 +236,20 @@ struct StatusView: View {
             return "Ostatnia wymiana ze skrzynką: \(last.formatted(date: .omitted, time: .shortened)). Siatka działa też bez internetu."
         }
         return "Gdy złapiesz internet, ślady same trafią do skrzynki online. Siatka działa też bez internetu."
+    }
+}
+
+// MARK: - Odmiana
+
+enum Plural {
+    // 1 telefon, 2–4 telefony (ale 12–14 telefonów), 0 i 5+ telefonów
+    static func word(_ count: Int, _ one: String, _ few: String, _ many: String) -> String {
+        let n = abs(count)
+        if n == 1 { return one }
+        let last = n % 10
+        let lastTwo = n % 100
+        if (2...4).contains(last) && !(12...14).contains(lastTwo) { return few }
+        return many
     }
 }
 

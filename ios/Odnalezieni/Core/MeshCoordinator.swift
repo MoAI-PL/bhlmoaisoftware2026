@@ -23,6 +23,8 @@ final class MeshCoordinator: ObservableObject {
     }
 
     static let logLimit = 100
+    // dłuższe tło niż tyle sekund traktujemy jak zerwane połączenia
+    static let shortBackgroundSeconds: TimeInterval = 5
 
     @Published private(set) var profile: MeProfile
     @Published private(set) var followed: [FollowedPerson]
@@ -115,18 +117,26 @@ final class MeshCoordinator: ObservableObject {
 
     func resumeAfterBackground() {
         guard started else { return }
-        let seconds = backgroundSince.map { Int(Date().timeIntervalSince($0)) } ?? 0
+        let seconds = backgroundSince.map { Date().timeIntervalSince($0) } ?? 0
         backgroundSince = nil
-        addLog(.info, "Powrót do apki po \(seconds) s: wznawiam Bluetooth, Multipeer i GPS")
 
-        location.resume()
-        // Multipeer po tle zostaje z zerwaną sesją i wyłączonym wyszukiwaniem, więc startujemy od nowa
-        mesh.stop()
-        mesh.start()
         // applyDemoMode odświeża beacon: nadawanie wraca, jeśli iOS je zatrzymał.
         // Skanowanie CoreBluetooth wznawia się samo po powrocie na pierwszy plan.
         applyDemoMode()
         rebuildMatchIndex(force: true)
+
+        // Krótkie wyjście (Centrum sterowania, zrzut ekranu) nie zrywa połączeń, więc ich nie ruszamy
+        let shortBreak = seconds <= Self.shortBackgroundSeconds
+        if shortBreak && !mesh.connectedPeers.isEmpty {
+            addLog(.info, "Powrót do apki po \(Int(seconds)) s, połączenia zostają")
+            return
+        }
+
+        addLog(.info, "Powrót do apki po \(Int(seconds)) s: wznawiam Bluetooth, Multipeer i GPS")
+        location.resume()
+        // Multipeer po tle zostaje z zerwaną sesją i wyłączonym wyszukiwaniem, więc startujemy od nowa
+        mesh.stop()
+        mesh.start()
         if online.isOnline { syncOnline() }
     }
 
