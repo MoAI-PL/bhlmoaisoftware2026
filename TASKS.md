@@ -71,6 +71,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O43 | P1 | README przyjazny dla każdego: wstęp z historią, „jak to działa” w trzech krokach prostym językiem, zrzut symulatora na górze; część techniczna bez zmian w treści, niżej | O42 | `README.md`, nowy `docs/screenshots/symulator-miasto.jpg` | gotowe | Zuzanna | 07:19 | 07:21 |
 | O44 | P1 | Plan prezentacji: przez cały czas mówi Zuzanna (Kamila i Łukasz grają w pokazie i obsługują symulator), slajd 5 z kadrami z filmu 3D, dopóki nie ma zrzutów z testu | O43 | `docs/prezentacja.md` | gotowe | Zuzanna | 07:23 | 07:26 |
 | O45 | P2 | Symulator na telefonie: mniejsze kafelki z liczbami i wyższa mapa poniżej 520 px, żeby kafelki nie zasłaniały tramwaju i stadionu | O42 | `app/src/styles.css` | gotowe | Zuzanna | 07:27 | 07:27 |
+| O46 | P1 | Symulator bez stadionu: domyślny scenariusz „Skupiska ludzi w mieście” (losowe skupiska, przechodnie między nimi), obszar 700 m, żeby z bliska było widać połączenia | O42 | `app/src/sim/scenarios.ts`, `app/src/sim/engine.test.ts`, `app/src/App.tsx`, `app/src/components/**`, `README.md` | w trakcie | Zuzanna | 08:32 | |
 
 ## Kiedy zadanie jest gotowe
 
@@ -121,3 +122,4 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O43 | osoba nietechniczna po pierwszym ekranie README wie, jaki problem rozwiązujemy i jak; linki do symulatora działają, część techniczna jest kompletna |
 | O44 | tabela „Kto mówi” i opisy slajdów zgadzają się z notatkami w PPTX; jasne, co zrobić ze zrzutami po teście |
 | O45 | na ekranie 375 px kafelki zajmują najwyżej jedną trzecią wysokości mapy, a tramwaj i stadion są widoczne; desktop bez zmian |
+| O46 | po otwarciu strony rusza scenariusz ze skupiskami, nie ma stadionu ani tramwaju; ślad dociera do rodziny w najwyżej 10 skokach; testy przechodzą |
