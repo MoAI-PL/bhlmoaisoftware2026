@@ -1,21 +1,21 @@
 # Prezentacja: Odnalezieni
 
-Maksymalnie 5 minut, 10 slajdów, ciemne tło, duży tekst. Mówimy we troje. Kolejność: najpierw historia i problem, potem proste rozwiązanie, pokaz, a dopiero na końcu szczegóły techniczne i wdrożenie.
+Maksymalnie 5 minut, 10 slajdów, ciemne tło, duży tekst. Mówi Zuzanna przez całe 5 minut. Kamila i Łukasz grają w pokazie na żywo i obsługują symulator. Kolejność: najpierw historia i problem, potem proste rozwiązanie, pokaz, a dopiero na końcu szczegóły techniczne i wdrożenie.
 
 | Czas | Slajd | Kto mówi |
 |---|---|---|
-| 0:00–0:15 | 1. Otwarcie: jeden alarm | Kamila |
-| 0:15–0:50 | 2. Problem: gdy sieć pada | Kamila |
+| 0:00–0:15 | 1. Otwarcie: jeden alarm | Zuzanna |
+| 0:15–0:50 | 2. Problem: gdy sieć pada | Zuzanna |
 | 0:50–1:15 | 3. Rozwiązanie w jednym zdaniu | Zuzanna |
 | 1:15–1:40 | 4. Ten sam alarm z Odnalezionymi | Zuzanna |
 | 1:40–3:20 | 5. Pokaz na żywo (filmik jako plan awaryjny) | Zuzanna prowadzi, Kamila i Łukasz grają |
 | 3:20–3:40 | 6. Prywatność: haszowanie | Zuzanna |
-| 3:40–4:00 | 7. Drabina łączności | Łukasz |
-| 4:00–4:25 | 8. Skala: symulator i film 3D | Łukasz |
-| 4:25–4:40 | 9. Czym się różnimy | Kamila |
-| 4:40–5:00 | 10. Na co dzień i wdrożenie | Kamila |
+| 3:40–4:00 | 7. Drabina łączności | Zuzanna (Łukasz klika w symulatorze) |
+| 4:00–4:25 | 8. Skala: symulator i film 3D | Zuzanna (Łukasz przełącza na symulator) |
+| 4:25–4:40 | 9. Czym się różnimy | Zuzanna |
+| 4:40–5:00 | 10. Na co dzień i wdrożenie | Zuzanna |
 
-Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego slajd 5 ma link do filmiku, a slajdy mają screeny z prawdziwych telefonów, żeby jury bez nas zobaczyło, że to działa. Tekst do mówienia jest też w notatkach prelegenta w pliku PPTX.
+Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego film 3D idzie w mailu jako osobny plik, a slajd 5 pokazuje kadry z tego filmu. Gdy po teście będą zrzuty z prawdziwych telefonów, wystarczy zapisać je w folderze prezentacji jako screen-1.png, screen-2.png i screen-3.png i przebudować slajdy: skrypt sam podmieni kadry na zrzuty. Tekst do mówienia jest też w notatkach prelegenta w pliku PPTX.
 
 To samo hasło otwiera i zamyka prezentację: „Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny”. Przykład z tramwajem pojawia się dwa razy: przy rozwiązaniu (slajd 3) i przy skali (slajd 8).
 
@@ -83,7 +83,7 @@ Pod spodem schemat z trzema telefonami: Twoje dziecko (nadaje sygnał) → obcy 
 
 ### 5. Pokaz na żywo
 
-**Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, 3 screeny (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście) i link do filmiku. W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
+**Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, trzy kadry z filmu 3D (sygnał z kieszeni, obcy łapią ślad, cały stadion w siatce) i karta z filmem 3D. Po teście kadry zamieniamy na zrzuty z telefonów (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście). W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
 
 Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 
