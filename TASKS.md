@@ -48,7 +48,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O20 | P0 | Nagranie wideo scenki (plan awaryjny) i code freeze 11:30 (później, po pracy w apce) | O21, O22, O24, O28 | – | zablokowane | | | |
 | O21 | P1 | Za dużo wymian: przy 3 telefonach licznik „Wymiany” doszedł do 2958 w ok. 20 min; sprawdzić pętlę digest → batch między telefonami i wymieniać tylko, gdy są nowe wpisy | O13 | `ios/Odnalezieni/Mesh/MeshSyncManager.swift`, `GattSyncManager.swift` | do sprawdzenia | Zuzanna | 00:31 | 00:35 |
 | O22 | P1 | Porządek w Bliskich: ta sama osoba dodana drugi raz (QR albo token) nie robi duplikatu, wpisy z wygasłym tokenem ratownika znikają same | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift` | do sprawdzenia | Kamila | 00:31 | 00:33 |
-| O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | do wzięcia | Kamila | | |
+| O23 | P2 | Ikona apki (ciemne tło, pomarańczowy znak siatki) | O13 | `ios/project.yml`, `ios/Odnalezieni/Resources/Assets.xcassets/**` | w trakcie | Kamila | 02:26 | |
 | O24 | P1 | Ekran powitalny przy pierwszym uruchomieniu: imię, które zobaczą bliscy, i „jak to działa” w 3 krokach | O13 | `ios/Odnalezieni/Views/OnboardingView.swift`, jedna linia w `ios/Odnalezieni/ContentView.swift` (zgoda Kamili jest) | do sprawdzenia | Łukasz | 00:36 | 00:37 |
 | O25 | P1 | Symulator: start od razu ze 150 osobami, duże liczby czytelne z daleka, wyraźny komunikat „ślad dotarł do rodziny po X min” | O12 | `app/src/**` | gotowe | Zuzanna | 00:43 | 00:48 |
 | O26 | P0 | Slajdy graficznie na podstawie `docs/prezentacja.md` (później, po pracy w apce) | O19, O20 | poza repo | zablokowane | | | |
