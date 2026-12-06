@@ -35,7 +35,7 @@ Rodzina zna sekret, więc liczy `beaconId` dla wszystkich okien od `now − 48 h
 
 Zbiór trzymamy w pamięci i przeliczamy co okno. Z pasujących wpisów pokazujemy najświeższy, a przy równym czasie ten z mniejszą liczbą skoków (`latestSighting` w `shared/src/match.ts`).
 
-Tekst statusu: `Widziana 12 min temu, ok. 15 m (1 skok)`. Gdy nic nie pasuje: `Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)`. Nigdy nie piszemy „zaginęła”.
+Tekst statusu (forma neutralna): `Widziano 12 min temu, ok. 15 m (1 skok)`. Gdy nic nie pasuje: `Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)`. Nigdy nie piszemy „zaginęła”.
 
 Ustalenia:
 
@@ -120,7 +120,11 @@ Połączenie GATT (`ios/Odnalezieni/Mesh/GattSyncManager.swift`):
 
 - serwis `6F646E31-0000-4000-8000-000000000001`, charakterystyka `…0002` do zapisu (centrala → serwer), `…0003` z powiadomieniami (serwer → centrala); serwisu nie reklamujemy, telefony znajdują się po beaconie `0DA1…`;
 - łączy się telefon o mniejszym `beaconIdHex`, żeby dwa telefony nie łączyły się naraz;
-- ponowna próba z tym samym telefonem po 120 s, w trybie demo po 10 s; połączenie zamykamy po wymianie albo po 15 s.
+- przerwa przed kolejnym połączeniem z tym samym telefonem liczy się od końca poprzedniego:
+  - gdy w wymianie przeszedł choć jeden wpis: 120 s, w trybie demo 10 s;
+  - gdy wymiana była pusta: 5 min, w trybie demo 30 s;
+  - po błędzie albo końcu czasu: 120 s, w trybie demo 10 s, a przy kolejnych błędach z rzędu przerwa rośnie dwukrotnie, najwyżej do 10 min, w trybie demo do 60 s;
+- połączenie zamykamy po wymianie albo po 15 s.
 
 ## 6. Kody QR
 

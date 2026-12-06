@@ -94,8 +94,8 @@ test('odległość z RSSI i etykiety', () => {
 test('status bliskiego', async () => {
   assert.equal(statusText(null, NOW), NO_SIGNAL_TEXT);
   const s = await base({ seenAt: NOW - 12 * 60 - 5, rssi: -90, hops: 1 });
-  assert.equal(statusText(s, NOW), 'Widziana 12 min temu, ok. 15 m (1 skok)');
-  assert.equal(statusText({ ...s, seenAt: NOW - 10, rssi: -55, hops: 0 }, NOW), 'Widziana przed chwilą, < 2 m (bezpośrednio)');
+  assert.equal(statusText(s, NOW), 'Widziano 12 min temu, ok. 15 m (1 skok)');
+  assert.equal(statusText({ ...s, seenAt: NOW - 10, rssi: -55, hops: 0 }, NOW), 'Widziano przed chwilą, < 2 m (bezpośrednio)');
   assert.deepEqual([2, 4, 5, 12, 22].map(hopsLabel), ['2 skoki', '4 skoki', '5 skoków', '12 skoków', '22 skoki']);
 });
 

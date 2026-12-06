@@ -58,10 +58,10 @@ export function agoLabel(seconds: number): string {
   return `${hours} h ${minutes % 60} min temu`;
 }
 
-// np. „Widziana 12 min temu, ok. 15 m (1 skok)”
+// np. „Widziano 12 min temu, ok. 15 m (1 skok)”, forma neutralna, bo bliskim może być każdy
 export function statusText(sighting: Sighting | null, nowSeconds: number): string {
   if (!sighting) return NO_SIGNAL_TEXT;
   const ago = agoLabel(Math.max(0, nowSeconds - sighting.seenAt));
   const distance = distanceLabel(distanceFromRssi(sighting.rssi));
-  return `Widziana ${ago}, ${distance} (${hopsLabel(sighting.hops)})`;
+  return `Widziano ${ago}, ${distance} (${hopsLabel(sighting.hops)})`;
 }
