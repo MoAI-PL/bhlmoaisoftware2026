@@ -4,14 +4,14 @@ Maksymalnie 5 minut, 8 slajdów, ciemne tło, duży tekst. Mówimy we troje, ka�
 
 | Czas | Slajd | Kto mówi |
 |---|---|---|
-| 0:00–0:40 | 1. Problem | Kamila |
-| 0:40–1:10 | 2. Rozwiązanie w jednym zdaniu | Kamila |
-| 1:10–1:40 | 3. Jak to działa: A → B → C | Zuzanna |
+| 0:00–0:30 | 1. Problem | Kamila |
+| 0:30–1:00 | 2. Rozwiązanie w jednym zdaniu | Kamila |
+| 1:00–1:40 | 3. Jak to działa: A → B → C | Zuzanna |
 | 1:40–3:20 | 4. Pokaz na żywo (filmik jako plan awaryjny) | Zuzanna prowadzi, Kamila i Łukasz grają |
 | 3:20–3:45 | 5. Prywatność: haszowanie | Zuzanna |
 | 3:45–4:10 | 6. Drabina łączności | Łukasz |
-| 4:10–4:40 | 7. Skala: symulator | Łukasz |
-| 4:40–5:00 | 8. Na co dzień i wdrożenie | Kamila |
+| 4:10–4:35 | 7. Skala: symulator | Łukasz |
+| 4:35–5:00 | 8. Na co dzień i wdrożenie | Kamila |
 
 Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego slajd 4 ma link do filmiku, a slajdy mają screeny z prawdziwych telefonów, żeby jury bez nas zobaczyło, że to działa.
 
@@ -46,6 +46,8 @@ nadaje zmienny hash        zapisuje „widziałem” + GPS          zna sekret A
 - A może jednym dotknięciem dać znać: „Wszystko w porządku”, „Potrzebuję pomocy” albo „Potrzebna pomoc medyczna”. Ta wiadomość idzie tą samą drogą.
 - C idzie do A: „Szukaj w pobliżu” prowadzi po sile sygnału (ciepło-zimno), a bez sygnału strzałką do ostatniego zapisu lokalizacji.
 
+**Mówimy:** „Kamila przed kryzysem daje rodzinie kod QR. Jej telefon nadaje hash, który zmienia się co kwadrans. Przechodzień zapisuje, że go widział i gdzie, ale nie wie, kogo minął. Rodzina zna sekret, więc rozpoznaje ślad i wie, gdzie szukać. Tą samą drogą idzie jedno dotknięcie: «Potrzebuję pomocy».”
+
 ### 4. Pokaz na żywo
 
 **Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, 2–3 screeny (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście) i link do filmiku. W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
@@ -79,9 +81,9 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 
 **Na slajdzie:** zrzut symulatora i link https://moai-pl.github.io/bhlmoaisoftware2026/
 
-**Pokazujemy:** symulator ze 150 osobami, scenariusz „ewakuacja dworca”, przyspieszenie 20×. Czekamy na komunikat, po ilu minutach ślad dotarł do rodziny.
+**Pokazujemy:** symulator ze 150 osobami, scenariusz „ewakuacja dworca”, przyspieszenie 20×. Ślad dociera do rodziny po ok. 15 min symulacji, czyli po ok. 45 s na ekranie, a slajd ma 25 s. Dlatego Łukasz klika „Scenariusz: ewakuacja dworca” i przesuwa „Przyspieszenie” na 20× w osobnej karcie na początku slajdu 6 (3:45). Na slajdzie 7 przełącza kartę i komunikat „Ślad dotarł do rodziny po 15 min” już jest. Gdy coś nie zadziała, zostaje zrzut na slajdzie.
 
-**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje, że przy 150 osobach na Pradze ślad dociera do rodziny w kilka minut, bez jednego masztu.”
+**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje, że przy 150 osobach na Pradze ślad dociera do rodziny w kwadrans, bez jednego masztu.”
 
 ### 8. Wdrożenie
 
@@ -93,7 +95,7 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 - Kod, README i symulator: github.com/MoAI-PL/bhlmoaisoftware2026
 - Moai Software: Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny
 
-**Mówimy:** „Apka kryzysowa, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni są przydatni na co dzień: na juwenaliach czy koncercie, gdzie przy tysiącach ludzi sieć i tak nie działa, znajomi i rodzice dzieci odnajdują się tą samą siatką. Kiedy przyjdzie blackout, apka jest już na telefonach. Dziękujemy. Chętnie odpowiemy na pytania.”
+**Mówimy:** „Apka, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni działają na co dzień: na juwenaliach czy koncercie, gdzie sieć i tak pada, znajomi i dzieci odnajdują się tą samą siatką. Kiedy przyjdzie blackout, apka już jest na telefonach. Dziękujemy.”
 
 ## Pokaz na żywo (1:40–3:20)
 
@@ -118,6 +120,14 @@ Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu
 | 2:50 | Przy Kamili czerwony ekran „Tuż obok, rozejrzyj się”. | „Znalazł ją.” |
 | 2:55 | Na rzutniku 20 s filmiku: obcy przechodzień przenosi ślad, u rodziny „Prosi o pomoc… (1 skok)” i pinezka na mapie. | „A gdy rodzina jest daleko, ślad przenoszą obcy ludzie. Ich telefony nie wiedzą, kogo minęły. Jeden skok, jeden przechodzień.” |
 | 3:20 | Koniec pokazu, slajd 5. | |
+
+**Ekran telefonu Łukasza na rzutniku (sprawdzić rano):**
+- Najprościej: rozmowa na Discordzie. Na laptopie przy rzutniku Łukasz (albo Zuzanna) jest zalogowany w Discordzie na komputerze, na telefonie Łukasza apka Discord.
+- 📱 Telefon Łukasza: dołącza do kanału głosowego na prywatnym serwerze drużyny, wycisza mikrofon, stuka ikonę udostępniania ekranu i „Rozpocznij transmisję”. Potem wraca do apki Odnalezieni.
+- 💻 Laptop: ten sam kanał głosowy, klika podgląd ekranu Łukasza i włącza pełny ekran. Dźwięk laptopa wyciszony, żeby nie było sprzężenia.
+- Opóźnienie to zwykle 1–2 s, to wystarczy. Telefon musi mieć internet (Wi-Fi sali albo dane), telefon Kamili zostaje w trybie samolotowym.
+- Zapas: Microsoft Teams działa tak samo (spotkanie, na telefonie „Udostępnij ekran”). Jeśli ktoś ma przejściówkę z iPhone’a na HDMI, kabel do rzutnika jest najpewniejszy i nie potrzebuje internetu.
+- Gdy nic nie zadziała: puszczamy filmik.
 
 **Jeśli pokaz nie ruszy w ciągu 20 s:** nie czekamy. Zuzanna mówi „Mamy nagranie tego samego z prób” i puszczamy filmik od początku.
 
