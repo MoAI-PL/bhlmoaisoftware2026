@@ -14,6 +14,8 @@ struct FollowedView: View {
     @State private var shareFor: FollowedPerson?
     @State private var removeCandidate: FollowedPerson?
     @State private var searchFor: FollowedPerson?
+    // ten sam kompas co w „Szukaj w pobliżu”, żeby strzałki w obu miejscach zachowywały się tak samo
+    @StateObject private var compass = Compass()
     // co 10 s odświeża „N min temu”
     @State private var now = Clock.now
     private let tick = Timer.publish(every: 10, on: .main, in: .common).autoconnect()
@@ -42,9 +44,11 @@ struct FollowedView: View {
                             PersonRow(
                                 person: person,
                                 sighting: coordinator.latestSighting(for: person),
+                                locatedSighting: coordinator.latestLocatedSighting(for: person),
                                 statusSighting: coordinator.latestStatus(for: person),
                                 now: now,
                                 me: coordinator.location.currentFix,
+                                heading: compass.heading,
                                 locationDenied: Permissions.locationDenied(coordinator.location.authorization),
                                 onShare: { shareFor = person },
                                 onSearch: { searchFor = person },
@@ -57,6 +61,8 @@ struct FollowedView: View {
             .listStyle(.insetGrouped)
             .navigationTitle("Bliscy")
             .onReceive(tick) { _ in now = Clock.now }
+            .onAppear { compass.start() }
+            .onDisappear { compass.stop() }
             .sheet(item: $scan) { kind in
                 switch kind {
                 case .person:
@@ -167,9 +173,12 @@ struct FollowedView: View {
 private struct PersonRow: View {
     let person: FollowedPerson
     let sighting: Sighting?
+    // najnowszy ślad z GPS; najnowszy w ogóle bywa bez pozycji
+    let locatedSighting: Sighting?
     let statusSighting: Sighting?
     let now: Int
     let me: LocationFix
+    let heading: Double?
     let locationDenied: Bool
     let onShare: () -> Void
     let onSearch: () -> Void
@@ -220,8 +229,8 @@ private struct PersonRow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            if let s = sighting, s.hasLocation {
-                RelativePositionView(me: me, sighting: s, locationDenied: locationDenied)
+            if let s = locatedSighting {
+                RelativePositionView(me: me, sighting: s, heading: heading, locationDenied: locationDenied)
             }
 
             Button(action: onSearch) {
@@ -280,6 +289,8 @@ private struct PersonStatusBadge: View {
 private struct RelativePositionView: View {
     let me: LocationFix
     let sighting: Sighting
+    // kierunek telefonu z kompasu; bez niego strzałka pokazuje kierunek względem północy
+    let heading: Double?
     let locationDenied: Bool
 
     var body: some View {
@@ -302,14 +313,14 @@ private struct RelativePositionView: View {
                 if meters > uncertainty {
                     Image(systemName: "location.north.fill")
                         .font(.system(size: 26, weight: .bold))
-                        .rotationEffect(.degrees(bearing))
+                        .rotationEffect(.degrees(bearing - (heading ?? 0)))
                         .foregroundStyle(.orange)
                         .frame(width: 34, height: 34)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(Geo.distanceText(meters)) \(Geo.directionText(bearing))")
                             .font(.title3.weight(.semibold))
-                        Text("od Ciebie, strzałka względem północy, ±\(Int(uncertainty.rounded())) m")
+                        Text("od Ciebie, \(heading == nil ? "strzałka względem północy" : "strzałka według kompasu"), ±\(Int(uncertainty.rounded())) m")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }

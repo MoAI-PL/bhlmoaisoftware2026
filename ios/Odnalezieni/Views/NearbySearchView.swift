@@ -33,7 +33,7 @@ struct NearbySearchView: View {
                         noSignalBlock
                     }
                     Spacer()
-                    footer
+                    footer(live: signal != nil)
                 }
                 .padding(24)
                 .foregroundStyle(.white)
@@ -201,8 +201,10 @@ struct NearbySearchView: View {
         return "zapisał go telefon obok (\(Labels.hops(s.hops)))"
     }
 
-    private var footer: some View {
-        Text("Odległość to przybliżenie z siły sygnału. Idź powoli i patrz, czy liczba maleje.")
+    private func footer(live: Bool) -> some View {
+        Text(live
+             ? "Odległość to przybliżenie z siły sygnału. Idź powoli i patrz, czy liczba maleje."
+             : "Kierunek i odległość liczone z GPS do miejsca ostatniego zapisu, nie do samej osoby.")
             .font(.callout)
             .multilineTextAlignment(.center)
             .opacity(0.8)
