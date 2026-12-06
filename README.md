@@ -74,7 +74,7 @@ Wszystkie zrzuty z opisem: [docs/screenshots](docs/screenshots/README.md).
 
 ## Prezentacja i filmy
 
-W folderze [`prezentacja/`](prezentacja/README.md): **[film dla jury](prezentacja/odnalezieni-film-calosc.mp4)** (1:35, problem i trzy pokazy: symulacja siatki, ślad w tłumie, aplikacja na telefonach), prezentacja w [PDF](prezentacja/Odnalezieni.pdf) i PPTX, film 3D (20 s), nagranie testu na telefonach (1:54) i jego szybsza wersja (57 s).
+W folderze [`prezentacja/`](prezentacja/README.md): **[film dla jury](prezentacja/odnalezieni-film-calosc.mp4)** (1:35, problem i trzy pokazy: symulacja siatki, ślad w tłumie, aplikacja na telefonach), prezentacja w [PDF](prezentacja/Odnalezieni.pdf) i PPTX, nagranie testu na telefonach (1:54) i jego szybsza wersja (57 s).
 
 ## Prywatność w prostych słowach
 

@@ -1,6 +1,6 @@
 # Screeny z testów na telefonach
 
-Tu trafiają screeny z testów przed prezentacją (opis testów w `docs/prezentacja.md`). Pliki PNG albo JPG, nazwy jak niżej, bez zdjęć twarzy i bez numerów telefonów na pasku.
+Tu są screeny z testów na trzech iPhone’ach. Pliki PNG albo JPG, nazwy jak niżej, bez zdjęć twarzy i bez numerów telefonów na pasku.
 
 | Plik | Co widać | Test |
 |---|---|---|
