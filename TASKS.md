@@ -81,8 +81,8 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O53 | P0 | Prezentacja od nowa (zamiast obecnej, która wygląda sztucznie i jest niezrozumiała dla widowni): prosta historia pod jury, duże obrazy, mało tekstu, miejsca na zrzuty z testów | – | poza repo (`Odnalezieni.pptx`) | do sprawdzenia | Łukasz | 09:30 | 09:39 |
 | O54 | P0 | Prezentacja i filmy w repo, żeby cała drużyna pracowała na tej samej wersji: PPTX ze zrzutami na slajdzie 5 i poprawionym slajdem 7, PDF, film 3D, filmik z testów i jego szybka wersja na finał | O53 | nowy folder `prezentacja/` | gotowe | Kamila | 11:11 | 11:11 |
 | O55 | P0 | README zgodny ze stanem repo: opis symulatora po przejściu na ulice z OpenStreetMap, dane OSM w tabeli licencji, dokładniejszy opis testu, link do prezentacji i filmów | O54 | `README.md` | gotowe | Kamila | 11:23 | 11:23 |
-| O56 | P0 | Jeden film dla jury z trzema pokazami (problem, symulacja siatki, tłum, telefony) i slajd z porównaniem do aplikacji covidowej Google i Apple | O54 | `prezentacja/**` | w toku | Zuzanna | 11:33 | |
-| O57 | P0 | README dla jury: na początku problem i rozwiązanie, potem zrzuty, linki, stack i uruchomienie | O55 | `README.md` | w toku | Zuzanna | 11:33 | |
+| O56 | P0 | Jeden film dla jury z trzema pokazami (problem, symulacja siatki, tłum, telefony) i slajd z porównaniem do aplikacji covidowej Google i Apple | O54 | `prezentacja/**` | gotowe | Zuzanna | 11:33 | 11:45 |
+| O57 | P0 | README dla jury: na początku problem i rozwiązanie, potem zrzuty, linki, stack i uruchomienie | O55 | `README.md` | gotowe | Zuzanna | 11:33 | 11:45 |
 
 ## Kiedy zadanie jest gotowe
 

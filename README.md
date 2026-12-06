@@ -1,36 +1,50 @@
 # Odnalezieni
 
-**Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Bez internetu i bez masztów.**
+**Gdy w czasie ewakuacji padnie sieć, telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Bez internetu i bez masztów.**
 
 [![Symulator: skupiska ludzi połączone w siatki, przechodnie przenoszą ślad między nimi, aż dotrze do rodziny](docs/screenshots/symulator-skupiska.jpg)](https://moai-pl.github.io/bhlmoaisoftware2026/)
 
-**[▶ Otwórz symulator w przeglądarce](https://moai-pl.github.io/bhlmoaisoftware2026/)** · [Jak to działa](#jak-to-działa-w-trzech-krokach) · [Uruchom u siebie](#instalacja-i-uruchomienie)
+| 🎬 Film dla jury (1:35) | 🗺️ Symulator | 📊 Prezentacja | 📱 Test na telefonach |
+|---|---|---|---|
+| [problem i trzy pokazy w jednym filmie](prezentacja/odnalezieni-film-calosc.mp4) | [otwórz w przeglądarce](https://moai-pl.github.io/bhlmoaisoftware2026/) | [PDF](prezentacja/Odnalezieni.pdf) · [PPTX](prezentacja/Odnalezieni.pptx) | [zrzuty](#na-prawdziwych-telefonach) · [nagranie 1:54](prezentacja/odnalezieni-test-na-telefonach.mp4) |
+
+**Spis treści:** [Problem](#problem) · [Rozwiązanie](#rozwiązanie) · [Czym się wyróżniamy](#czym-się-wyróżniamy) · [Zrzuty](#na-prawdziwych-telefonach) · [Stack](#technologie-i-licencje) · [Uruchomienie](#instalacja-i-uruchomienie) · [Ograniczenia](#ograniczenia-prototypu)
 
 ---
 
-## Dwunasta cztery
+## Problem
 
-Telefony wyją Alertem RCB, na ulicach słychać syreny. Dwie minuty później sieć jest przeciążona i każde połączenie kończy się komunikatem „Brak usługi”.
+**12:04. Ewakuacja miasta.** Wyją syreny, telefony dostają Alert RCB. Dwie minuty później sieć jest przeciążona i każde połączenie kończy się komunikatem „Brak usługi”.
 
-Twoje dziecko jest w schronie przy szkole. Ty jesteś w innym, na drugim końcu miasta. Dzwonisz, piszesz, odświeżasz. Nic.
+Ania jest w szkole, mama w pracy, tata stoi w korku. Każde z nich dzwoni, pisze, odświeża. Nic. Rodzina jest kilka kilometrów od siebie, ale nikt nie wie, gdzie jest reszta, bo wszystkie znane nam aplikacje potrzebują internetu.
 
-Tak wygląda pierwsza godzina kryzysu: bliscy są kilka kilometrów od siebie, ale nie mogą się odnaleźć, bo wszystkie znane nam aplikacje potrzebują internetu. **Odnalezieni działają wtedy, gdy internetu nie ma.**
-
-## To się już dzieje
+To już się dzieje:
 
 - **34 godziny bez telefonu i internetu** w Strefie Gazy w październiku 2023 roku. Rodziny przez kilka dni nie wiedziały, czy ich bliscy żyją (NPR, 31.10.2023).
 - **Alert RCB w trzech województwach** (lubelskim, podkarpackim i podlaskim) 10 września 2025 roku, gdy nad wschodem Polski były drony (Polsat News, 10.09.2025). We wrześniu 2026 roku syreny wyły w Lublinie (Euronews, 17.09.2026).
-- **Cztery osoby, cztery miejsca.** W zwykły dzień dzieci są w szkole, rodzice w pracy, dziadkowie w domu. W alarmie każdy trafia do innego schronu.
 
-Apple Find My i Google Find My Device szukają rzeczy, a nie ludzi, i potrzebują internetu. Komunikatory bez sieci (np. Bridgefy) przesyłają wiadomości, ale nie powiedzą, gdzie jest Twoje dziecko.
+## Rozwiązanie
 
-## Jak to działa w trzech krokach
+**Odnalezieni** to aplikacja, która zamienia telefony ludzi wokół w siatkę. Działa w trybie samolotowym.
 
-1. 📡 **Twój telefon nadaje sygnał.** Przez Bluetooth, także w trybie samolotowym. Sygnał zmienia się co 15 minut, więc obcy nie wiedzą, czyj jest.
-2. 🤝 **Obcy pomagają, nie wiedząc komu.** Telefon przechodnia zapisuje „widziałem ten sygnał tu i teraz” i podaje dalej kolejnym telefonom: w schronie, na ulicy, w tramwaju.
-3. 👪 **Rodzina dostaje ślad.** Tylko Twoi bliscy, którzy wcześniej zeskanowali Twój kod QR, rozpoznają go: „Widziano 3 min temu, ok. 400 m na północ”.
+1. 📡 **Twój telefon nadaje sygnał.** Przez Bluetooth, także bez internetu. Sygnał zmienia się co 15 minut, więc obcy nie wiedzą, czyj jest.
+2. 🤝 **Obcy pomagają, nie wiedząc komu.** Telefon przechodnia zapisuje „widziałem ten sygnał tu i teraz” i podaje go dalej kolejnym telefonom: w schronie, na ulicy, w tramwaju.
+3. 👪 **Rodzina dostaje ślad.** Tylko bliscy, którzy wcześniej zeskanowali Twój kod QR, rozpoznają go: „Prosi o pomoc, widziano 3 min temu, ok. 400 m na północ”. Na miejscu ekran „Szukaj w pobliżu” prowadzi do osoby jak gra w ciepło-zimno.
+
+**Do zapamiętania:** obcy niosą ślad, rodzina go czyta, internet nie jest potrzebny.
 
 **Przykład z symulatora:** ludzie w mieście stoją w kilku skupiskach: na przystanku, w schronie, przy sklepie. Telefony w jednym skupisku od razu łączą się w siatkę, ale skupiska są od siebie za daleko na Bluetooth. Łączą je przechodnie: kto przejdzie z jednego skupiska do drugiego, przenosi ślad. Szukana osoba jest w jednym skupisku, rodzina w innym, a ślad dociera do rodziny w kilku skokach.
+
+## Czym się wyróżniamy
+
+Technikę zmiennego kodu Bluetooth znają miliony ludzi z covidowych aplikacji Google i Apple (Exposure Notification). W Anglii i Walii aplikacja NHS zapobiegła ok. milionowi zakażeń w pierwszym roku (Nature Communications, 2023). Bierzemy tę samą sprawdzoną prywatność, ale do innego celu:
+
+| | Aplikacje covidowe Google i Apple | Find My (Apple, Google) | Bridgefy i komunikatory mesh | **Odnalezieni** |
+|---|---|---|---|---|
+| Działa bez internetu | ❌ raporty idą przez serwer | ❌ znalazca musi mieć internet | ✅ | ✅ **ślad niosą obce telefony** |
+| Mówi, gdzie jest człowiek | ❌ ostrzega tylko o kontakcie z chorym | ⚠️ szuka urządzeń w ramach konta | ❌ trzeba wiedzieć, do kogo pisać | ✅ **gdzie i kiedy widziano bliską osobę** |
+| Obcy nie wiedzą, kogo mijają | ✅ | ✅ | ❌ | ✅ **kod zmienia się co 15 min** |
+| Korzyść dla mnie | dla dobra ogółu, ProteGO Safe pobrało ok. 2% Polaków | znaleźć zgubiony telefon | rozmowa | **znaleźć swoje dziecko** |
 
 ## Co potrafi aplikacja
 
@@ -60,7 +74,7 @@ Wszystkie zrzuty z opisem: [docs/screenshots](docs/screenshots/README.md).
 
 ## Prezentacja i filmy
 
-W folderze [`prezentacja/`](prezentacja/README.md): prezentacja w PPTX i PDF, film 3D (20 s), nagranie testu na telefonach (1:54) i jego szybsza wersja (57 s).
+W folderze [`prezentacja/`](prezentacja/README.md): **[film dla jury](prezentacja/odnalezieni-film-calosc.mp4)** (1:35, problem i trzy pokazy: symulacja siatki, ślad w tłumie, aplikacja na telefonach), prezentacja w [PDF](prezentacja/Odnalezieni.pdf) i PPTX, film 3D (20 s), nagranie testu na telefonach (1:54) i jego szybsza wersja (57 s).
 
 ## Prywatność w prostych słowach
 
