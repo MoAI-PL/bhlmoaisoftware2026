@@ -12,11 +12,16 @@ import {
   windowIndex,
 } from '../../../shared/src/index.ts';
 import type { Sighting } from '../../../shared/src/index.ts';
-import { AREA_SIZE_M, randomPoint, scenarioById, toLatLon } from './scenarios.ts';
-import type { Point, Role } from './scenarios.ts';
+import { DEFAULT_AREA, randomPoint, scenarioById, toLatLon } from './scenarios.ts';
+import type { Area, Point, Role } from './scenarios.ts';
 
 export const MIN_PEOPLE = 50;
 export const MAX_PEOPLE = 200;
+// scenariusz z siatką wszystkich telefonów liczy sąsiadów przez kratki, więc mieści więcej ludzi
+export const MAX_PEOPLE_MESH = 1500;
+// komunikat o połączeniu skupisk tylko, gdy dołącza co najmniej tyle osób
+export const MERGE_MIN = 20;
+const MAX_LINKS = 6000;
 export const MIN_RANGE_M = 20;
 export const MAX_RANGE_M = 50;
 export const DETECT_EVERY_S = 60;
@@ -49,6 +54,20 @@ export interface PersonView {
   lon: number;
   carrying: boolean;
   hops: number | null;
+  // w największej siatce (tylko scenariusze z siatką wszystkich)
+  inMesh: boolean;
+  onTram: boolean;
+}
+
+// Połączenie dwóch skupisk w jedną siatkę
+export interface MeshMerge {
+  at: number;
+  // kto połączył: tramwaj albo przechodzień
+  via: 'tramwaj' | 'przechodzień';
+  // skupisko w bierniku, np. „stadion”
+  place: string;
+  added: number;
+  total: number;
 }
 
 export type SimEvent =
@@ -64,6 +83,10 @@ export interface SimStats {
   arrivedAfterS: number | null;
   arrivedHops: number | null;
   lastPacket: string | null;
+  // siatka wszystkich telefonów: największa połączona grupa i liczba grup
+  meshLargest: number;
+  meshGroups: number;
+  lastMerge: MeshMerge | null;
 }
 
 interface Person {
@@ -76,7 +99,18 @@ interface Person {
   speed: number;
   store: Map<string, Sighting>;
   lastDetectAt: number;
+  cluster: string;
+  // tramwaj: trasa, odcinek, kierunek, postój i stałe przesunięcie w wagonie
+  route?: Point[];
+  stops?: number[];
+  seg: number;
+  dir: 1 | -1;
+  dwell: number;
+  offset: Point;
 }
+
+const TRAM_DWELL_S = 20;
+const SETTLE_S = 10;
 
 // mulberry32: małe, szybkie i powtarzalne przy tym samym ziarnie
 export function seededRandom(seed: number): () => number {
@@ -88,6 +122,10 @@ export function seededRandom(seed: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+export function scenarioMaxPeople(scenarioId: string): number {
+  return scenarioById(scenarioId).mesh ? MAX_PEOPLE_MESH : MAX_PEOPLE;
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -112,6 +150,12 @@ export class SimEngine {
   private beaconIdHex = '';
   private familyIds = new Set<string>();
   private pairCooldown = new Map<number, number>();
+  // siatka wszystkich: union-find po parach, które kiedykolwiek były w zasięgu
+  private parent = new Int32Array(0);
+  private groupSize = new Int32Array(0);
+  private links: number[] = [];
+  readonly area: Area;
+  readonly mesh: boolean;
   private events: SimEvent[] = [];
   private stats: SimStats = {
     simSeconds: 0,
@@ -122,15 +166,21 @@ export class SimEngine {
     arrivedAfterS: null,
     arrivedHops: null,
     lastPacket: null,
+    meshLargest: 0,
+    meshGroups: 0,
+    lastMerge: null,
   };
 
   private constructor(config: SimConfig) {
     this.config = {
       ...config,
-      people: Math.round(clamp(config.people, MIN_PEOPLE, MAX_PEOPLE)),
+      people: Math.round(clamp(config.people, MIN_PEOPLE, scenarioMaxPeople(config.scenarioId))),
       rangeM: clamp(config.rangeM, MIN_RANGE_M, MAX_RANGE_M),
     };
     this.rand = seededRandom(this.config.seed);
+    const scenario = scenarioById(this.config.scenarioId);
+    this.area = scenario.area ?? DEFAULT_AREA;
+    this.mesh = scenario.mesh === true;
   }
 
   static async create(config: Partial<SimConfig> = {}): Promise<SimEngine> {
@@ -154,8 +204,17 @@ export class SimEngine {
       speed: p.speed,
       store: new Map(),
       lastDetectAt: -Infinity,
+      cluster: p.cluster ?? 'ulicę',
+      route: p.route,
+      stops: p.stops,
+      seg: 0,
+      dir: 1,
+      dwell: p.route ? TRAM_DWELL_S : 0,
+      offset: p.route ? { x: p.start.x - p.route[0].x, y: p.start.y - p.route[0].y } : { x: 0, y: 0 },
     }));
-    for (const p of this.people) p.target = this.nextTarget(p);
+    for (const p of this.people) if (!p.route) p.target = this.nextTarget(p);
+    this.parent = new Int32Array(this.people.length).map((_, i) => i);
+    this.groupSize = new Int32Array(this.people.length).fill(1);
     await this.syncWindow();
   }
 
@@ -193,6 +252,7 @@ export class SimEngine {
   }
 
   view(): PersonView[] {
+    const largest = this.mesh ? this.largestRoot() : -1;
     return this.people.map((p) => {
       const ll = toLatLon(p.pos);
       return {
@@ -204,6 +264,8 @@ export class SimEngine {
         lon: ll.lon,
         carrying: p.store.size > 0,
         hops: minHops(p.store),
+        inMesh: largest >= 0 && this.find(p.id) === largest,
+        onTram: p.route !== undefined,
       };
     });
   }
@@ -215,7 +277,66 @@ export class SimEngine {
       if (p.role === 'walker' && p.store.size > 0) carriers++;
       for (const s of p.store.values()) maxHops = Math.max(maxHops, s.hops);
     }
-    return { ...this.stats, carriers, maxHops };
+    let meshLargest = 0;
+    let meshGroups = 0;
+    for (let i = 0; i < this.people.length; i++) {
+      if (this.parent[i] !== i) continue;
+      meshGroups++;
+      meshLargest = Math.max(meshLargest, this.groupSize[i]);
+    }
+    return { ...this.stats, carriers, maxHops, meshLargest, meshGroups };
+  }
+
+  // Pary w zasięgu z ostatniego kroku jako płaska lista [a, b, a, b, …], do rysowania połączeń
+  currentLinks(): readonly number[] {
+    return this.links;
+  }
+
+  // Czy dwie osoby są w jednej siatce (połączone przez kogokolwiek po drodze)
+  sameMeshGroup(a: number, b: number): boolean {
+    return this.find(a) === this.find(b);
+  }
+
+  private find(i: number): number {
+    while (this.parent[i] !== i) {
+      this.parent[i] = this.parent[this.parent[i]];
+      i = this.parent[i];
+    }
+    return i;
+  }
+
+  private largestRoot(): number {
+    let best = -1;
+    for (let i = 0; i < this.people.length; i++) {
+      if (this.parent[i] === i && (best < 0 || this.groupSize[i] > this.groupSize[best])) best = i;
+    }
+    return best;
+  }
+
+  // Łączy grupy dwóch osób w zasięgu i zapisuje duże połączenia skupisk
+  private union(a: Person, b: Person): void {
+    const ra = this.find(a.id);
+    const rb = this.find(b.id);
+    if (ra === rb) return;
+    const sa = this.groupSize[ra];
+    const sb = this.groupSize[rb];
+    const [big, small] = sa >= sb ? [ra, rb] : [rb, ra];
+    this.parent[small] = big;
+    this.groupSize[big] = sa + sb;
+    // pierwsze sekundy to tworzenie się skupisk, nie łączenie
+    if (!this.mesh || Math.min(sa, sb) < MERGE_MIN || this.stats.simSeconds < SETTLE_S) return;
+
+    // dołącza grupa osoby spoza tramwaju, a gdy tramwaju nie ma, mniejsza grupa
+    const tram = a.route ? a : b.route ? b : null;
+    const joined = tram ? (tram === a ? b : a) : sa <= sb ? a : b;
+    const added = joined === a ? sa : sb;
+    this.stats.lastMerge = {
+      at: this.stats.simSeconds,
+      via: tram ? 'tramwaj' : 'przechodzień',
+      place: joined.cluster,
+      added,
+      total: sa + sb,
+    };
   }
 
   private async tick(h: number): Promise<void> {
@@ -228,6 +349,10 @@ export class SimEngine {
   }
 
   private move(p: Person, h: number): void {
+    if (p.route) {
+      this.moveOnRoute(p, h);
+      return;
+    }
     let step = p.speed * h;
     while (step > 0) {
       const d = dist(p.pos, p.target);
@@ -244,14 +369,44 @@ export class SimEngine {
     }
   }
 
+  // Tramwaj jedzie tam i z powrotem po trasie i stoi na przystankach
+  private moveOnRoute(p: Person, h: number): void {
+    const route = p.route!;
+    let left = h;
+    while (left > 1e-9) {
+      if (p.dwell > 0) {
+        const wait = Math.min(p.dwell, left);
+        p.dwell -= wait;
+        left -= wait;
+        continue;
+      }
+      const next = p.seg + p.dir;
+      const base = { x: p.pos.x - p.offset.x, y: p.pos.y - p.offset.y };
+      const d = dist(base, route[next]);
+      const step = p.speed * left;
+      if (d <= step) {
+        p.pos = { x: route[next].x + p.offset.x, y: route[next].y + p.offset.y };
+        left -= d / p.speed;
+        p.seg = next;
+        if (next === 0 || next === route.length - 1) p.dir = p.dir === 1 ? -1 : 1;
+        if (p.stops?.includes(next)) p.dwell = TRAM_DWELL_S;
+      } else {
+        p.pos.x += ((route[next].x - base.x) / d) * step;
+        p.pos.y += ((route[next].y - base.y) / d) * step;
+        left = 0;
+      }
+    }
+  }
+
   private nextTarget(p: Person): Point {
     if (p.tether === undefined) return randomPoint(this.rand);
     const angle = this.rand() * Math.PI * 2;
     const r = Math.sqrt(this.rand()) * p.tether;
-    const half = AREA_SIZE_M / 2;
+    const half = this.area.sizeM / 2;
+    const c = this.area.center;
     return {
-      x: clamp(p.home.x + Math.cos(angle) * r, -half, half),
-      y: clamp(p.home.y + Math.sin(angle) * r, -half, half),
+      x: clamp(p.home.x + Math.cos(angle) * r, c.x - half, c.x + half),
+      y: clamp(p.home.y + Math.sin(angle) * r, c.y - half, c.y + half),
     };
   }
 
@@ -290,32 +445,72 @@ export class SimEngine {
     }
   }
 
-  // Każda para w zasięgu wymienia digest i batch, nie częściej niż co 30 s.
-  // Przy 200 osobach sprawdzanie wszystkich par jest wystarczająco szybkie.
-  private exchange(): void {
-    const now = this.unixNow;
+  // Pary w zasięgu, w tej samej kolejności co pętla „każdy z każdym” (i rośnie, potem j rośnie),
+  // ale szukane przez kratki o boku równym zasięgowi, żeby tysiąc osób nie zwalniało strony
+  private pairsInRange(): number[] {
     const range = this.config.rangeM;
     const n = this.people.length;
-
+    const cells = new Map<number, number[]>();
+    const cellOf = (p: Point) => [Math.floor(p.x / range), Math.floor(p.y / range)];
+    const key = (cx: number, cy: number) => (cx + 50_000) * 100_000 + (cy + 50_000);
+    for (let i = 0; i < n; i++) {
+      const [cx, cy] = cellOf(this.people[i].pos);
+      const k = key(cx, cy);
+      const list = cells.get(k);
+      if (list) list.push(i);
+      else cells.set(k, [i]);
+    }
+    const pairs: number[] = [];
+    const near: number[] = [];
     for (let i = 0; i < n; i++) {
       const a = this.people[i];
-      for (let j = i + 1; j < n; j++) {
-        const b = this.people[j];
-        if (a.store.size === 0 && b.store.size === 0) continue;
-        if (dist(a.pos, b.pos) > range) continue;
+      const [cx, cy] = cellOf(a.pos);
+      near.length = 0;
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          const list = cells.get(key(cx + dx, cy + dy));
+          if (!list) continue;
+          for (const j of list) if (j > i && dist(a.pos, this.people[j].pos) <= range) near.push(j);
+        }
+      }
+      near.sort((x, y) => x - y);
+      for (const j of near) pairs.push(i, j);
+    }
+    return pairs;
+  }
 
-        const key = i * MAX_PEOPLE + j;
-        const last = this.pairCooldown.get(key);
-        if (last !== undefined && this.stats.simSeconds - last < EXCHANGE_COOLDOWN_S) continue;
-        this.pairCooldown.set(key, this.stats.simSeconds);
+  // Każda para w zasięgu wymienia digest i batch, nie częściej niż co 30 s
+  private exchange(): void {
+    const now = this.unixNow;
+    const pairs = this.pairsInRange();
+    const pending: [Person, Person, ReturnType<typeof makeBatches>][] | null = this.mesh ? [] : null;
+    this.links = pairs.length > MAX_LINKS * 2 ? pairs.slice(0, MAX_LINKS * 2) : pairs;
 
-        const toB = makeBatches(a.store.values(), makeDigest(b.store.values(), now).ids, now);
-        const toA = makeBatches(b.store.values(), makeDigest(a.store.values(), now).ids, now);
-        this.stats.exchanges++;
+    for (let k = 0; k < pairs.length; k += 2) {
+      const i = pairs[k];
+      const j = pairs[k + 1];
+      const a = this.people[i];
+      const b = this.people[j];
+      this.union(a, b);
+      if (a.store.size === 0 && b.store.size === 0) continue;
+
+      const key = i * 100_000 + j;
+      const last = this.pairCooldown.get(key);
+      if (last !== undefined && this.stats.simSeconds - last < EXCHANGE_COOLDOWN_S) continue;
+      this.pairCooldown.set(key, this.stats.simSeconds);
+
+      const toB = makeBatches(a.store.values(), makeDigest(b.store.values(), now).ids, now);
+      const toA = makeBatches(b.store.values(), makeDigest(a.store.values(), now).ids, now);
+      this.stats.exchanges++;
+      if (pending) {
+        pending.push([a, b, toB], [b, a, toA]);
+      } else {
         this.deliver(a, b, toB, now);
         this.deliver(b, a, toA, now);
       }
     }
+    // w siatce wszystkich ślad robi jeden skok na krok, więc liczba skoków to najkrótsza droga
+    if (pending) for (const [from, to, batches] of pending) this.deliver(from, to, batches, now);
   }
 
   private deliver(from: Person, to: Person, batches: ReturnType<typeof makeBatches>, now: number): void {

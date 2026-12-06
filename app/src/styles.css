@@ -160,6 +160,14 @@ button.scenario {
   border-color: var(--lost);
 }
 
+button.scenario + button.scenario {
+  margin-top: 8px;
+}
+
+button.scenario.active {
+  background: rgba(255, 77, 79, 0.16);
+}
+
 .arrival {
   display: flex;
   flex-direction: column;
@@ -288,6 +296,36 @@ button.scenario {
 
 .hud-tile.carriers strong {
   color: var(--accent);
+}
+
+.hud-tile.mesh strong {
+  color: #d9bf94;
+}
+
+/* liczby i pod nimi „Tramwaj połączył stadion” na kilka sekund */
+.hud-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hud-merge {
+  padding: 12px 26px;
+  border-radius: 14px;
+  background: rgba(255, 176, 32, 0.92);
+  color: #1a1200;
+  font-size: 1.9rem;
+  font-weight: 700;
+  text-align: center;
+  animation: hud-pop 0.5s ease-out;
+}
+
+@media (max-width: 900px) {
+  .hud-merge {
+    font-size: 1.1rem;
+    padding: 8px 14px;
+  }
 }
 
 .hud-banner {

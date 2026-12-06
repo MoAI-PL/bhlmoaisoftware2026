@@ -48,7 +48,7 @@ Każdy telefon z aplikacją nadaje po Bluetooth zahaszowany identyfikator, któr
 |---|---|
 | `ios/` | aplikacja iOS w Swift: beacon BLE, wymiana Multipeer i GATT, baza wpisów, mapa, kody QR, Diagnostyka |
 | `shared/` | wzorcowa implementacja protokołu w TypeScript z testami i wektorami testowymi, z których korzysta też apka |
-| `app/` | webowy symulator siatki: 50–200 osób na mapie Warszawy, pokazuje, po ilu minutach ślad dociera do rodziny |
+| `app/` | webowy symulator siatki na mapie Warszawy: skupiska do 1500 osób i tramwaj, który łączy stadion z resztą siatki; pokazuje, po ilu minutach ślad dociera do rodziny |
 | `server/` | skrzynka śladów online (szczebel 3), przechowuje tylko hashe i kasuje je po 48 h |
 | `docs/` | [opis protokołu](docs/protokol.md) |
 
@@ -79,6 +79,11 @@ Nasz kod jest na licencji MIT, pełny tekst w pliku [`LICENSE`](LICENSE).
 ### Symulator
 
 Wersja online: https://moai-pl.github.io/bhlmoaisoftware2026/
+
+Scenariusze:
+
+- **Miasto w czasie alarmu** (domyślny): ludzie w skupiskach po obu stronach Wisły (przystanek przy Muzeum Narodowym, szkoła, schron, osiedle, ulice, stadion z meczem). Szukana osoba czeka na przystanku, rodzina jest na stadionie. Skupiska to osobne siatki, dopóki tramwaj nie przejedzie przez Most Poniatowskiego pod stadion; wtedy cały stadion dołącza do siatki, a ślad dociera do rodziny w kilka sekund, najwyżej w 10 skokach jak w protokole.
+- **Ewakuacja dworca** i **ludzie rozproszeni po Pradze**: jak wcześniej, 50–200 osób.
 
 Lokalnie (Node.js 22+):
 

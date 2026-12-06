@@ -3,13 +3,15 @@ import { ControlPanel } from './components/ControlPanel.tsx';
 import { EffectQueue, SimMap } from './components/SimMap.tsx';
 import { StageHud } from './components/StageHud.tsx';
 import { StatsPanel } from './components/StatsPanel.tsx';
-import { DEFAULT_CONFIG, SimEngine } from './sim/engine.ts';
+import { DEFAULT_CONFIG, SimEngine, scenarioMaxPeople } from './sim/engine.ts';
+import { scenarioById } from './sim/scenarios.ts';
 import type { SimStats } from './sim/engine.ts';
 import './styles.css';
 
 const STATS_EVERY_MS = 200;
 // jedna klatka nie przesuwa symulacji o więcej niż tyle sekund rzeczywistych
 const MAX_FRAME_S = 0.1;
+const START_SCENARIO = 'miasto-alarm';
 
 interface Settings {
   people: number;
@@ -18,12 +20,12 @@ interface Settings {
 }
 
 export function App() {
-  const [settings, setSettings] = useState<Settings>({
-    people: DEFAULT_CONFIG.people,
-    rangeM: DEFAULT_CONFIG.rangeM,
-    scenarioId: DEFAULT_CONFIG.scenarioId,
+  // na start miasto w czasie alarmu; stare scenariusze są pod przyciskami
+  const [settings, setSettings] = useState<Settings>(() => {
+    const city = scenarioById(START_SCENARIO);
+    return { people: city.people ?? DEFAULT_CONFIG.people, rangeM: DEFAULT_CONFIG.rangeM, scenarioId: city.id };
   });
-  const [speed, setSpeed] = useState(10);
+  const [speed, setSpeed] = useState(scenarioById(START_SCENARIO).speed ?? 10);
   const [running, setRunning] = useState(false);
   const [engine, setEngine] = useState<SimEngine | null>(null);
   const [stats, setStats] = useState<SimStats | null>(null);
@@ -88,10 +90,14 @@ export function App() {
   }, [engine, running, effects]);
 
   const reset = useCallback(() => setSettings((s) => ({ ...s })), []);
-  const evacuation = useCallback(() => {
+  // scenariusz z własną liczbą ludzi i przyspieszeniem; stare wracają do 150 osób
+  const chooseScenario = useCallback((id: string) => {
+    const scenario = scenarioById(id);
     autoStartRef.current = true;
-    setSettings((s) => ({ ...s, scenarioId: 'ewakuacja-dworca' }));
+    setSpeed(scenario.speed ?? 10);
+    setSettings((s) => ({ ...s, scenarioId: scenario.id, people: scenario.people ?? DEFAULT_CONFIG.people }));
   }, []);
+  const mesh = scenarioById(settings.scenarioId).mesh === true;
 
   return (
     <div className="layout">
@@ -102,7 +108,7 @@ export function App() {
 
       <main className="stage">
         <SimMap engine={engine} effects={effects} />
-        <StageHud stats={stats} people={settings.people} />
+        <StageHud stats={stats} people={settings.people} mesh={mesh} />
       </main>
 
       <aside className="side">
@@ -111,15 +117,17 @@ export function App() {
           rangeM={settings.rangeM}
           speed={speed}
           running={running}
+          maxPeople={scenarioMaxPeople(settings.scenarioId)}
+          scenarioId={settings.scenarioId}
           onPeople={(people) => setSettings((s) => ({ ...s, people }))}
           onRange={(rangeM) => setSettings((s) => ({ ...s, rangeM }))}
           onSpeed={setSpeed}
           onStart={() => setRunning(true)}
           onPause={() => setRunning(false)}
           onReset={reset}
-          onEvacuation={evacuation}
+          onScenario={chooseScenario}
         />
-        {stats && <StatsPanel stats={stats} people={settings.people} />}
+        {stats && <StatsPanel stats={stats} people={settings.people} mesh={mesh} />}
       </aside>
     </div>
   );

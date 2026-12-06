@@ -5,6 +5,7 @@ import { arrivalMinutes, clock, hops } from './format.ts';
 interface Props {
   stats: SimStats;
   people: number;
+  mesh: boolean;
 }
 
 // Pokazujemy tylko pierwszy wpis z paczki, żeby podgląd był czytelny
@@ -19,7 +20,7 @@ function packetPreview(packet: string | null): string | null {
   return `${text}\n… i jeszcze ${rest} ${word}`;
 }
 
-export function StatsPanel({ stats, people }: Props) {
+export function StatsPanel({ stats, people, mesh }: Props) {
   const arrived = stats.arrivedAfterS !== null;
   const preview = packetPreview(stats.lastPacket);
 
@@ -32,7 +33,7 @@ export function StatsPanel({ stats, people }: Props) {
           <>
             <span className="arrival-label">Ślad dotarł do rodziny po</span>
             <strong>{arrivalMinutes(stats.arrivedAfterS!)} min</strong>
-            <span className="arrival-sub">Ania, {hops(stats.arrivedHops ?? 0)}</span>
+            <span className="arrival-sub">szukana osoba, {hops(stats.arrivedHops ?? 0)}</span>
           </>
         ) : (
           <>
@@ -51,6 +52,16 @@ export function StatsPanel({ stats, people }: Props) {
         </dd>
         <dt>Najwięcej skoków</dt>
         <dd>{stats.maxHops}</dd>
+        {mesh && (
+          <>
+            <dt>W jednej siatce</dt>
+            <dd>
+              {stats.meshLargest} z {people}
+            </dd>
+            <dt>Osobne grupy</dt>
+            <dd>{stats.meshGroups}</dd>
+          </>
+        )}
         <dt>Wykrycia / wymiany</dt>
         <dd>
           {stats.detections} / {stats.exchanges}
@@ -70,6 +81,16 @@ export function StatsPanel({ stats, people }: Props) {
         <li>
           <i style={{ background: COLORS.carrying }} /> niesie ślad A
         </li>
+        {mesh && (
+          <>
+            <li>
+              <i style={{ background: COLORS.mesh }} /> w największej siatce
+            </li>
+            <li>
+              <i style={{ background: COLORS.tram }} /> tramwaj
+            </li>
+          </>
+        )}
       </ul>
 
       <h3>Ostatni pakiet w siatce</h3>

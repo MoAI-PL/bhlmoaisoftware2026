@@ -2,13 +2,17 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { PersonView, SimEngine, SimEvent } from '../sim/engine.ts';
-import { AREA_CENTER, AREA_SIZE_M, toLatLon } from '../sim/scenarios.ts';
+import { AREA_CENTER, DEFAULT_AREA, toLatLon } from '../sim/scenarios.ts';
+import type { Area } from '../sim/scenarios.ts';
 
 export const COLORS = {
   lost: '#ff4d4f',
   family: '#4da3ff',
   walker: '#7c8796',
   carrying: '#ffb020',
+  mesh: '#d9bf94',
+  tram: '#ffffff',
+  link: 'rgba(255, 176, 32, 0.22)',
   grid: 'rgba(120, 150, 180, 0.18)',
   gridLabel: 'rgba(160, 185, 210, 0.55)',
 };
@@ -93,6 +97,18 @@ export function SimMap({ engine, effects }: Props) {
     };
   }, [effects]);
 
+  // scenariusz z siatką pokazuje całe miasto, stare zostają w dzielnicy jak wcześniej
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !engine) return;
+    if (!engine.mesh) {
+      map.setView([AREA_CENTER.lat, AREA_CENTER.lon], 15, { animate: false });
+      return;
+    }
+    const { nw, se } = areaCorners(engine.area);
+    map.fitBounds([nw, se], { animate: false, padding: [10, 10] });
+  }, [engine]);
+
   return (
     <div className="map-wrap">
       <div ref={boxRef} className="map" />
@@ -115,12 +131,29 @@ function drawFrame(map: L.Map, canvas: HTMLCanvasElement, engine: SimEngine | nu
   ctx.clearRect(0, 0, size.x, size.y);
 
   if (!tilesOk) drawGrid(ctx, map, size);
-  drawArea(ctx, map);
+  drawArea(ctx, map, engine?.area ?? DEFAULT_AREA);
   if (!engine) return;
 
   const now = performance.now();
   const people = engine.view();
   const pt = (lat: number, lon: number) => map.latLngToContainerPoint([lat, lon]);
+
+  // cienkie linie między telefonami w zasięgu, jedna ścieżka na całą siatkę
+  if (engine.mesh) {
+    const links = engine.currentLinks();
+    const screen = people.map((p) => pt(p.lat, p.lon));
+    ctx.strokeStyle = COLORS.link;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let k = 0; k < links.length; k += 2) {
+      const a = screen[links[k]];
+      const b = screen[links[k + 1]];
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+    }
+    ctx.stroke();
+    drawTram(ctx, people, pt);
+  }
 
   // linie przekazań i fale wykryć
   effects.items = effects.items.filter((e) => now - e.bornAt < (e.kind === 'wave' ? WAVE_MS : LINE_MS));
@@ -160,7 +193,18 @@ function drawFrame(map: L.Map, canvas: HTMLCanvasElement, engine: SimEngine | nu
   for (const p of [...people].sort((a, b) => order[a.role] - order[b.role])) {
     const c = pt(p.lat, p.lon);
     const special = p.role !== 'walker';
-    ctx.fillStyle = p.role === 'lost' ? COLORS.lost : p.role === 'family' ? COLORS.family : p.carrying ? COLORS.carrying : COLORS.walker;
+    ctx.fillStyle =
+      p.role === 'lost'
+        ? COLORS.lost
+        : p.role === 'family'
+          ? COLORS.family
+          : p.carrying
+            ? COLORS.carrying
+            : p.onTram
+              ? COLORS.tram
+              : p.inMesh
+                ? COLORS.mesh
+                : COLORS.walker;
     ctx.beginPath();
     ctx.arc(c.x, c.y, special ? 8 : p.carrying ? 5 : 4, 0, Math.PI * 2);
     ctx.fill();
@@ -179,12 +223,44 @@ function metersToLon(m: number): number {
   return m / (111_320 * Math.cos((AREA_CENTER.lat * Math.PI) / 180));
 }
 
-function drawArea(ctx: CanvasRenderingContext2D, map: L.Map) {
-  const half = AREA_SIZE_M / 2;
-  const nw = toLatLon({ x: -half, y: half });
-  const se = toLatLon({ x: half, y: -half });
-  const a = map.latLngToContainerPoint([nw.lat, nw.lon]);
-  const b = map.latLngToContainerPoint([se.lat, se.lon]);
+function areaCorners(area: Area): { nw: L.LatLngTuple; se: L.LatLngTuple } {
+  const half = area.sizeM / 2;
+  const nw = toLatLon({ x: area.center.x - half, y: area.center.y + half });
+  const se = toLatLon({ x: area.center.x + half, y: area.center.y - half });
+  return { nw: [nw.lat, nw.lon], se: [se.lat, se.lon] };
+}
+
+// Wagon tramwaju wokół jadących nim osób
+function drawTram(ctx: CanvasRenderingContext2D, people: PersonView[], pt: (lat: number, lon: number) => L.Point) {
+  let n = 0;
+  let x = 0;
+  let y = 0;
+  for (const p of people) {
+    if (!p.onTram) continue;
+    const c = pt(p.lat, p.lon);
+    x += c.x;
+    y += c.y;
+    n++;
+  }
+  if (n === 0) return;
+  x /= n;
+  y /= n;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(x - 20, y - 9, 40, 18, 5);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '600 12px system-ui, sans-serif';
+  ctx.fillText('tramwaj', x - 22, y - 14);
+}
+
+function drawArea(ctx: CanvasRenderingContext2D, map: L.Map, area: Area) {
+  const { nw, se } = areaCorners(area);
+  const a = map.latLngToContainerPoint(nw);
+  const b = map.latLngToContainerPoint(se);
   ctx.strokeStyle = 'rgba(160, 185, 210, 0.35)';
   ctx.setLineDash([6, 6]);
   ctx.lineWidth = 1;
