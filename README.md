@@ -4,7 +4,7 @@
 
 [![Symulator: skupiska ludzi połączone w siatki, przechodnie przenoszą ślad między nimi, aż dotrze do rodziny](docs/screenshots/symulator-skupiska.jpg)](https://moai-pl.github.io/bhlmoaisoftware2026/)
 
-| 🎬 Film dla jury (1:35) | 🗺️ Symulator | 📊 Prezentacja | 📱 Test na telefonach |
+| Film dla jury (1:35) | Symulator | Prezentacja | Test na telefonach |
 |---|---|---|---|
 | [problem i trzy pokazy w jednym filmie](prezentacja/odnalezieni-film-calosc.mp4) | [otwórz w przeglądarce](https://moai-pl.github.io/bhlmoaisoftware2026/) | [PDF](prezentacja/Odnalezieni.pdf) · [PPTX](prezentacja/Odnalezieni.pptx) | [zrzuty](#na-prawdziwych-telefonach) · [nagranie 1:54](prezentacja/odnalezieni-test-na-telefonach.mp4) |
 
@@ -27,9 +27,9 @@ To już się dzieje:
 
 **Odnalezieni** to aplikacja, która zamienia telefony ludzi wokół w siatkę. Działa w trybie samolotowym.
 
-1. 📡 **Twój telefon nadaje sygnał.** Przez Bluetooth, także bez internetu. Sygnał zmienia się co 15 minut, więc obcy nie wiedzą, czyj jest.
-2. 🤝 **Obcy pomagają, nie wiedząc komu.** Telefon przechodnia zapisuje „widziałem ten sygnał tu i teraz” i podaje go dalej kolejnym telefonom: w schronie, na ulicy, w tramwaju.
-3. 👪 **Rodzina dostaje ślad.** Tylko bliscy, którzy wcześniej zeskanowali Twój kod QR, rozpoznają go: „Prosi o pomoc, widziano 3 min temu, ok. 400 m na północ”. Na miejscu ekran „Szukaj w pobliżu” prowadzi do osoby jak gra w ciepło-zimno.
+1. **Twój telefon nadaje sygnał.** Przez Bluetooth, także bez internetu. Sygnał zmienia się co 15 minut, więc obcy nie wiedzą, czyj jest.
+2. **Obcy pomagają, nie wiedząc komu.** Telefon przechodnia zapisuje „widziałem ten sygnał tu i teraz” i podaje go dalej kolejnym telefonom: w schronie, na ulicy, w tramwaju.
+3. **Rodzina dostaje ślad.** Tylko bliscy, którzy wcześniej zeskanowali Twój kod QR, rozpoznają go: „Prosi o pomoc, widziano 3 min temu, ok. 400 m na północ”. Na miejscu ekran „Szukaj w pobliżu” prowadzi do osoby jak gra w ciepło-zimno.
 
 **Do zapamiętania:** obcy niosą ślad, rodzina go czyta, internet nie jest potrzebny.
 
@@ -50,10 +50,10 @@ Technikę zmiennego kodu Bluetooth znają miliony ludzi z covidowych aplikacji G
 
 | | |
 |---|---|
-| ✅ **Daj znać bliskim** | Jedno dotknięcie: „Wszystko w porządku”, „Potrzebuję pomocy” albo „Potrzebna pomoc medyczna”. Status idzie tą samą siatką. |
-| 🧭 **Szukaj w pobliżu** | Na miejscu ekran prowadzi do osoby jak w grze w ciepło-zimno: kolor od niebieskiego do czerwonego, coraz częstsza wibracja. |
-| 📍 **Ostatni zapis lokalizacji** | Gdy sygnału już nie słychać, strzałka i odległość do miejsca, w którym ostatnio widziano osobę. |
-| ✈️ **Bez sieci** | Działa w trybie samolotowym. Gdy ktoś po drodze złapie internet, ślad może dodatkowo pojechać skrzynką online. |
+| **Daj znać bliskim** | Jedno dotknięcie: „Wszystko w porządku”, „Potrzebuję pomocy” albo „Potrzebna pomoc medyczna”. Status idzie tą samą siatką. |
+| **Szukaj w pobliżu** | Na miejscu ekran prowadzi do osoby jak w grze w ciepło-zimno: kolor od niebieskiego do czerwonego, coraz częstsza wibracja. |
+| **Ostatni zapis lokalizacji** | Gdy sygnału już nie słychać, strzałka i odległość do miejsca, w którym ostatnio widziano osobę. |
+| **Bez sieci** | Działa w trybie samolotowym. Gdy ktoś po drodze złapie internet, ślad może dodatkowo pojechać skrzynką online. |
 
 Gdy żadnego śladu nie ma, aplikacja pisze uczciwie: „Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)”.
 
