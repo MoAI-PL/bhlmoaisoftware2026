@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 import UIKit
 
@@ -13,6 +14,7 @@ struct NearbySearchView: View {
     static let farMeters = 30.0
 
     @State private var idleTimerWasDisabled = false
+    @StateObject private var compass = Compass()
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.5)) { _ in
@@ -42,9 +44,11 @@ struct NearbySearchView: View {
             // ekran nie gaśnie w trakcie szukania, bo iOS przycina Bluetooth po wygaszeniu
             idleTimerWasDisabled = UIApplication.shared.isIdleTimerDisabled
             UIApplication.shared.isIdleTimerDisabled = true
+            compass.start()
         }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = idleTimerWasDisabled
+            compass.stop()
         }
     }
 
@@ -91,18 +95,95 @@ struct NearbySearchView: View {
         .accessibilityElement(children: .combine)
     }
 
+    // Bez sygnału na żywo prowadzimy do ostatniego zapisu lokalizacji, żeby było od czego zacząć
     private var noSignalBlock: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "antenna.radiowaves.left.and.right.slash")
-                .font(.system(size: 64, weight: .bold))
-            Text("Brak sygnału, podejdź bliżej miejsca śladu")
-                .font(.title.bold())
-                .multilineTextAlignment(.center)
-            Text(Labels.status(coordinator.latestSighting(for: person), now: Clock.now))
-                .font(.title3)
+        let last = coordinator.latestSighting(for: person)
+        return VStack(spacing: 14) {
+            Label("Brak sygnału na żywo", systemImage: "antenna.radiowaves.left.and.right.slash")
+                .font(.headline)
+                .opacity(0.8)
+            if let last, last.hasLocation {
+                lastRecordBlock(last)
+            } else {
+                Text(last == nil
+                     ? "Nie ma jeszcze żadnego zapisu tej osoby. Zostań w zasięgu telefonów, ślad może dotrzeć później."
+                     : "Ostatni zapis jest bez pozycji GPS: \(Labels.status(last, now: Clock.now))")
+                    .font(.title3.weight(.semibold))
+                    .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    private func lastRecordBlock(_ s: Sighting) -> some View {
+        let me = coordinator.location.currentFix
+        let target = LocationFix(lat: s.lat, lon: s.lon, accuracyM: s.accuracyM)
+        // niepewność miejsca: GPS telefonu, który zapisał ślad, plus odległość z siły sygnału
+        let radius = max(10, s.accuracyM + min(s.distanceMeters, 50))
+        let distance = me.accuracyM < 0 ? nil : Geo.distance(from: me, to: target)
+
+        return VStack(spacing: 14) {
+            VStack(spacing: 6) {
+                Text("OSTATNI ZAPIS LOKALIZACJI")
+                    .font(.title2.weight(.black))
+                    .underline(true, color: .black)
+                Text("To nie jest pozycja na żywo. Tak było \(Labels.ago(seconds: max(0, Clock.now - s.seenAt))), o \(Self.clock(s.seenAt)).")
+                    .font(.callout.weight(.semibold))
+                    .multilineTextAlignment(.center)
+            }
+            .foregroundStyle(.black)
+            .padding(14)
+            .frame(maxWidth: .infinity)
+            .background(Color.yellow, in: RoundedRectangle(cornerRadius: 16))
+
+            if let distance {
+                if distance <= radius {
+                    Image(systemName: "scope")
+                        .font(.system(size: 88, weight: .bold))
+                    Text("Jesteś w miejscu ostatniego zapisu")
+                        .font(.title.bold())
+                        .multilineTextAlignment(.center)
+                    Text("Rozejrzyj się i zawołaj. Gdy Twój telefon usłyszy telefon tej osoby, ekran zmieni kolor.")
+                        .font(.title3)
+                        .multilineTextAlignment(.center)
+                } else {
+                    let bearing = Geo.bearing(from: me, to: target)
+                    Image(systemName: "location.north.fill")
+                        .font(.system(size: 100, weight: .bold))
+                        .rotationEffect(.degrees(bearing - (compass.heading ?? 0)))
+                    Text(Geo.distanceText(distance))
+                        .font(.system(size: 64, weight: .heavy, design: .rounded))
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Text("do miejsca zapisu, \(Geo.directionText(bearing))")
+                        .font(.title3.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                    if compass.heading == nil {
+                        Text("Kompas niedostępny: strzałka zakłada, że góra ekranu to północ.")
+                            .font(.footnote)
+                            .opacity(0.8)
+                    }
+                }
+            } else {
+                Text("Brak Twojej pozycji GPS. Podejdź do okna albo wyjdź na zewnątrz, żeby zobaczyć kierunek.")
+                    .font(.title3.weight(.semibold))
+                    .multilineTextAlignment(.center)
+            }
+
+            Text("Dokładność miejsca ok. ±\(Int(radius)) m, \(Self.source(of: s))")
+                .font(.footnote)
                 .multilineTextAlignment(.center)
                 .opacity(0.8)
         }
+    }
+
+    static func clock(_ unixSeconds: Int) -> String {
+        Date(timeIntervalSince1970: TimeInterval(unixSeconds)).formatted(date: .omitted, time: .shortened)
+    }
+
+    static func source(of s: Sighting) -> String {
+        if s.status != nil { return "wpis wysłany przez samą osobę (\(Labels.hops(s.hops)))" }
+        if s.hops == 0 { return "zapisał go Twój telefon" }
+        return "zapisał go telefon obok (\(Labels.hops(s.hops)))"
     }
 
     private var footer: some View {
@@ -161,5 +242,31 @@ struct NearbySearchView: View {
             let interval = 1.5 - 1.3 * heat
             try? await Task.sleep(nanoseconds: UInt64(interval * 1_000_000_000))
         }
+    }
+}
+
+// Kompas do strzałki. To magnetometr telefonu, więc działa też bez internetu i w trybie samolotowym.
+final class Compass: NSObject, ObservableObject, CLLocationManagerDelegate {
+    @Published private(set) var heading: Double?
+    private let manager = CLLocationManager()
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.headingFilter = 3
+    }
+
+    func start() {
+        guard CLLocationManager.headingAvailable() else { return }
+        manager.startUpdatingHeading()
+    }
+
+    func stop() {
+        manager.stopUpdatingHeading()
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
+        // prawdziwa północ, a gdy jej nie ma, magnetyczna
+        heading = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
     }
 }
