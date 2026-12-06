@@ -123,8 +123,8 @@ Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu
 
 **Ekran telefonu Łukasza na rzutniku (sprawdzić rano):**
 - Najprościej: rozmowa na Discordzie. Na laptopie przy rzutniku Łukasz (albo Zuzanna) jest zalogowany w Discordzie na komputerze, na telefonie Łukasza apka Discord.
-- 📱 Telefon Łukasza: dołącza do kanału głosowego na prywatnym serwerze drużyny, wycisza mikrofon, stuka ikonę udostępniania ekranu i „Rozpocznij transmisję”. Potem wraca do apki Odnalezieni.
-- 💻 Laptop: ten sam kanał głosowy, klika podgląd ekranu Łukasza i włącza pełny ekran. Dźwięk laptopa wyciszony, żeby nie było sprzężenia.
+- Telefon Łukasza: dołącza do kanału głosowego na prywatnym serwerze drużyny, wycisza mikrofon, stuka ikonę udostępniania ekranu i „Rozpocznij transmisję”. Potem wraca do apki Odnalezieni.
+- Laptop: ten sam kanał głosowy, klika podgląd ekranu Łukasza i włącza pełny ekran. Dźwięk laptopa wyciszony, żeby nie było sprzężenia.
 - Opóźnienie to zwykle 1–2 s, to wystarczy. Telefon musi mieć internet (Wi-Fi sali albo dane), telefon Kamili zostaje w trybie samolotowym.
 - Zapas: Microsoft Teams działa tak samo (spotkanie, na telefonie „Udostępnij ekran”). Jeśli ktoś ma przejściówkę z iPhone’a na HDMI, kabel do rzutnika jest najpewniejszy i nie potrzebuje internetu.
 - Gdy nic nie zadziała: puszczamy filmik.

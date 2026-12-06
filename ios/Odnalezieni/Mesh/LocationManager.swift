@@ -59,11 +59,6 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
         )
     }
 
-    // Wiek ostatniej pozycji w sekundach, nil gdy jeszcze jej nie ma
-    var fixAge: TimeInterval? {
-        lastLocation.map { Date().timeIntervalSince($0.timestamp) }
-    }
-
     // Po powrocie z tła: GPS mógł zostać wstrzymany przez system, więc prosimy o pozycję od nowa
     func resume() {
         switch manager.authorizationStatus {

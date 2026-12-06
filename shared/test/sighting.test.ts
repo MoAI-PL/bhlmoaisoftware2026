@@ -8,11 +8,13 @@ import {
   latestSighting,
   makeSighting,
   mergeSightings,
+  personBeaconIds,
   pruneSightings,
   sightingProblem,
   statusText,
 } from '../src/index.ts';
 import type { Sighting } from '../src/index.ts';
+import { currentBeaconIdHex, randomSecret, secretToBase64Url } from '../src/index.ts';
 
 const NOW = 1765012345;
 const BEACON = '7621ed8d6c1d2aa69034c73af0e7';
@@ -123,4 +125,19 @@ test('status od samej osoby: osobne id, walidacja, scalanie i tekst', async () =
   assert.equal(merged.added.length, 2);
   assert.equal(store.get(help.id)?.status, 'help');
   assert.equal(statusText({ ...help, hops: 2 }, NOW), 'Prosi o pomoc, przed chwilą (2 skoki)');
+});
+
+test('rozpoznawanie osoby: sekret, tryb demo i token ratownika', async () => {
+  const secret = randomSecret();
+  const person = { id: 'p1', name: 'Kamila', secretBase64: secretToBase64Url(secret) };
+  const demoId = await currentBeaconIdHex(secret, NOW, true);
+  const normalId = await currentBeaconIdHex(secret, NOW, false);
+  // rodzina w trybie demo zna oba rodzaje hashy, bez trybu demo tylko 15-minutowe
+  assert.ok((await personBeaconIds(person, NOW, true)).has(demoId));
+  assert.ok((await personBeaconIds(person, NOW, true)).has(normalId));
+  assert.equal((await personBeaconIds(person, NOW, false)).has(demoId), false);
+
+  const rescue = { id: 'p2', name: 'Kamila', rescueTokens: [BEACON], expiresAt: NOW + 60 };
+  assert.ok((await personBeaconIds(rescue, NOW)).has(BEACON));
+  assert.equal((await personBeaconIds(rescue, NOW + 61)).has(BEACON), false);
 });

@@ -85,8 +85,6 @@ final class Reassembler {
 
     private var pending: [UInt8: Pending] = [:]
 
-    var pendingCount: Int { pending.count }
-
     func push(_ frame: Data, now: Date = Date()) -> Data? {
         dropStale(now: now)
         guard let header = Framing.readHeader(frame),

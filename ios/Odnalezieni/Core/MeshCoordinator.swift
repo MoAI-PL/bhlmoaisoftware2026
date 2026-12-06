@@ -324,10 +324,6 @@ final class MeshCoordinator: ObservableObject {
         return true
     }
 
-    func statusText(for person: FollowedPerson) -> String {
-        Labels.status(latestSighting(for: person), now: Clock.now)
-    }
-
     private func rebuildMatchIndex(force: Bool) {
         removeExpiredTokens()
         let window = CryptoEngine.windowIndex(unixSeconds: Clock.now, windowSeconds: Proto.windowSeconds(demo: profile.demoMode))
