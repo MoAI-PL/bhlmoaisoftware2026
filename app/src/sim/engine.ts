@@ -14,6 +14,8 @@ import {
 import type { Sighting } from '../../../shared/src/index.ts';
 import { DEFAULT_AREA, randomPoint, scenarioById, toLatLon } from './scenarios.ts';
 import type { Area, Point, Role } from './scenarios.ts';
+import { dwellTime, getCity, pickPlace, spotIn, walkPosition } from './crowd.ts';
+import type { City, Place, Walker } from './crowd.ts';
 
 export const MIN_PEOPLE = 50;
 export const MAX_PEOPLE = 200;
@@ -57,6 +59,16 @@ export interface PersonView {
   // w największej siatce (tylko scenariusze z siatką wszystkich)
   inMesh: boolean;
   onTram: boolean;
+  // stoi w jakimś miejscu (przystanek, sklep), a nie idzie
+  dwelling: boolean;
+}
+
+// Miejsce na mapie z liczbą osób, które tam teraz stoją
+export interface PlaceView {
+  label: string;
+  lat: number;
+  lon: number;
+  people: number;
 }
 
 // Połączenie dwóch skupisk w jedną siatkę
@@ -107,7 +119,12 @@ interface Person {
   dir: 1 | -1;
   dwell: number;
   offset: Point;
+  // chodzenie po ulicach w scenariuszu ze skupiskami
+  walker?: Walker;
 }
+
+// tempo drobnych kroków w miejscu, gdy ktoś czeka na przystanku albo w sklepie
+const MILL_SPEED = 0.35;
 
 const TRAM_DWELL_S = 20;
 const SETTLE_S = 10;
@@ -156,6 +173,10 @@ export class SimEngine {
   private links: number[] = [];
   readonly area: Area;
   readonly mesh: boolean;
+  // ulice i miejsca, gdy scenariusz z nich korzysta
+  readonly city: City | null;
+  // przewodnik grupy → osoby, które idą razem z nim
+  private followers = new Map<number, number[]>();
   private events: SimEvent[] = [];
   private stats: SimStats = {
     simSeconds: 0,
@@ -181,6 +202,7 @@ export class SimEngine {
     const scenario = scenarioById(this.config.scenarioId);
     this.area = scenario.area ?? DEFAULT_AREA;
     this.mesh = scenario.mesh === true;
+    this.city = scenario.streets ? getCity() : null;
   }
 
   static async create(config: Partial<SimConfig> = {}): Promise<SimEngine> {
@@ -211,8 +233,16 @@ export class SimEngine {
       dir: 1,
       dwell: p.route ? TRAM_DWELL_S : 0,
       offset: p.route ? { x: p.start.x - p.route[0].x, y: p.start.y - p.route[0].y } : { x: 0, y: 0 },
+      walker: p.walker,
     }));
-    for (const p of this.people) if (!p.route) p.target = this.nextTarget(p);
+    for (const p of this.people) if (!p.route && !p.walker) p.target = this.nextTarget(p);
+    for (const p of this.people) {
+      const leader = p.walker?.leader;
+      if (leader === null || leader === undefined) continue;
+      const list = this.followers.get(leader);
+      if (list) list.push(p.id);
+      else this.followers.set(leader, [p.id]);
+    }
     this.parent = new Int32Array(this.people.length).map((_, i) => i);
     this.groupSize = new Int32Array(this.people.length).fill(1);
     await this.syncWindow();
@@ -266,7 +296,28 @@ export class SimEngine {
         hops: minHops(p.store),
         inMesh: largest >= 0 && this.find(p.id) === largest,
         onTram: p.route !== undefined,
+        dwelling: p.walker?.activity.mode === 'dwell',
       };
+    });
+  }
+
+  // Miejsca, w których ktoś teraz stoi, do podpisów na mapie
+  placesView(): PlaceView[] {
+    if (!this.city) return [];
+    // środek skupiska to średnia pozycja ludzi, którzy tam stoją, a nie punkt z mapy
+    const sums = new Map<Place, { x: number; y: number; n: number }>();
+    for (const p of this.people) {
+      const a = p.walker?.activity;
+      if (a?.mode !== 'dwell') continue;
+      const sum = sums.get(a.place) ?? { x: 0, y: 0, n: 0 };
+      sum.x += p.pos.x;
+      sum.y += p.pos.y;
+      sum.n += 1;
+      sums.set(a.place, sum);
+    }
+    return [...sums].map(([place, sum]) => {
+      const ll = toLatLon({ x: sum.x / sum.n, y: sum.y / sum.n });
+      return { label: place.label, lat: ll.lat, lon: ll.lon, people: sum.n };
     });
   }
 
@@ -330,10 +381,13 @@ export class SimEngine {
     const tram = a.route ? a : b.route ? b : null;
     const joined = tram ? (tram === a ? b : a) : sa <= sb ? a : b;
     const added = joined === a ? sa : sb;
+    // przechodzień w drodze nie ma skupiska, więc podajemy miejsce drugiej strony
+    const other = joined === a ? b : a;
+    const place = joined.cluster !== 'ulicę' ? joined.cluster : other.cluster;
     this.stats.lastMerge = {
       at: this.stats.simSeconds,
       via: tram ? 'tramwaj' : 'przechodzień',
-      place: joined.cluster,
+      place,
       added,
       total: sa + sb,
     };
@@ -353,6 +407,10 @@ export class SimEngine {
       this.moveOnRoute(p, h);
       return;
     }
+    if (p.walker) {
+      this.moveWalker(p, p.walker, h);
+      return;
+    }
     let step = p.speed * h;
     while (step > 0) {
       const d = dist(p.pos, p.target);
@@ -367,6 +425,97 @@ export class SimEngine {
         step = 0;
       }
     }
+  }
+
+  // Ruch po chodnikach: postój w miejscu z drobnymi krokami, potem droga do kolejnego miejsca
+  private moveWalker(p: Person, w: Walker, h: number): void {
+    const { graph, places } = this.city!;
+    const now = this.stats.simSeconds;
+    const a = w.activity;
+
+    if (a.mode === 'dwell') {
+      // przewodnik (albo ktoś, kto idzie sam) rusza, gdy minie czas postoju; grupa rusza za nim
+      if (!w.stays && w.leader === null && now >= a.leaveAt) {
+        const to = pickPlace(places, this.rand, a.place);
+        this.startWalk(p, w, to);
+        for (const id of this.followers.get(p.id) ?? []) {
+          const f = this.people[id];
+          const fw = f.walker!;
+          if (fw.activity.mode === 'dwell') fw.activity.leaveAt = now + fw.lag;
+          fw.pendingTo = to;
+        }
+        return;
+      }
+      if (w.leader !== null && w.pendingTo && now >= a.leaveAt) {
+        const to = w.pendingTo;
+        w.pendingTo = undefined;
+        this.startWalk(p, w, to);
+        return;
+      }
+      // drobne kroki w miejscu: kilka metrów, potem chwila stania
+      if (now < a.pauseUntil) return;
+      const d = dist(p.pos, a.spot);
+      const step = MILL_SPEED * h;
+      if (d <= step) {
+        p.pos = this.inArea(a.spot);
+        a.pauseUntil = now + 4 + this.rand() * 36;
+        a.spot = this.inArea(spotIn(a.place, graph, this.rand, w.stays ? 4 : a.place.radius));
+      } else {
+        p.pos = { x: p.pos.x + ((a.spot.x - p.pos.x) / d) * step, y: p.pos.y + ((a.spot.y - p.pos.y) / d) * step };
+      }
+      return;
+    }
+
+    // droga: odcinek po odcinku, chodnikiem z boku ulicy
+    let left = w.speed * h;
+    while (left > 0) {
+      const from = a.path[a.seg];
+      const to = a.path[a.seg + 1];
+      if (!to) {
+        this.arrive(p, w, a.to);
+        return;
+      }
+      const segLen = dist(from, to);
+      if (a.along + left < segLen) {
+        a.along += left;
+        left = 0;
+      } else {
+        left -= segLen - a.along;
+        a.seg += 1;
+        a.along = 0;
+      }
+    }
+    if (a.seg >= a.path.length - 1) {
+      this.arrive(p, w, a.to);
+      return;
+    }
+    p.pos = this.inArea(walkPosition(w as Walker & { activity: typeof a }));
+  }
+
+  private startWalk(p: Person, w: Walker, to: Place): void {
+    const { graph } = this.city!;
+    const path = graph.path(graph.nearestNode(p.pos), to.node);
+    path.unshift({ ...p.pos });
+    path.push(this.inArea(spotIn(to, graph, this.rand)));
+    w.activity = { mode: 'walk', to, path, seg: 0, along: 0 };
+    p.cluster = 'ulicę';
+  }
+
+  private arrive(p: Person, w: Walker, place: Place): void {
+    const now = this.stats.simSeconds;
+    const end = w.activity.mode === 'walk' ? w.activity.path[w.activity.path.length - 1] : p.pos;
+    p.pos = this.inArea(end);
+    // osoby z grupy czekają, aż przewodnik zdecyduje, że idą dalej; jeśli już ruszył, idą za nim
+    const leaveAt = w.leader === null ? now + dwellTime(place, this.rand) : w.pendingTo ? now + w.lag : Infinity;
+    w.activity = { mode: 'dwell', place, leaveAt, spot: { ...p.pos }, pauseUntil: now + 3 + this.rand() * 15 };
+    p.cluster = place.accusative;
+  }
+
+  private inArea(pt: Point): Point {
+    const c = this.area.center;
+    const half = this.area.sizeM / 2;
+    const halfY = (this.area.heightM ?? this.area.sizeM) / 2;
+    return { x: clamp(pt.x, c.x - half, c.x + half), y: clamp(pt.y, c.y - halfY, c.y + halfY) };
   }
 
   // Tramwaj jedzie tam i z powrotem po trasie i stoi na przystankach

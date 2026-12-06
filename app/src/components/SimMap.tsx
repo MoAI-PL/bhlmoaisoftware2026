@@ -12,13 +12,21 @@ export const COLORS = {
   carrying: '#ffb020',
   mesh: '#d9bf94',
   tram: '#ffffff',
-  link: 'rgba(255, 176, 32, 0.6)',
+  // połączenie dwóch telefonów w zasięgu: zimne, gdy nikt nie niesie śladu, bursztynowe, gdy obaj go mają
+  link: '170, 205, 255',
+  linkTrace: '255, 176, 32',
+  street: 'rgba(150, 175, 200, 0.22)',
+  streetMajor: 'rgba(150, 175, 200, 0.4)',
   grid: 'rgba(120, 150, 180, 0.18)',
   gridLabel: 'rgba(160, 185, 210, 0.55)',
 };
 
 const WAVE_MS = 1400;
 const LINE_MS = 1600;
+// impuls biegnący po linii przekazania śladu
+const PULSE_MS = 700;
+// podpis skupiska tylko, gdy stoi tam co najmniej tyle osób
+const PLACE_LABEL_MIN = 4;
 const MAX_EFFECTS = 400;
 
 interface Effect {
@@ -138,21 +146,15 @@ function drawFrame(map: L.Map, canvas: HTMLCanvasElement, engine: SimEngine | nu
   const now = performance.now();
   const people = engine.view();
   const pt = (lat: number, lon: number) => map.latLngToContainerPoint([lat, lon]);
+  // ile pikseli ma zasięg Bluetooth przy obecnym przybliżeniu
+  const rangePx = Math.abs(pt(AREA_CENTER.lat, AREA_CENTER.lon + metersToLon(engine.config.rangeM)).x - pt(AREA_CENTER.lat, AREA_CENTER.lon).x);
 
-  // linie między telefonami w zasięgu, jedna ścieżka na całą siatkę
+  // bez kafelków rysujemy same ulice, żeby było widać, którędy chodzą ludzie
+  if (!tilesOk && engine.city) drawStreets(ctx, engine, pt);
+
   if (engine.mesh) {
-    const links = engine.currentLinks();
-    const screen = people.map((p) => pt(p.lat, p.lon));
-    ctx.strokeStyle = COLORS.link;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    for (let k = 0; k < links.length; k += 2) {
-      const a = screen[links[k]];
-      const b = screen[links[k + 1]];
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-    }
-    ctx.stroke();
+    drawPlaces(ctx, engine, pt, rangePx);
+    drawLinks(ctx, engine, people.map((p) => pt(p.lat, p.lon)), people, rangePx);
     drawTram(ctx, people, pt);
   }
 
@@ -163,12 +165,22 @@ function drawFrame(map: L.Map, canvas: HTMLCanvasElement, engine: SimEngine | nu
     const a = map.latLngToContainerPoint(e.a);
     if (e.kind === 'line' && e.b) {
       const b = map.latLngToContainerPoint(e.b);
-      ctx.strokeStyle = `rgba(255, 176, 32, ${0.9 * (1 - t)})`;
-      ctx.lineWidth = 3;
+      // linia gaśnie, a po niej biegnie impuls od tego, kto oddaje ślad, do tego, kto go dostaje
+      ctx.strokeStyle = `rgba(${COLORS.linkTrace}, ${0.75 * (1 - t)})`;
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
+      const run = Math.min(1, (now - e.bornAt) / PULSE_MS);
+      if (run < 1) {
+        const x = a.x + (b.x - a.x) * run;
+        const y = a.y + (b.y - a.y) * run;
+        ctx.fillStyle = `rgba(255, 230, 160, ${1 - run * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else {
       ctx.strokeStyle = `rgba(255, 77, 79, ${0.8 * (1 - t)})`;
       ctx.lineWidth = 2;
@@ -194,6 +206,13 @@ function drawFrame(map: L.Map, canvas: HTMLCanvasElement, engine: SimEngine | nu
   for (const p of [...people].sort((a, b) => order[a.role] - order[b.role])) {
     const c = pt(p.lat, p.lon);
     const special = p.role !== 'walker';
+    // niesie ślad: delikatna poświata, żeby było widać, jak ślad wędruje
+    if (!special && p.carrying) {
+      ctx.fillStyle = 'rgba(255, 176, 32, 0.22)';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.fillStyle =
       p.role === 'lost'
         ? COLORS.lost
@@ -207,7 +226,8 @@ function drawFrame(map: L.Map, canvas: HTMLCanvasElement, engine: SimEngine | nu
                 ? COLORS.mesh
                 : COLORS.walker;
     ctx.beginPath();
-    ctx.arc(c.x, c.y, special ? 8 : p.carrying ? 5 : 4, 0, Math.PI * 2);
+    // kto stoi w miejscu, jest trochę mniejszy niż ten, kto idzie
+    ctx.arc(c.x, c.y, special ? 8 : p.carrying ? 4.5 : p.dwelling ? 3 : 3.5, 0, Math.PI * 2);
     ctx.fill();
     if (special) {
       ctx.strokeStyle = '#ffffff';
@@ -230,6 +250,95 @@ function areaCorners(area: Area): { nw: L.LatLngTuple; se: L.LatLngTuple } {
   const nw = toLatLon({ x: area.center.x - half, y: area.center.y + halfY });
   const se = toLatLon({ x: area.center.x + half, y: area.center.y - halfY });
   return { nw: [nw.lat, nw.lon], se: [se.lat, se.lon] };
+}
+
+// Połączenia między telefonami w zasięgu: krótsze są wyraźniejsze, a te, którymi może iść ślad, bursztynowe.
+// Linie łączymy w kilka ścieżek według jasności, bo osobny styl na każdą linię jest za wolny.
+const LINK_BANDS = 4;
+
+function drawLinks(ctx: CanvasRenderingContext2D, engine: SimEngine, screen: L.Point[], people: PersonView[], rangePx: number) {
+  const links = engine.currentLinks();
+  const paths = [0, 1].map(() => Array.from({ length: LINK_BANDS }, () => new Path2D()));
+  for (let k = 0; k < links.length; k += 2) {
+    const i = links[k];
+    const j = links[k + 1];
+    const a = screen[i];
+    const b = screen[j];
+    const closeness = 1 - Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / Math.max(rangePx, 1));
+    const band = Math.min(LINK_BANDS - 1, Math.floor(closeness * LINK_BANDS));
+    const trace = people[i].carrying && people[j].carrying ? 1 : 0;
+    paths[trace][band].moveTo(a.x, a.y);
+    paths[trace][band].lineTo(b.x, b.y);
+  }
+  ctx.lineCap = 'round';
+  for (let band = 0; band < LINK_BANDS; band++) {
+    const alpha = 0.12 + (band / (LINK_BANDS - 1)) * 0.38;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(${COLORS.link}, ${alpha})`;
+    ctx.stroke(paths[0][band]);
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = `rgba(${COLORS.linkTrace}, ${alpha + 0.2})`;
+    ctx.stroke(paths[1][band]);
+  }
+}
+
+// Skupiska: miękka plama pod ludźmi i podpis, gdzie stoją
+function drawPlaces(ctx: CanvasRenderingContext2D, engine: SimEngine, pt: (lat: number, lon: number) => L.Point, rangePx: number) {
+  const places = engine.placesView();
+  for (const place of places) {
+    if (place.people < 2) continue;
+    const c = pt(place.lat, place.lon);
+    const r = Math.max(14, Math.min(rangePx * 1.1, 10 + Math.sqrt(place.people) * 7));
+    const glow = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r);
+    glow.addColorStop(0, 'rgba(170, 205, 255, 0.16)');
+    glow.addColorStop(1, 'rgba(170, 205, 255, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.font = '600 11px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  // najpierw największe skupiska; podpis, który nachodziłby na wcześniejszy, pomijamy
+  const drawn: { x: number; y: number; w: number }[] = [];
+  for (const place of [...places].sort((a, b) => b.people - a.people)) {
+    if (place.people < PLACE_LABEL_MIN) continue;
+    const c = pt(place.lat, place.lon);
+    const text = `${place.label} · ${place.people}`;
+    const y = c.y - Math.max(16, 12 + Math.sqrt(place.people) * 5);
+    const w = ctx.measureText(text).width;
+    if (drawn.some((d) => Math.abs(d.x - c.x) < (d.w + w) / 2 + 6 && Math.abs(d.y - y) < 17)) continue;
+    drawn.push({ x: c.x, y, w });
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(11, 15, 20, 0.85)';
+    ctx.strokeText(text, c.x, y);
+    ctx.fillStyle = 'rgba(225, 235, 245, 0.92)';
+    ctx.fillText(text, c.x, y);
+  }
+  ctx.textAlign = 'start';
+}
+
+// Chodniki i ulice z OpenStreetMap, gdy nie ma kafelków mapy
+function drawStreets(ctx: CanvasRenderingContext2D, engine: SimEngine, pt: (lat: number, lon: number) => L.Point) {
+  const { graph } = engine.city!;
+  const screen = graph.nodes.map((n) => {
+    const ll = toLatLon(n);
+    return pt(ll.lat, ll.lon);
+  });
+  const minor = new Path2D();
+  const major = new Path2D();
+  for (const [a, b, isMajor] of graph.edges) {
+    const path = isMajor ? major : minor;
+    path.moveTo(screen[a].x, screen[a].y);
+    path.lineTo(screen[b].x, screen[b].y);
+  }
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = COLORS.street;
+  ctx.lineWidth = 1.5;
+  ctx.stroke(minor);
+  ctx.strokeStyle = COLORS.streetMajor;
+  ctx.lineWidth = 4;
+  ctx.stroke(major);
 }
 
 // Wagon tramwaju wokół jadących nim osób

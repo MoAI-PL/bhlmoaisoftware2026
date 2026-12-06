@@ -114,6 +114,34 @@ describe('skupiska ludzi w mieście', () => {
     }
   });
 
+  it('kto idzie, idzie chodnikiem, a nie na przełaj', async () => {
+    const engine = await town(9);
+    await engine.step(180);
+    const { graph } = engine.city!;
+    const toSegment = (p: { x: number; y: number }, a: { x: number; y: number }, b: { x: number; y: number }) => {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t));
+    };
+    const walking = engine.view().filter((p) => p.role === 'walker' && !p.dwelling);
+    expect(walking.length).toBeGreaterThan(20);
+    // chodnik jest z boku osi ulicy, więc dopuszczamy kilka metrów; pierwsze i ostatnie metry to wejście do miejsca
+    const offStreet = walking.filter((p) => Math.min(...graph.edges.map(([a, b]) => toSegment(p, graph.nodes[a], graph.nodes[b]))) > 8);
+    expect(offStreet.length).toBeLessThan(walking.length * 0.15);
+  });
+
+  it('część ludzi stoi w miejscach, a skupiska mają nazwy', async () => {
+    const engine = await town(4);
+    await engine.step(60);
+    const view = engine.view();
+    const dwelling = view.filter((p) => p.dwelling).length;
+    expect(dwelling).toBeGreaterThan(view.length * 0.5);
+    expect(dwelling).toBeLessThan(view.length * 0.95);
+    const places = engine.placesView();
+    expect(places.some((p) => p.label === 'Galeria Wileńska' || p.label === 'Dworzec Wileński')).toBe(true);
+  });
+
   it('ten sam seed daje tę samą siatkę', async () => {
     const run = async () => {
       const engine = await town(13, 400);
