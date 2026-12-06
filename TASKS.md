@@ -75,6 +75,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O47 | P0 | Wgranie O40 na telefon Zuzanny i przygotowanie trzech telefonów do testów (instrukcja niżej) | O40 | – | w trakcie | Kamila | 08:36 | |
 | O48 | P0 | Test 1 i Test 2 na trzech telefonach według `docs/prezentacja.md`, nagrania ekranu do filmiku i zrzuty 01–08 | O47 | – | zablokowane | Kamila | | |
 | O49 | P0 | Zrzuty 01–08 w `docs/screenshots`, statusy O14–O40 po testach, zrzuty i nagrania przekazane Zuzannie do slajdu 5 i filmiku | O48 | `docs/screenshots/**`, `TASKS.md` | zablokowane | Kamila | | |
+| O50 | P1 | Symulator: realistyczne skupiska i ruch ludzi (ulice zamiast latania po polu, przystanki, wejścia, chodzenie grupkami, postoje), czytelniejszy wygląd siatki połączeń | O46 | `app/src/sim/scenarios.ts`, `app/src/sim/engine.ts`, `app/src/sim/engine.test.ts`, `app/src/components/SimMap.tsx`, `app/src/styles.css` | w trakcie | Łukasz | 08:47 | |
 
 ## Kiedy zadanie jest gotowe
 
