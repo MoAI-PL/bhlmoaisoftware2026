@@ -19,9 +19,20 @@ struct MapPin: Identifiable, Equatable {
 
 struct SightingMapView: View {
     @EnvironmentObject private var coordinator: MeshCoordinator
-    @State private var showAnonymous = true
+    // nil = domyślnie: w trybie demo ukryte, żeby czerwona pinezka była od razu widoczna
+    @State private var showAnonymousChoice: Bool?
+    @State private var recenterTick = 0
 
     static let anonymousLimit = 50
+    // pinezki bliskich bliżej niż tyle metrów łączymy w jedną, żeby napisy na siebie nie wchodziły
+    static let mergeDistance: CLLocationDistance = 30
+
+    private var showAnonymous: Binding<Bool> {
+        Binding(
+            get: { showAnonymousChoice ?? !coordinator.demoMode },
+            set: { showAnonymousChoice = $0 }
+        )
+    }
 
     var body: some View {
         // co 5 s odświeżamy „X min temu”
@@ -29,11 +40,21 @@ struct SightingMapView: View {
             let now = Clock.now
             let people = peopleRows(now: now)
             ZStack(alignment: .bottom) {
-                TraceMap(pins: pins(now: now))
+                TraceMap(pins: pins(now: now), recenterTick: recenterTick)
                     .ignoresSafeArea(edges: .top)
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Toggle("Pokaż anonimowe ślady", isOn: $showAnonymous)
+                    Button {
+                        recenterTick += 1
+                    } label: {
+                        Label("Pokaż mnie i bliskich", systemImage: "location.fill")
+                            .font(.subheadline.bold())
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.orange)
+
+                    Toggle("Pokaż anonimowe ślady", isOn: showAnonymous)
                         .font(.subheadline.bold())
                         .tint(.gray)
 
@@ -84,23 +105,42 @@ struct SightingMapView: View {
     }
 
     private func pins(now: Int) -> [MapPin] {
-        var pins: [MapPin] = []
         var followedIds = Set<String>()
+        var found: [(personId: String, name: String, sighting: Sighting)] = []
 
         for person in coordinator.followed {
             guard let s = coordinator.latestSighting(for: person), s.hasLocation else { continue }
             followedIds.insert(s.id)
-            pins.append(MapPin(
-                id: "p-" + person.id,
-                coordinate: CLLocationCoordinate2D(latitude: s.lat, longitude: s.lon),
-                radius: radius(for: s),
-                title: person.name,
-                subtitle: "\(Labels.ago(seconds: max(0, now - s.seenAt))), \(Labels.hops(s.hops))",
-                isFollowed: true
-            ))
+            found.append((person.id, person.name, s))
         }
 
-        if showAnonymous {
+        // osoby widziane w tym samym miejscu (np. przez ten sam telefon) dostają jedną pinezkę
+        var groups: [[(personId: String, name: String, sighting: Sighting)]] = []
+        for item in found {
+            let here = CLLocation(latitude: item.sighting.lat, longitude: item.sighting.lon)
+            if let i = groups.firstIndex(where: { group in
+                let first = group[0].sighting
+                return CLLocation(latitude: first.lat, longitude: first.lon).distance(from: here) < Self.mergeDistance
+            }) {
+                groups[i].append(item)
+            } else {
+                groups.append([item])
+            }
+        }
+
+        var pins: [MapPin] = groups.map { group in
+            let freshest = group.max { $0.sighting.seenAt < $1.sighting.seenAt }!.sighting
+            return MapPin(
+                id: "p-" + group.map(\.personId).sorted().joined(separator: "-"),
+                coordinate: CLLocationCoordinate2D(latitude: freshest.lat, longitude: freshest.lon),
+                radius: group.map { radius(for: $0.sighting) }.max() ?? 5,
+                title: group.map(\.name).joined(separator: ", "),
+                subtitle: "\(Labels.ago(seconds: max(0, now - freshest.seenAt))), \(Labels.hops(freshest.hops))",
+                isFollowed: true
+            )
+        }
+
+        if showAnonymous.wrappedValue {
             let anonymous = coordinator.store.all
                 .filter { $0.hasLocation && !followedIds.contains($0.id) }
                 .prefix(Self.anonymousLimit)
@@ -127,6 +167,7 @@ struct SightingMapView: View {
 // MKMapView, bo SwiftUI Map na iOS 16 nie rysuje okręgów
 private struct TraceMap: UIViewRepresentable {
     let pins: [MapPin]
+    let recenterTick: Int
 
     // Praga-Północ, gdy nie ma czego pokazać
     static let fallbackRegion = MKCoordinateRegion(
@@ -150,6 +191,10 @@ private struct TraceMap: UIViewRepresentable {
 
     func updateUIView(_ map: MKMapView, context: Context) {
         let c = context.coordinator
+        if recenterTick != c.recenterTick {
+            c.recenterTick = recenterTick
+            showMeAndFollowed(map)
+        }
         guard pins != c.shownPins else { return }
         c.shownPins = pins
 
@@ -173,6 +218,20 @@ private struct TraceMap: UIViewRepresentable {
         }
     }
 
+    // przycisk „Pokaż mnie i bliskich”: moja pozycja + pinezki bliskich, a bez nich anonimowe ślady
+    private func showMeAndFollowed(_ map: MKMapView) {
+        let followed = pins.filter(\.isFollowed)
+        var targets = followed.isEmpty ? pins : followed
+        if let me = map.userLocation.location {
+            targets.append(MapPin(id: "me", coordinate: me.coordinate, radius: 50, title: "", subtitle: "", isFollowed: false))
+        }
+        if targets.isEmpty {
+            map.setRegion(Self.fallbackRegion, animated: true)
+        } else {
+            fit(map, to: targets)
+        }
+    }
+
     private func fit(_ map: MKMapView, to pins: [MapPin]) {
         guard !pins.isEmpty else { return }
         var rect = MKMapRect.null
@@ -181,13 +240,14 @@ private struct TraceMap: UIViewRepresentable {
             let size = MKMapPointsPerMeterAtLatitude(pin.coordinate.latitude) * max(pin.radius, 100) * 2
             rect = rect.union(MKMapRect(x: point.x - size / 2, y: point.y - size / 2, width: size, height: size))
         }
-        let insets = UIEdgeInsets(top: 60, left: 40, bottom: 220, right: 40)
+        let insets = UIEdgeInsets(top: 60, left: 40, bottom: 280, right: 40)
         map.setVisibleMapRect(rect, edgePadding: insets, animated: true)
     }
 
     final class Coordinator: NSObject, MKMapViewDelegate {
         static let reuseId = "trace"
         var shownPins: [MapPin] = []
+        var recenterTick = 0
         var fittedKey = ""
         var didFitAnonymous = false
 
