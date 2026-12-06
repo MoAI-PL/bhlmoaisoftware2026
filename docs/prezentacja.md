@@ -97,6 +97,8 @@ Przebieg co do sekundy jest niżej w sekcji „Scenka”.
 - Wszędzie tryb samolotowy, a Bluetooth i Wi-Fi z powrotem włączone.
 - Tryb demo (30 s) włączony, ekrany nie gasną.
 - Bazy wyczyszczone (Diagnostyka → Wyczyść bazę).
+- **Mapa offline:** jeszcze z internetem, w sali, każdy otwiera zakładkę Mapa i chwilę przesuwa i przybliża okolicę. W trybie samolotowym MapKit pokazuje tylko podkład z pamięci, a bez tego mapa jest szara (tak było na teście o 01:57).
+- **GPS:** przed scenką telefony leżą chwilę przy oknie; w Diagnostyce GPS ma mieć dokładność poniżej 100 m (na teście był moment z ±1035 m po dłuższym czasie w budynku).
 - Na telefonie A imię „Ania”, u C (rodzina) Ania jest w Bliskich ze statusem „Brak sygnału w siatce (nie znaleziono nie znaczy zaginęła)”.
 - U C otwarta zakładka Bliscy, u B otwarta Diagnostyka.
 - C stoi po drugiej stronie sali, poza zasięgiem A (sprawdzić na próbie, w sali to ok. 20–30 m).

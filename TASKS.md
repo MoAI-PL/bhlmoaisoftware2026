@@ -59,6 +59,8 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O31 | P0 | Niezawodność wymiany: paczki tylko z 200 najnowszymi brakującymi wpisami (dziś przy ponad 200 wpisach telefon wysyła wszystko i GATT nie mieści się w 15 s), w trybie demo GATT ponawia połączenie po 10 s zamiast 30 s; ta sama zmiana w `shared/` z testem | O21 | `ios/Odnalezieni/Core/SightingStore.swift`, `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `shared/src/sync.ts`, `shared/test/sync.test.ts` | do sprawdzenia | Zuzanna | 00:38 | 00:41 |
 | O32 | P1 | Odporność na odmowy: bez zgody na Bluetooth, lokalizację albo aparat apka się nie wysypuje i mówi po polsku, co włączyć (Status, Bliscy, skaner QR); test na telefonie z odmowami | O24 | `ios/Odnalezieni/Views/StatusView.swift`, `FollowedView.swift`, `QRCodeViews.swift` | do sprawdzenia | Łukasz | 01:06 | 01:08 |
 | O33 | P1 | Test wymiany bez telefonów: model zasad z O21 i O31 (digest tylko przy brakach, zbieranie zmian przez 1 s, limit 200) na 3–5 telefonach w Node | O21, O31 | `shared/test/mesh.test.ts` | gotowe | Zuzanna | 00:58 | 01:01 |
+| O34 | P0 | Bateria i log z testu na 3 telefonach: GATT łączy się z tym samym telefonem co 10 s nawet bez nowych wpisów („Połączono/Rozłączono z ble-86fd” co 10 s, kilka „GATT: koniec czasu”); 10 s tylko po błędzie albo gdy coś przeszło, inaczej 30 s; do tego neutralny status „Widziano” zamiast „Widziana” (Łukasz też dostaje „Widziana”) | O31 | `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `ios/Odnalezieni/Core/Models.swift` | do wzięcia | Zuzanna | | |
+| O35 | P0 | Krótkie wyjście z apki (Centrum sterowania, zrzut ekranu, „Powrót do apki po 0 s” w logu) nie może zrywać Multipeer: restart tylko po tle dłuższym niż 5 s albo gdy nie ma połączonych telefonów; w Statusie poprawna odmiana „1 telefon / 2 telefony / 5 telefonów obok” i „wpis / wpisy / wpisów” | O30 | `ios/Odnalezieni/Core/MeshCoordinator.swift` (za zgodą Kamili), `ios/Odnalezieni/Views/StatusView.swift` | do wzięcia | Łukasz | | |
 
 ## Kiedy zadanie jest gotowe
 
@@ -97,3 +99,5 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O31 | przy ponad 200 wpisach wymiana GATT kończy się w 15 s, `npm test -w shared` przechodzi |
 | O32 | przy każdej odmowie widać jasny komunikat, apka działa dalej |
 | O33 | brak pętli, ślad dociera A → B → C, licznik wymian rośnie tylko przy nowych wpisach, `npm test -w shared` przechodzi |
+| O34 | przy 2 telefonach bez nowych wpisów GATT łączy się najwyżej co 30 s, w logu brak serii „koniec czasu”, przy osobie „Widziano …” |
+| O35 | po zrzucie ekranu i Centrum sterowania „Połączone telefony” się nie zerują, liczniki odmieniają się poprawnie |
