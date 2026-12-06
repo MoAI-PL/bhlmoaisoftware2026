@@ -82,13 +82,14 @@ Przebieg co do sekundy jest niżej w sekcji „Scenka”.
 ### 8. Wdrożenie
 
 **Na slajdzie:**
+- Na co dzień: koncerty, juwenalia, festiwale, maratony, stadiony, góry bez zasięgu. Tam sieć pada z przeciążenia, a ludzie gubią znajomych i dzieci.
 - Gmina lub wojewoda: apka jako część planu zarządzania kryzysowego.
 - Służby (policja, PCK) dostają token ratownika, nie konkurujemy z nimi.
 - Następne kroki: praca w tle, wersja na Androida, szyfrowanie pozycji.
 - Kod, README i symulator: github.com/MoAI-PL/bhlmoaisoftware2026
 - Moai Software: Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny
 
-**Mówimy:** „Dziękujemy. Chętnie odpowiemy na pytania.”
+**Mówimy:** „Apka kryzysowa, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni są przydatni na co dzień: na juwenaliach czy koncercie, gdzie przy tysiącach ludzi sieć i tak nie działa, znajomi i rodzice dzieci odnajdują się tą samą siatką. Kiedy przyjdzie blackout, apka jest już na telefonach. Dziękujemy. Chętnie odpowiemy na pytania.”
 
 ## Scenka (1:40–3:20)
 
@@ -134,4 +135,5 @@ Przebieg co do sekundy jest niżej w sekcji „Scenka”.
 - **Ograniczenia?** W prototypie apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - **Czym różnicie się od Bridgefy i Briar?** Tamte to komunikatory. My odnajdujemy ludzi i chronimy ich tożsamość, a przechodzień nie musi nic robić.
 - **Skąd pewność, że to działa?** Wczoraj w nocy zrobiliśmy test na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „widziana przed chwilą, ok. 5 m (1 skok)” na mapie. Symulator pokazuje to samo przy 150 osobach.
+- **Kto to zainstaluje przed kryzysem?** Ludzie instalują to, czego używają. Na koncertach, juwenaliach, festiwalach, maratonach i w górach sieć pada z przeciążenia albo jej nie ma, a ludzie gubią znajomych i dzieci. Organizator wydarzenia może polecić apkę na bilecie. Tak apka trafia na telefony, zanim przyjdzie blackout.
 - **Ile kosztuje wdrożenie?** Apka działa na telefonach, które ludzie już mają. Serwer skrzynki to jedna mała usługa, a cała reszta działa bez infrastruktury.
