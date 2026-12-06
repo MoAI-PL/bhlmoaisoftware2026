@@ -303,7 +303,7 @@ final class MeshCoordinator: ObservableObject {
         guard store.addOwn(sighting) != nil else {
             // ten sam status w tej samej minucie ma to samo id i już jest w bazie
             showToast("Już wysłane", "Ten status poszedł przed chwilą")
-            return false
+            return true
         }
         lastSentStatus = (status, now)
         addLog(.info, "Wysłano status „\(status.buttonTitle)” #\(hex.prefix(4))")
