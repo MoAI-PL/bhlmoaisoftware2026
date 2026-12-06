@@ -45,7 +45,7 @@ Gdy żadnego śladu nie ma, aplikacja pisze uczciwie: „Brak sygnału w siatce 
 
 ## Na prawdziwych telefonach
 
-Zrzuty z testu na trzech iPhone’ach. Telefon Kamili był w trybie samolotowym, a telefon Zuzanny ani razu nie był w jego zasięgu.
+Zrzuty z testu na trzech iPhone’ach. Telefon Kamili był w trybie samolotowym, a status dotarł do Zuzanny przez telefon Łukasza, co aplikacja pokazuje jako „2 skoki”.
 
 <table>
 <tr>
@@ -57,6 +57,10 @@ Zrzuty z testu na trzech iPhone’ach. Telefon Kamili był w trybie samolotowym,
 </table>
 
 Wszystkie zrzuty z opisem: [docs/screenshots](docs/screenshots/README.md).
+
+## Prezentacja i filmy
+
+W folderze [`prezentacja/`](prezentacja/README.md): prezentacja w PPTX i PDF, film 3D (20 s), nagranie testu na telefonach (1:54) i jego szybsza wersja (57 s).
 
 ## Prywatność w prostych słowach
 
@@ -120,7 +124,7 @@ Każdy telefon z aplikacją nadaje po Bluetooth zahaszowany identyfikator, któr
 |---|---|
 | `ios/` | aplikacja iOS w Swift: beacon BLE, wymiana Multipeer i GATT, baza wpisów, mapa, kody QR, Diagnostyka |
 | `shared/` | wzorcowa implementacja protokołu w TypeScript z testami i wektorami testowymi, z których korzysta też apka |
-| `app/` | webowy symulator siatki na mapie Warszawy: losowe skupiska ludzi i przechodnie, którzy łączą je w jedną siatkę (do 1500 osób); pokazuje, po ilu minutach ślad dociera do rodziny |
+| `app/` | webowy symulator siatki na mapie Warszawy: ludzie chodzą prawdziwymi ulicami wokół Dworca Wileńskiego i przenoszą ślad między skupiskami (do 1500 osób); pokazuje, po ilu minutach ślad dociera do rodziny |
 | `server/` | skrzynka śladów online (szczebel 3), przechowuje tylko hashe i kasuje je po 48 h |
 | `docs/` | [opis protokołu](docs/protokol.md) |
 
@@ -140,7 +144,7 @@ Najważniejsze szczegóły protokołu:
 | Budowanie iOS | XcodeGen, GitHub Actions (`macos-latest`) | XcodeGen: MIT |
 | Protokół (`shared/`) | TypeScript, Node.js (Web Crypto, `node:test`) | TypeScript: Apache 2.0, Node.js: MIT |
 | Symulator (`app/`) | React 18, Vite, Leaflet, Vitest | React: MIT, Vite: MIT, Leaflet: BSD-2-Clause, Vitest: MIT |
-| Mapa w symulatorze | kafelki OpenStreetMap | dane © współtwórcy OpenStreetMap, ODbL |
+| Mapa w symulatorze | kafelki OpenStreetMap, ulice i miejsca z OpenStreetMap zapisane w `app/src/sim/streets.ts` | dane © współtwórcy OpenStreetMap, ODbL |
 | Serwer (`server/`) | Node.js 22 (`node:http`, wbudowany `node:sqlite`), hosting Render | Node.js: MIT |
 | Wgrywanie na iPhone’a | Sideloadly, iTunes (sterowniki Apple dla Windows) | narzędzia zewnętrzne, nie są częścią repozytorium |
 
@@ -154,7 +158,7 @@ Wersja online: https://moai-pl.github.io/bhlmoaisoftware2026/
 
 Scenariusze:
 
-- **Skupiska ludzi w mieście** (domyślny): 220 osób w sześciu skupiskach o losowym położeniu i wielkości (przystanek, szkoła, schron, sklep, park, osiedle) na obszarze 760 × 420 m, plus przechodnie, którzy chodzą między nimi. Szukana osoba jest w jednym skupisku, rodzina w najdalszym. Skupiska to osobne siatki, dopóki przechodzień nie przeniesie śladu dalej; ślad dociera do rodziny najwyżej w 10 skokach jak w protokole. Mapa jest blisko, więc widać każde połączenie między telefonami.
+- **Skupiska ludzi w mieście** (domyślny): 220 osób na obszarze 760 × 420 m wokół Dworca Wileńskiego, na prawdziwych ulicach i w prawdziwych miejscach z OpenStreetMap. Ludzie chodzą chodnikami pojedynczo, parami albo w trójkę, zatrzymują się na przystankach, w sklepach, szkołach i na placach zabaw, a po kilku minutach idą dalej. Szukana osoba czeka przy dworcu, rodzina na skwerze ok. 500 m dalej. Skupiska to osobne siatki, dopóki przechodzień nie przeniesie śladu dalej; ślad dociera do rodziny najwyżej w 10 skokach jak w protokole.
 - **Ewakuacja dworca** i **ludzie rozproszeni po Pradze**: jak wcześniej, 50–200 osób.
 
 Lokalnie (Node.js 22+):
