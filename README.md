@@ -216,14 +216,18 @@ Podpis z darmowego Apple ID jest ważny 7 dni.
 
 ## Ograniczenia prototypu
 
-- Apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
-- Jedna wymiana przenosi najwyżej 200 najnowszych brakujących wpisów, żeby zmieściła się w kilka sekund przez sam Bluetooth i oszczędzała baterię. W dużym tłumie starszy ślad (np. sprzed 2 h) może przez to dotrzeć później albo wcale. Do wdrożenia: priorytet dla rzadkich i świeżych śladów.
-- Odległość z siły sygnału to zawsze przybliżenie, a pozycja to GPS telefonu, który zapisał ślad. W budynku GPS bywa niedokładny o setki metrów, apka to pokazuje.
-- Pozycja we wpisie nie jest szyfrowana. Przechodzień widzi współrzędne miejsca, ale nie wie, czyj to ślad. Do wdrożenia: szyfrowanie pozycji kluczem publicznym rodziny (Curve25519).
-- Status bliskiej osoby pokazuje się jako komunikat z wibracją w otwartej apce, w trybie demo. Do wdrożenia: powiadomienia systemowe, także gdy apka jest w tle.
-- Wpisy nie są podpisane. Identyfikatora nie da się podrobić bez sekretu, ale ktoś mógłby powtórzyć cudzy hash z fałszywą pozycją. Do wdrożenia: podpis telefonu, który zapisał ślad.
-- Mapa w trybie samolotowym pokazuje tylko podkład, który telefon wcześniej zapamiętał. Strzałka i odległość w „Szukaj w pobliżu” działają bez mapy.
-- Podpis z darmowego Apple ID jest ważny 7 dni.
+To prototyp z 24 godzin. Wiemy, czego jeszcze brakuje, i mamy plan:
+
+- **Aplikacja musi być otwarta.** iOS ogranicza Bluetooth w tle. Następny krok: praca w tle i wersja na Androida.
+- **Tylko iPhone.** Protokół nie zależy od telefonu i ma testy, więc Android musi tylko przejść te same testy.
+- **Odległość jest przybliżona.** Liczymy ją z siły sygnału Bluetooth, a w budynku GPS potrafi się mylić o setki metrów. Aplikacja zawsze pokazuje, jak stara jest informacja.
+- **Pozycja i wpisy nie są jeszcze szyfrowane ani podpisane.** Obcy nie wie, czyj to ślad, ale widzi miejsce. Do wdrożenia: szyfrowanie kluczem rodziny i podpis telefonu, który zapisał ślad.
+- **W dużym tłumie** jedna wymiana przenosi najwyżej 200 najnowszych śladów, żeby oszczędzać baterię. Starszy ślad może przez to dojść później.
+- **Mapa offline** pokazuje tylko to, co telefon zapamiętał wcześniej. Strzałka i odległość działają bez mapy.
+
+### Dlaczego iTunes i Sideloadly
+
+Nikt z nas nie ma Maca, a aplikację na iPhone’a zwykle wgrywa się z Xcode na macOS. Dlatego aplikację budujemy w chmurze (GitHub Actions na Macu), a na telefony wgrywamy ją z Windowsa przez Sideloadly. iTunes jest potrzebny tylko dlatego, że instaluje sterowniki Apple, bez których Windows nie widzi podłączonego iPhone’a. Darmowe konto Apple podpisuje aplikację na 7 dni. Następny krok to płatne konto deweloperskie i TestFlight z publicznym linkiem.
 
 ## Licencja
 
