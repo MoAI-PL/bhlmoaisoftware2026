@@ -102,7 +102,7 @@ Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu
 **Przygotowanie przed wejściem:**
 - Telefony Kamili i Łukasza z tą samą wersją apki, naładowane, Tryb niskiego zużycia i „Nie przeszkadzać” wyłączone.
 - U Kamili tryb samolotowy z włączonym z powrotem Bluetooth. Telefon Łukasza ma internet tylko do pokazania ekranu na rzutniku.
-- Na obu telefonach włączony Tryb demo (30 s), apka otwarta na ekranie.
+- Na wszystkich telefonach włączony Tryb demo (30 s), apka otwarta na ekranie. Bez trybu demo u rodziny telefon nie rozpozna Kamili, a komunikat o statusie się nie pokaże.
 - U Łukasza Kamila jest w Bliskich (QR zeskanowany wcześniej).
 - Ekran telefonu Łukasza na rzutniku: udostępnianie ekranu w rozmowie (Discord albo Teams) na laptopie przy rzutniku, sprawdzone na próbie.
 - Na próbie w tej sali sprawdzamy, z jakiej odległości ekran „Szukaj w pobliżu” jest zielony lub niebieski. Tam stoi Łukasz na starcie, zwykle 10–15 m od Kamili.
@@ -112,7 +112,7 @@ Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu
 |---|---|---|
 | 1:40 | Kamila stoi w rogu sali i pokazuje tryb samolotowy. Łukasz przy rzutniku, na ekranie jego zakładka Bliscy. | „Kamila nie ma sieci ani internetu. Łukasz to jej rodzina.” |
 | 1:50 | Kamila stuka „Potrzebuję pomocy”. | „Kamila jednym dotknięciem daje znać, że potrzebuje pomocy.” |
-| 2:00 | U Łukasza wibracja i powiadomienie, na liście „Prosi o pomoc, przed chwilą”. | „Wiadomość przyszła przez Bluetooth, bez masztów. Telefony obok podałyby ją dalej, ale przeczytać może tylko rodzina.” |
+| 2:00 | U Łukasza wibracja i duży komunikat u góry ekranu, na liście „Prosi o pomoc, przed chwilą”. | „Wiadomość przyszła przez Bluetooth, bez masztów. Telefony obok podałyby ją dalej, ale przeczytać może tylko rodzina.” |
 | 2:15 | Łukasz stuka „Szukaj w pobliżu”. Zielony napis „NA ŻYWO”. | „Teraz Łukasz jej szuka. W ruinach albo w tłumie nie widać, gdzie kto jest.” |
 | 2:25 | Łukasz idzie powoli do Kamili. Ekran zmienia się z niebieskiego przez żółty na czerwony, liczba metrów spada. | „Kolor i wibracje mówią, czy jest bliżej. Ciepło, cieplej…” |
 | 2:50 | Przy Kamili czerwony ekran „Tuż obok, rozejrzyj się”. | „Znalazł ją.” |
@@ -136,7 +136,7 @@ Do prezentacji wysyłanej mailem (link na slajdzie 4) i jako plan awaryjny w fin
 | 1 | Telefon Kamili w trybie samolotowym | „Kamila: brak sieci i internetu” | nagranie ekranu Kamili |
 | 2 | Kamila stuka „Potrzebuję pomocy” | „Jedno dotknięcie: daj znać bliskim” | nagranie ekranu Kamili |
 | 3 | Łukasz idzie obok Kamili i dalej do Zuzanny | „Obcy przechodzień przenosi anonimowy ślad” | kamera |
-| 4 | U Zuzanny powiadomienie, „Prosi o pomoc… (1 skok)” | „Rodzina dostaje wiadomość przez jeden skok” | nagranie ekranu Zuzanny |
+| 4 | U Zuzanny komunikat z wibracją, „Prosi o pomoc… (1 skok)” | „Rodzina dostaje wiadomość przez jeden skok” | nagranie ekranu Zuzanny |
 | 5 | Mapa z pinezką Kamili | „Gdzie i kiedy ją widziano” | nagranie ekranu Zuzanny |
 | 6 | „Szukaj w pobliżu”: przejście od niebieskiego do czerwonego | „Szukaj w pobliżu: ciepło-zimno po sygnale” | kamera i nagranie ekranu obok |
 | 7 | Bez sygnału: żółty „OSTATNI ZAPIS LOKALIZACJI” ze strzałką | „Bez sygnału: strzałka do ostatniego zapisu” | nagranie ekranu |
@@ -145,6 +145,8 @@ Do prezentacji wysyłanej mailem (link na slajdzie 4) i jako plan awaryjny w fin
 - Plik: na laptopie, na pendrivie i jako link (YouTube niepubliczny albo dysk z dostępem przez link) na slajdzie 4.
 
 ## Testy przed prezentacją
+
+Na wszystkich telefonach Tryb demo (30 s) i apka otwarta na ekranie. Komunikat o statusie bliskiego to baner w apce, nie powiadomienie systemowe.
 
 **Test 1 (Kamila szukana, Łukasz rodzina):** wykrycie bez klikania („Widziano przed chwilą”), trzy statusy i „Już wysłane” przy powtórce, „Szukaj w pobliżu” na 10–15 m (zapisać, przy ilu metrach jest żółto i czerwono), ostatni zapis lokalizacji po wyłączeniu Bluetooth u Kamili i powrót do „NA ŻYWO” po włączeniu, mapa, „Sprawdź online”. Przy okazji nagrania ekranu do filmiku i screeny do README.
 
