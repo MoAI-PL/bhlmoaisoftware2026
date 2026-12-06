@@ -75,7 +75,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O47 | P0 | Wgranie O40 na telefon Zuzanny i przygotowanie trzech telefonów do testów (instrukcja niżej) | O40 | – | w trakcie | Kamila | 08:36 | |
 | O48 | P0 | Test 1 i Test 2 na trzech telefonach według `docs/prezentacja.md`, nagrania ekranu do filmiku i zrzuty 01–08 | O47 | – | zablokowane | Kamila | | |
 | O49 | P0 | Zrzuty 01–08 w `docs/screenshots`, statusy O14–O40 po testach, zrzuty i nagrania przekazane Zuzannie do slajdu 5 i filmiku | O48 | `docs/screenshots/**`, `TASKS.md` | zablokowane | Kamila | | |
-| O50 | P1 | Symulator: realistyczne skupiska i ruch ludzi (ulice zamiast latania po polu, przystanki, wejścia, chodzenie grupkami, postoje), czytelniejszy wygląd siatki połączeń | O46 | nowe `app/src/sim/crowd.ts` i `app/src/sim/streets.ts` (ulice z OpenStreetMap), `app/src/sim/scenarios.ts`, `app/src/sim/engine.ts`, `app/src/sim/engine.test.ts`, `app/src/components/SimMap.tsx` | w trakcie | Łukasz | 08:47 | |
+| O50 | P1 | Symulator: realistyczne skupiska i ruch ludzi (ulice zamiast latania po polu, przystanki, wejścia, chodzenie grupkami, postoje), czytelniejszy wygląd siatki połączeń | O46 | nowe `app/src/sim/crowd.ts` i `app/src/sim/streets.ts` (ulice z OpenStreetMap), `app/src/sim/scenarios.ts`, `app/src/sim/engine.ts`, `app/src/sim/engine.test.ts`, `app/src/components/SimMap.tsx` | gotowe | Łukasz | 08:47 | 09:01 |
 | O51 | P1 | Scenariusz prezentacji bez stadionu: slajdy 3, 5, 6, 7 i 8 opisują symulator ze skupiskami, nowy zrzut na slajdzie 8 | O46 | `docs/prezentacja.md` | gotowe | Zuzanna | 08:52 | 08:56 |
 
 ## Kiedy zadanie jest gotowe
