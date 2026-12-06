@@ -43,6 +43,7 @@ final class MeshCoordinator: ObservableObject {
     // id osoby → jej hashe z ostatnich 48 h, przeliczane co okno
     private var matchIndex: [String: Set<String>] = [:]
     private var matchIndexWindow = -1
+    private var backgroundSince: Date?
 
     init() {
         let store = SightingStore()
@@ -88,6 +89,45 @@ final class MeshCoordinator: ObservableObject {
         matchTimer = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.rebuildMatchIndex(force: false) }
         }
+        observeAppLifecycle()
+    }
+
+    // MARK: - Tło i powrót do apki
+
+    // iOS wstrzymuje Bluetooth, Multipeer i GPS, gdy apka idzie w tło (blokada ekranu, inna apka).
+    // Po powrocie nic nie wznawia ich samo, więc robimy to tutaj.
+    private func observeAppLifecycle() {
+        let center = NotificationCenter.default
+        center.publisher(for: UIApplication.didEnterBackgroundNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in Task { @MainActor in self?.wentToBackground() } }
+            .store(in: &cancellables)
+        center.publisher(for: UIApplication.willEnterForegroundNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in Task { @MainActor in self?.resumeAfterBackground() } }
+            .store(in: &cancellables)
+    }
+
+    private func wentToBackground() {
+        backgroundSince = Date()
+        addLog(.info, "Apka w tle: iOS wstrzymuje Bluetooth i Multipeer")
+    }
+
+    func resumeAfterBackground() {
+        guard started else { return }
+        let seconds = backgroundSince.map { Int(Date().timeIntervalSince($0)) } ?? 0
+        backgroundSince = nil
+        addLog(.info, "Powrót do apki po \(seconds) s: wznawiam Bluetooth, Multipeer i GPS")
+
+        location.resume()
+        // Multipeer po tle zostaje z zerwaną sesją i wyłączonym wyszukiwaniem, więc startujemy od nowa
+        mesh.stop()
+        mesh.start()
+        // applyDemoMode odświeża beacon: nadawanie wraca, jeśli iOS je zatrzymał.
+        // Skanowanie CoreBluetooth wznawia się samo po powrocie na pierwszy plan.
+        applyDemoMode()
+        rebuildMatchIndex(force: true)
+        if online.isOnline { syncOnline() }
     }
 
     // MARK: - Profil i tryb demo
@@ -125,7 +165,15 @@ final class MeshCoordinator: ObservableObject {
 
     // MARK: - Bliscy
 
-    func addFollowed(_ person: FollowedPerson) {
+    enum AddResult {
+        case added
+        case updated
+        // token pominięty, bo osoba jest już dodana z kodu QR (sekret obejmuje każdy token)
+        case alreadyFollowed(name: String)
+    }
+
+    @discardableResult
+    func addFollowed(_ person: FollowedPerson) -> AddResult {
         let now = Clock.now
         let newIds = Self.knownIds(of: person, now: now)
 
@@ -140,16 +188,19 @@ final class MeshCoordinator: ObservableObject {
             let old = followed[index]
             if old.secretBase64 != nil && person.secretBase64 == nil {
                 addLog(.info, "\(old.name) już jest w Bliskich, token pominięty")
-                return
+                return .alreadyFollowed(name: old.name)
             }
             followed[index] = Self.merged(old, person)
             addLog(.info, "Zaktualizowano bliską osobę: \(person.name)")
-        } else {
-            followed.append(person)
-            addLog(.info, "Dodano bliską osobę: \(person.name)")
+            saveFollowed()
+            rebuildMatchIndex(force: true)
+            return .updated
         }
+        followed.append(person)
+        addLog(.info, "Dodano bliską osobę: \(person.name)")
         saveFollowed()
         rebuildMatchIndex(force: true)
+        return .added
     }
 
     // Hashe, po których rozpoznajemy osobę: z sekretu albo z tokenu (demo daje oba rozmiary okna)

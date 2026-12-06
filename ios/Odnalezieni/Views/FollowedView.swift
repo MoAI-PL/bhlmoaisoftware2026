@@ -139,12 +139,15 @@ struct FollowedView: View {
             return "To nie jest token ratownika"
         }
         guard expiresAt > Clock.now else { return "Ten token już wygasł" }
-        coordinator.addFollowed(FollowedPerson(
+        let result = coordinator.addFollowed(FollowedPerson(
             id: Self.stableId("r", tokens.joined()),
             name: label,
             rescueTokens: tokens,
             expiresAt: expiresAt
         ))
+        if case .alreadyFollowed(let name) = result {
+            return "\(name) już jest w Bliskich z kodu QR, token nie jest potrzebny"
+        }
         return nil
     }
 
