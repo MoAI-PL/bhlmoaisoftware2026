@@ -403,10 +403,11 @@ export class SimEngine {
     const angle = this.rand() * Math.PI * 2;
     const r = Math.sqrt(this.rand()) * p.tether;
     const half = this.area.sizeM / 2;
+    const halfY = (this.area.heightM ?? this.area.sizeM) / 2;
     const c = this.area.center;
     return {
       x: clamp(p.home.x + Math.cos(angle) * r, c.x - half, c.x + half),
-      y: clamp(p.home.y + Math.sin(angle) * r, c.y - half, c.y + half),
+      y: clamp(p.home.y + Math.sin(angle) * r, c.y - halfY, c.y + halfY),
     };
   }
 

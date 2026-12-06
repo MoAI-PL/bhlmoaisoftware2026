@@ -12,7 +12,7 @@ export const COLORS = {
   carrying: '#ffb020',
   mesh: '#d9bf94',
   tram: '#ffffff',
-  link: 'rgba(255, 176, 32, 0.22)',
+  link: 'rgba(255, 176, 32, 0.6)',
   grid: 'rgba(120, 150, 180, 0.18)',
   gridLabel: 'rgba(160, 185, 210, 0.55)',
 };
@@ -68,7 +68,7 @@ export function SimMap({ engine, effects }: Props) {
 
   useEffect(() => {
     const box = boxRef.current!;
-    const map = L.map(box, { zoomControl: true, attributionControl: true }).setView([AREA_CENTER.lat, AREA_CENTER.lon], 15);
+    const map = L.map(box, { zoomControl: true, attributionControl: true, zoomSnap: 0.25 }).setView([AREA_CENTER.lat, AREA_CENTER.lon], 15);
     mapRef.current = map;
 
     // kafelki tylko online; gdy się nie wczytają, zostaje ciemne tło z siatką
@@ -106,7 +106,8 @@ export function SimMap({ engine, effects }: Props) {
       return;
     }
     const { nw, se } = areaCorners(engine.area);
-    map.fitBounds([nw, se], { animate: false, padding: [10, 10] });
+    // u góry miejsce na kafelki z licznikami, żeby nie zasłaniały skupisk
+    map.fitBounds([nw, se], { animate: false, paddingTopLeft: [4, 130], paddingBottomRight: [4, 40] });
   }, [engine]);
 
   return (
@@ -138,12 +139,12 @@ function drawFrame(map: L.Map, canvas: HTMLCanvasElement, engine: SimEngine | nu
   const people = engine.view();
   const pt = (lat: number, lon: number) => map.latLngToContainerPoint([lat, lon]);
 
-  // cienkie linie między telefonami w zasięgu, jedna ścieżka na całą siatkę
+  // linie między telefonami w zasięgu, jedna ścieżka na całą siatkę
   if (engine.mesh) {
     const links = engine.currentLinks();
     const screen = people.map((p) => pt(p.lat, p.lon));
     ctx.strokeStyle = COLORS.link;
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     for (let k = 0; k < links.length; k += 2) {
       const a = screen[links[k]];
@@ -225,8 +226,9 @@ function metersToLon(m: number): number {
 
 function areaCorners(area: Area): { nw: L.LatLngTuple; se: L.LatLngTuple } {
   const half = area.sizeM / 2;
-  const nw = toLatLon({ x: area.center.x - half, y: area.center.y + half });
-  const se = toLatLon({ x: area.center.x + half, y: area.center.y - half });
+  const halfY = (area.heightM ?? area.sizeM) / 2;
+  const nw = toLatLon({ x: area.center.x - half, y: area.center.y + halfY });
+  const se = toLatLon({ x: area.center.x + half, y: area.center.y - halfY });
   return { nw: [nw.lat, nw.lon], se: [se.lat, se.lon] };
 }
 

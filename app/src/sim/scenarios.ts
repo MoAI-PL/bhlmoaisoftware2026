@@ -25,6 +25,8 @@ export interface Placement {
 export interface Area {
   center: Point;
   sizeM: number;
+  // wysokość obszaru, gdy jest prostokątny (domyślnie kwadrat sizeM × sizeM)
+  heightM?: number;
 }
 
 export interface Scenario {
@@ -96,86 +98,64 @@ const stationEvacuation: Scenario = {
   },
 };
 
-// Punkt w metrach względem AREA_CENTER z prawdziwych współrzędnych
-export function fromLatLon(lat: number, lon: number): Point {
-  const metersPerDegLon = METERS_PER_DEG_LAT * Math.cos((AREA_CENTER.lat * Math.PI) / 180);
-  return { x: (lon - AREA_CENTER.lon) * metersPerDegLon, y: (lat - AREA_CENTER.lat) * METERS_PER_DEG_LAT };
-}
+const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
-function lerp(a: Point, b: Point, t: number): Point {
-  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
-}
+// Nazwy skupisk w bierniku do komunikatu „Przechodzień połączył …”
+const CLUSTER_NAMES = ['przystanek', 'szkołę', 'schron', 'sklep', 'park', 'osiedle'];
+export const CLUSTERS_AREA_M = 760;
+export const CLUSTERS_HEIGHT_M = 420;
 
-// Prawdziwe miejsca (OpenStreetMap): przystanek przy Muzeum Narodowym, Most Poniatowskiego nad Wisłą,
-// przystanek na praskim końcu mostu pod PGE Narodowym i sam stadion
-export const CITY: Record<'museumStop' | 'bridge' | 'stadiumStop' | 'stadium' | 'stadiumGate', Point> = {
-  stadiumGate: { x: 0, y: 0 },
-  museumStop: fromLatLon(52.23169, 21.02477),
-  bridge: fromLatLon(52.23565, 21.03829),
-  stadiumStop: fromLatLon(52.23678, 21.0445),
-  stadium: fromLatLon(52.23944, 21.04556),
-};
-// wyjście z trybun w stronę ronda, na skraju stadionu
-CITY.stadiumGate = lerp(CITY.stadium, CITY.stadiumStop, 0.4);
-
-// środek obszaru między przystankami i punkty względem niego (zachód to lewy brzeg Wisły)
-const CITY_CENTER = lerp(CITY.museumStop, CITY.stadiumStop, 0.5);
-const around = (dx: number, dy: number): Point => ({ x: CITY_CENTER.x + dx, y: CITY_CENTER.y + dy });
-
-export const TRAM_SPEED = 7;
-export const STADIUM_RADIUS = 130;
-
-// Miasto w czasie alarmu: ludzie w skupiskach po obu stronach Wisły, tramwaj jedzie przez most
-// pod stadion. Szukana osoba czeka na przystanku przy Muzeum, rodzina jest na meczu na trybunie
-// od strony mostu (ślad może zrobić najwyżej 10 skoków, jak w protokole).
-const cityAlarm: Scenario = {
-  id: 'miasto-alarm',
-  label: 'Miasto w czasie alarmu',
+// Skupiska ludzi w mieście: kilka skupisk w losowych miejscach, między nimi chodzą przechodnie.
+// Obszar jest szerszy niż wyższy, żeby na ekranie 16:9 mapa była blisko i było widać połączenia.
+// Szukana osoba jest w jednym skupisku, rodzina w najdalszym (ślad może zrobić najwyżej 10 skoków).
+const clusters: Scenario = {
+  id: 'skupiska',
+  label: 'Skupiska ludzi w mieście',
   mesh: true,
-  area: { center: CITY_CENTER, sizeM: 2000 },
-  people: 600,
-  speed: 10,
+  area: { center: { x: 0, y: 0 }, sizeM: CLUSTERS_AREA_M, heightM: CLUSTERS_HEIGHT_M },
+  people: 220,
+  speed: 20,
   place(count, rand) {
-    const out: Placement[] = [
-      { role: 'lost', start: near(CITY.museumStop, 10, rand), tether: 12, speed: 0.4, cluster: 'przystanek przy Muzeum' },
-      { role: 'family', start: near(lerp(CITY.stadium, CITY.stadiumStop, 0.42), 12, rand), tether: 4, speed: 0.3, cluster: 'stadion' },
-    ];
-    const route = [CITY.museumStop, CITY.bridge, CITY.stadiumStop];
-    const add = (n: number, make: () => Placement) => {
-      for (let i = 0; i < n && out.length < count; i++) out.push(make());
-    };
-    const rest = count - out.length;
-    // kilka osób w tramwaju rusza z przystanku przy Muzeum
-    add(6, () => ({ role: 'walker', start: near(CITY.museumStop, 2, rand), speed: TRAM_SPEED, route, stops: [0, 2], cluster: 'tramwaj' }));
-    add(Math.round(rest * 0.45), () => ({ role: 'walker', start: near(CITY.stadium, STADIUM_RADIUS, rand), tether: 4, speed: 0.3, cluster: 'stadion' }));
-    // kibice idą szeroką ławą od trybun na przystanek pod stadionem
-    add(Math.round(rest * 0.1), () => {
-      const p = lerp(CITY.stadiumGate, CITY.stadiumStop, rand());
-      return { role: 'walker', start: near(p, 12, rand), tether: 8, speed: 0.8, cluster: 'stadion' };
-    });
-    add(Math.round(rest * 0.05), () => ({ role: 'walker', start: near(CITY.stadiumStop, 18, rand), tether: 6, speed: 0.5, cluster: 'stadion' }));
-    add(Math.round(rest * 0.05), () => ({ role: 'walker', start: near(CITY.museumStop, 18, rand), tether: 6, speed: 0.5, cluster: 'przystanek przy Muzeum' }));
-    // inne skupiska, do których tramwaj nie dojeżdża
-    const others: [Point, number, string][] = [
-      [around(-750, 350), 0.08, 'szkołę'],
-      [around(850, -350), 0.08, 'osiedle'],
-      [around(-300, -700), 0.06, 'schron'],
-    ];
-    for (const [c, share, label] of others) {
-      add(Math.round(rest * share), () => ({ role: 'walker', start: near(c, 60, rand), tether: 15, speed: 0.6, cluster: label }));
+    const halfX = CLUSTERS_AREA_M / 2 - 60;
+    const halfY = CLUSTERS_HEIGHT_M / 2 - 50;
+    const centers: Point[] = [];
+    for (let tries = 0; centers.length < CLUSTER_NAMES.length && tries < 2000; tries++) {
+      const c = { x: (rand() * 2 - 1) * halfX, y: (rand() * 2 - 1) * halfY };
+      if (centers.every((o) => dist(o, c) > 140)) centers.push(c);
     }
-    // reszta to ludzie na ulicach w małych grupkach po obu stronach rzeki
-    const streets = [around(-850, -250), around(-550, -650), around(750, -700), around(-250, 450)];
+    const lostAt = 0;
+    let familyAt = 1;
+    centers.forEach((c, i) => {
+      if (dist(c, centers[lostAt]) > dist(centers[familyAt], centers[lostAt])) familyAt = i;
+    });
+    const name = (i: number) => CLUSTER_NAMES[i];
+    const out: Placement[] = [
+      { role: 'lost', start: near(centers[lostAt], 8, rand), tether: 6, speed: 0.4, cluster: name(lostAt) },
+      { role: 'family', start: near(centers[familyAt], 8, rand), tether: 4, speed: 0.3, cluster: name(familyAt) },
+    ];
+    const rest = count - out.length;
+    // przechodnie: chodzą po całym obszarze i przenoszą ślad między skupiskami
+    const walkers = Math.max(3, Math.round(rest * 0.16));
+    for (let i = 0; i < walkers; i++) {
+      out.push({ role: 'walker', start: near({ x: 0, y: 0 }, halfY, rand), tether: CLUSTERS_AREA_M, speed: 1.4, cluster: 'ulicę' });
+    }
+    // reszta w skupiskach o losowej wielkości i promieniu
+    const weights = centers.map(() => 0.6 + rand() * 0.8);
+    const radii = centers.map(() => 26 + rand() * 22);
+    const total = weights.reduce((a, b) => a + b, 0);
     let k = 0;
     while (out.length < count) {
-      const c = streets[k++ % streets.length];
-      out.push({ role: 'walker', start: near(c, 120, rand), tether: 40, speed: 1.2, cluster: 'ulicę' });
+      // losowanie skupiska według wag
+      let r = rand() * total;
+      k = 0;
+      while (k < weights.length - 1 && r > weights[k]) r -= weights[k++];
+      out.push({ role: 'walker', start: near(centers[k], radii[k], rand), tether: 10, speed: 0.5, cluster: name(k) });
     }
     return out;
   },
 };
 
-export const SCENARIOS: Scenario[] = [scattered, stationEvacuation, cityAlarm];
+export const SCENARIOS: Scenario[] = [scattered, stationEvacuation, clusters];
 
 export const DEFAULT_AREA: Area = { center: { x: 0, y: 0 }, sizeM: AREA_SIZE_M };
 

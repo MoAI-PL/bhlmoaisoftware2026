@@ -11,7 +11,7 @@ import './styles.css';
 const STATS_EVERY_MS = 200;
 // jedna klatka nie przesuwa symulacji o więcej niż tyle sekund rzeczywistych
 const MAX_FRAME_S = 0.1;
-const START_SCENARIO = 'miasto-alarm';
+const START_SCENARIO = 'skupiska';
 
 interface Settings {
   people: number;
@@ -20,7 +20,7 @@ interface Settings {
 }
 
 export function App() {
-  // na start miasto w czasie alarmu; stare scenariusze są pod przyciskami
+  // na start skupiska ludzi w mieście; pozostałe scenariusze są pod przyciskami
   const [settings, setSettings] = useState<Settings>(() => {
     const city = scenarioById(START_SCENARIO);
     return { people: city.people ?? DEFAULT_CONFIG.people, rangeM: DEFAULT_CONFIG.rangeM, scenarioId: city.id };

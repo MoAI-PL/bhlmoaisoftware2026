@@ -82,14 +82,9 @@ export function StatsPanel({ stats, people, mesh }: Props) {
           <i style={{ background: COLORS.carrying }} /> niesie ślad A
         </li>
         {mesh && (
-          <>
-            <li>
-              <i style={{ background: COLORS.mesh }} /> w największej siatce
-            </li>
-            <li>
-              <i style={{ background: COLORS.tram }} /> tramwaj
-            </li>
-          </>
+          <li>
+            <i style={{ background: COLORS.mesh }} /> w największej siatce
+          </li>
         )}
       </ul>
 

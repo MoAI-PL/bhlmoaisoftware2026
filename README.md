@@ -2,7 +2,7 @@
 
 **Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Bez internetu i bez masztów.**
 
-[![Symulator: tramwaj przez Most Poniatowskiego łączy Stadion Narodowy z resztą siatki, ślad dociera do rodziny](docs/screenshots/symulator-miasto.jpg)](https://moai-pl.github.io/bhlmoaisoftware2026/)
+[![Symulator: skupiska ludzi połączone w siatki, przechodnie przenoszą ślad między nimi, aż dotrze do rodziny](docs/screenshots/symulator-skupiska.jpg)](https://moai-pl.github.io/bhlmoaisoftware2026/)
 
 **[▶ Otwórz symulator w przeglądarce](https://moai-pl.github.io/bhlmoaisoftware2026/)** · [Jak to działa](#jak-to-działa-w-trzech-krokach) · [Uruchom u siebie](#instalacja-i-uruchomienie)
 
@@ -30,7 +30,7 @@ Apple Find My i Google Find My Device szukają rzeczy, a nie ludzi, i potrzebuj�
 2. 🤝 **Obcy pomagają, nie wiedząc komu.** Telefon przechodnia zapisuje „widziałem ten sygnał tu i teraz” i podaje dalej kolejnym telefonom: w schronie, na ulicy, w tramwaju.
 3. 👪 **Rodzina dostaje ślad.** Tylko Twoi bliscy, którzy wcześniej zeskanowali Twój kod QR, rozpoznają go: „Widziano 3 min temu, ok. 400 m na północ”.
 
-**Przykład z symulatora:** szukana osoba czeka na przystanku przy Muzeum Narodowym, a jej rodzina jest na meczu na Stadionie Narodowym, po drugiej stronie Wisły. Dopóki nikt nie przejedzie przez rzekę, to dwa osobne światy. Wystarczy jeden pasażer tramwaju na Moście Poniatowskiego: w chwili, gdy dojeżdża pod stadion, 360 osób dołącza do siatki, a ślad po kilku sekundach jest u rodziny.
+**Przykład z symulatora:** ludzie w mieście stoją w kilku skupiskach: na przystanku, w schronie, przy sklepie. Telefony w jednym skupisku od razu łączą się w siatkę, ale skupiska są od siebie za daleko na Bluetooth. Łączą je przechodnie: kto przejdzie z jednego skupiska do drugiego, przenosi ślad. Szukana osoba jest w jednym skupisku, rodzina w innym, a ślad dociera do rodziny w kilku skokach.
 
 ## Co potrafi aplikacja
 
@@ -55,8 +55,8 @@ Aplikacja, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odna
 
 ## Sprawdź w minutę
 
-1. Otwórz [symulator](https://moai-pl.github.io/bhlmoaisoftware2026/). Scenariusz „Miasto w czasie alarmu” rusza sam.
-2. Patrz na tramwaj na Moście Poniatowskiego. Po ok. 25 sekundach dojeżdża pod stadion, licznik „połączeni w jednej siatce” skacze, a na dole pojawia się „Ślad dotarł do rodziny”.
+1. Otwórz [symulator](https://moai-pl.github.io/bhlmoaisoftware2026/). Scenariusz „Skupiska ludzi w mieście” rusza sam.
+2. Patrz na pomarańczowe linie: to telefony w zasięgu Bluetooth. Gdy przechodzień połączy dwa skupiska, na górze pojawia się komunikat, a po ok. minucie na dole „Ślad dotarł do rodziny”.
 3. Przyciskami po prawej przełączysz inne scenariusze, a suwakami zmienisz liczbę ludzi, zasięg Bluetooth i tempo.
 
 ## Kto to zrobił
@@ -105,7 +105,7 @@ Każdy telefon z aplikacją nadaje po Bluetooth zahaszowany identyfikator, któr
 |---|---|
 | `ios/` | aplikacja iOS w Swift: beacon BLE, wymiana Multipeer i GATT, baza wpisów, mapa, kody QR, Diagnostyka |
 | `shared/` | wzorcowa implementacja protokołu w TypeScript z testami i wektorami testowymi, z których korzysta też apka |
-| `app/` | webowy symulator siatki na mapie Warszawy: skupiska do 1500 osób i tramwaj, który łączy stadion z resztą siatki; pokazuje, po ilu minutach ślad dociera do rodziny |
+| `app/` | webowy symulator siatki na mapie Warszawy: losowe skupiska ludzi i przechodnie, którzy łączą je w jedną siatkę (do 1500 osób); pokazuje, po ilu minutach ślad dociera do rodziny |
 | `server/` | skrzynka śladów online (szczebel 3), przechowuje tylko hashe i kasuje je po 48 h |
 | `docs/` | [opis protokołu](docs/protokol.md) |
 
@@ -139,7 +139,7 @@ Wersja online: https://moai-pl.github.io/bhlmoaisoftware2026/
 
 Scenariusze:
 
-- **Miasto w czasie alarmu** (domyślny): ludzie w skupiskach po obu stronach Wisły (przystanek przy Muzeum Narodowym, szkoła, schron, osiedle, ulice, stadion z meczem). Szukana osoba czeka na przystanku, rodzina jest na stadionie. Skupiska to osobne siatki, dopóki tramwaj nie przejedzie przez Most Poniatowskiego pod stadion; wtedy cały stadion dołącza do siatki, a ślad dociera do rodziny w kilka sekund, najwyżej w 10 skokach jak w protokole.
+- **Skupiska ludzi w mieście** (domyślny): 220 osób w sześciu skupiskach o losowym położeniu i wielkości (przystanek, szkoła, schron, sklep, park, osiedle) na obszarze 760 × 420 m, plus przechodnie, którzy chodzą między nimi. Szukana osoba jest w jednym skupisku, rodzina w najdalszym. Skupiska to osobne siatki, dopóki przechodzień nie przeniesie śladu dalej; ślad dociera do rodziny najwyżej w 10 skokach jak w protokole. Mapa jest blisko, więc widać każde połączenie między telefonami.
 - **Ewakuacja dworca** i **ludzie rozproszeni po Pradze**: jak wcześniej, 50–200 osób.
 
 Lokalnie (Node.js 22+):
