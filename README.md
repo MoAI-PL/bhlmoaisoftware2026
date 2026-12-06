@@ -225,10 +225,6 @@ Podpis z darmowego Apple ID jest ważny 7 dni.
 - Mapa w trybie samolotowym pokazuje tylko podkład, który telefon wcześniej zapamiętał. Strzałka i odległość w „Szukaj w pobliżu” działają bez mapy.
 - Podpis z darmowego Apple ID jest ważny 7 dni.
 
-## Postęp prac
-
-Tablica zadań: [`TASKS.md`](TASKS.md).
-
 ## Licencja
 
 MIT, pełny tekst w pliku [`LICENSE`](LICENSE).
