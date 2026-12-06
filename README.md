@@ -114,6 +114,13 @@ Podpis z darmowego Apple ID jest ważny 7 dni.
 4. Włącz tryb samolotowy z włączonym Bluetooth i Wi-Fi. Gdy telefony są blisko siebie, ślad przechodzi od osoby szukanej przez przechodnia do rodziny i pojawia się na mapie.
 5. Zakładka Diagnostyka pokazuje na żywo nadawane i odebrane identyfikatory, połączenia i wymiany.
 
+## Ograniczenia prototypu
+
+- Apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
+- Jedna wymiana przenosi najwyżej 200 najnowszych brakujących wpisów, żeby zmieściła się w kilka sekund przez sam Bluetooth i oszczędzała baterię. W dużym tłumie starszy ślad (np. sprzed 2 h) może przez to dotrzeć później albo wcale. Do wdrożenia: priorytet dla rzadkich i świeżych śladów.
+- Odległość z siły sygnału to zawsze przybliżenie, a pozycja to GPS telefonu, który zapisał ślad.
+- Podpis z darmowego Apple ID jest ważny 7 dni.
+
 ## Postęp prac
 
 Tablica zadań: [`TASKS.md`](TASKS.md).
