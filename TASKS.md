@@ -79,6 +79,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O51 | P1 | Scenariusz prezentacji bez stadionu: slajdy 3, 5, 6, 7 i 8 opisują symulator ze skupiskami, nowy zrzut na slajdzie 8 | O46 | `docs/prezentacja.md` | gotowe | Zuzanna | 08:52 | 08:56 |
 | O52 | P0 | Film 3D do maila: wszystko w szarościach, połączeni ludzie i linie połączeń w mocnym kolorze widocznym z daleka, maks. 20 s | – | poza repo (`odnalezieni-3d-mail.mp4`) | do sprawdzenia | Łukasz | 09:30 | 09:39 |
 | O53 | P0 | Prezentacja od nowa (zamiast obecnej, która wygląda sztucznie i jest niezrozumiała dla widowni): prosta historia pod jury, duże obrazy, mało tekstu, miejsca na zrzuty z testów | – | poza repo (`Odnalezieni.pptx`) | do sprawdzenia | Łukasz | 09:30 | 09:39 |
+| O54 | P0 | Prezentacja i filmy w repo, żeby cała drużyna pracowała na tej samej wersji: PPTX ze zrzutami na slajdzie 5 i poprawionym slajdem 7, PDF, film 3D, filmik z testów i jego szybka wersja na finał | O53 | nowy folder `prezentacja/` | w toku | Kamila | 11:11 | – |
 
 ## Kiedy zadanie jest gotowe
 
@@ -137,6 +138,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O51 | w `docs/prezentacja.md` nie ma stadionu ani tramwaju w opisie slajdów i symulatora; opis filmu 3D bez zmian |
 | O52 | film trwa najwyżej 20 s, z daleka widać, kto jest połączony, a reszta jest szara |
 | O53 | 10 slajdów najwyżej, każdy czytelny z końca sali w 3 sekundy, zrzuty z testów na swoich miejscach, PDF i PPTX |
+| O54 | w `prezentacja/` są PPTX, PDF i trzy filmy, opis w `prezentacja/README.md` |
 
 ## Plan dnia (niedziela)
 
