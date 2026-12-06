@@ -432,3 +432,56 @@ button.scenario.active {
     font-size: 0.9rem;
   }
 }
+
+/* telefon: kafelki w jednym rzędzie, żeby nie zasłaniały tramwaju i stadionu */
+@media (max-width: 520px) {
+  .layout {
+    grid-template-rows: auto 64vh auto;
+  }
+
+  .hud {
+    padding: 6px 6px 22px 46px;
+  }
+
+  .hud-tiles {
+    gap: 4px;
+  }
+
+  .hud-tile {
+    padding: 3px 7px;
+    border-radius: 9px;
+  }
+
+  .hud-tile span {
+    font-size: 0.58rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hud-tile strong {
+    font-size: 1.2rem;
+  }
+
+  .hud-tile small {
+    font-size: 0.7rem;
+  }
+
+  .hud-merge {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+
+  .hud-banner {
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .hud-banner strong,
+  .hud-banner.found strong {
+    font-size: 1.05rem;
+  }
+
+  .hud-banner span,
+  .hud-banner.found span {
+    font-size: 0.75rem;
+  }
+}

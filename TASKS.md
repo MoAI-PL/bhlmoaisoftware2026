@@ -70,7 +70,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O42 | P1 | Symulator: skupiska ludzi w mieście, siatka wszyscy-ze-wszystkimi, tramwaj przez Most Poniatowskiego łączy stadion z resztą siatki; nowy scenariusz „Miasto w czasie alarmu”, stare bez zmian | O41 | `app/src/sim/engine.ts`, `app/src/sim/scenarios.ts`, `app/src/sim/engine.test.ts`, `app/src/components/**`, `app/src/App.tsx`, `app/src/styles.css`, `docs/prezentacja.md`, `README.md` (symulator) | gotowe | Zuzanna | 06:32 | 07:04 |
 | O43 | P1 | README przyjazny dla każdego: wstęp z historią, „jak to działa” w trzech krokach prostym językiem, zrzut symulatora na górze; część techniczna bez zmian w treści, niżej | O42 | `README.md`, nowy `docs/screenshots/symulator-miasto.jpg` | gotowe | Zuzanna | 07:19 | 07:21 |
 | O44 | P1 | Plan prezentacji: przez cały czas mówi Zuzanna (Kamila i Łukasz grają w pokazie i obsługują symulator), slajd 5 z kadrami z filmu 3D, dopóki nie ma zrzutów z testu | O43 | `docs/prezentacja.md` | gotowe | Zuzanna | 07:23 | 07:26 |
-| O45 | P2 | Symulator na telefonie: mniejsze kafelki z liczbami i wyższa mapa poniżej 520 px, żeby kafelki nie zasłaniały tramwaju i stadionu | O42 | `app/src/styles.css` | w trakcie | Zuzanna | 07:27 | |
+| O45 | P2 | Symulator na telefonie: mniejsze kafelki z liczbami i wyższa mapa poniżej 520 px, żeby kafelki nie zasłaniały tramwaju i stadionu | O42 | `app/src/styles.css` | gotowe | Zuzanna | 07:27 | 07:27 |
 
 ## Kiedy zadanie jest gotowe
 
