@@ -67,12 +67,12 @@ Najważniejsze szczegóły protokołu:
 | Aplikacja iOS | Swift 5, SwiftUI, CoreBluetooth, MultipeerConnectivity, Network, CoreLocation, CryptoKit, MapKit, AVFoundation, CoreImage (tylko frameworki Apple, zero zewnętrznych bibliotek) | frameworki Apple na licencji Apple SDK |
 | Budowanie iOS | XcodeGen, GitHub Actions (`macos-latest`) | XcodeGen: MIT |
 | Protokół (`shared/`) | TypeScript, Node.js (Web Crypto, `node:test`) | TypeScript: Apache 2.0, Node.js: MIT |
-| Symulator (`app/`) | React 18, Vite, Leaflet, react-leaflet, Vitest | React: MIT, Vite: MIT, Leaflet: BSD-2-Clause, react-leaflet: Hippocratic License 2.1, Vitest: MIT |
+| Symulator (`app/`) | React 18, Vite, Leaflet, Vitest | React: MIT, Vite: MIT, Leaflet: BSD-2-Clause, Vitest: MIT |
 | Mapa w symulatorze | kafelki OpenStreetMap | dane © współtwórcy OpenStreetMap, ODbL |
 | Serwer (`server/`) | Node.js 22 (`node:http`, wbudowany `node:sqlite`), hosting Render | Node.js: MIT |
 | Wgrywanie na iPhone’a | Sideloadly, iTunes (sterowniki Apple dla Windows) | narzędzia zewnętrzne, nie są częścią repozytorium |
 
-Nasz kod jest na licencji MIT.
+Nasz kod jest na licencji MIT, pełny tekst w pliku [`LICENSE`](LICENSE).
 
 ## Instalacja i uruchomienie
 
