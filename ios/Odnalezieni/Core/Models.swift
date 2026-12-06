@@ -25,6 +25,33 @@ enum Proto {
 
 // MARK: - Wpis „widziałem”
 
+// Status, który szukana osoba wysyła sama („Daj znać bliskim”)
+enum PersonStatus: String, Codable, CaseIterable, Hashable {
+    case ok
+    case help
+    case medical
+
+    // Przycisk u osoby, która wysyła
+    var buttonTitle: String {
+        switch self {
+        case .ok: return "Wszystko w porządku"
+        case .help: return "Potrzebuję pomocy"
+        case .medical: return "Potrzebna pomoc medyczna"
+        }
+    }
+
+    // Tekst u bliskich
+    var familyText: String {
+        switch self {
+        case .ok: return "Daje znać: wszystko w porządku"
+        case .help: return "Prosi o pomoc"
+        case .medical: return "Potrzebna pomoc medyczna"
+        }
+    }
+
+    var isUrgent: Bool { self != .ok }
+}
+
 struct Sighting: Codable, Hashable, Identifiable {
     var id: String
     var beaconIdHex: String
@@ -35,6 +62,8 @@ struct Sighting: Codable, Hashable, Identifiable {
     var rssi: Double
     var hops: Int
     var expiresAt: Int
+    // tylko we wpisie, który osoba wysłała sama; starsze wersje apki to pole pomijają
+    var status: PersonStatus?
 
     static func make(
         beaconIdHex: String,
@@ -43,10 +72,13 @@ struct Sighting: Codable, Hashable, Identifiable {
         lon: Double,
         accuracyM: Double,
         rssi: Double,
-        hops: Int = 0
+        hops: Int = 0,
+        status: PersonStatus? = nil
     ) -> Sighting {
-        Sighting(
-            id: CryptoEngine.sightingId(beaconIdHex: beaconIdHex, seenAt: seenAt),
+        // wpis ze statusem ma inne id niż „widziałem” z tej samej minuty, żeby się nie nadpisały
+        let idSource = beaconIdHex + (status?.rawValue ?? "")
+        return Sighting(
+            id: CryptoEngine.sightingId(beaconIdHex: idSource, seenAt: seenAt),
             beaconIdHex: beaconIdHex,
             seenAt: seenAt,
             lat: lat,
@@ -54,7 +86,8 @@ struct Sighting: Codable, Hashable, Identifiable {
             accuracyM: accuracyM,
             rssi: rssi,
             hops: hops,
-            expiresAt: seenAt + Proto.sightingTTLSeconds
+            expiresAt: seenAt + Proto.sightingTTLSeconds,
+            status: status
         )
     }
 
@@ -281,6 +314,9 @@ enum Labels {
     static func status(_ sighting: Sighting?, now: Int) -> String {
         guard let s = sighting else { return noSignal }
         let when = ago(seconds: max(0, now - s.seenAt))
+        if let personStatus = s.status {
+            return "\(personStatus.familyText), \(when) (\(hops(s.hops)))"
+        }
         return "Widziano \(when), \(distance(meters: s.distanceMeters)) (\(hops(s.hops)))"
     }
 }

@@ -31,6 +31,9 @@ final class BeaconManager: NSObject, ObservableObject {
     // beaconIdHex → kiedy ostatnio słyszany, do licznika „telefony obok”
     private var lastHeard: [String: Date] = [:]
 
+    // beaconIdHex → wygładzone RSSI i czas ostatniego odczytu, do ekranu „Szukaj w pobliżu”
+    private(set) var liveSignal: [String: (rssi: Double, at: Date)] = [:]
+
     private let saveInterval: TimeInterval = 60
     private let nearbyWindow: TimeInterval = 30
 
@@ -128,6 +131,12 @@ final class BeaconManager: NSObject, ObservableObject {
         guard rssi < 0 else { return }
         let now = Date()
         lastHeard[hex] = now
+        // średnia krocząca, bo pojedyncze odczyty RSSI skaczą o kilka dBm
+        if let prev = liveSignal[hex], now.timeIntervalSince(prev.at) < 5 {
+            liveSignal[hex] = (prev.rssi * 0.7 + rssi * 0.3, now)
+        } else {
+            liveSignal[hex] = (rssi, now)
+        }
 
         if let last = lastSaved[hex], now.timeIntervalSince(last) < saveInterval { return }
         lastSaved[hex] = now
@@ -157,6 +166,7 @@ final class BeaconManager: NSObject, ObservableObject {
         let now = Date()
         lastHeard = lastHeard.filter { now.timeIntervalSince($0.value) < nearbyWindow }
         lastSaved = lastSaved.filter { now.timeIntervalSince($0.value) < saveInterval }
+        liveSignal = liveSignal.filter { now.timeIntervalSince($0.value.at) < nearbyWindow }
         if nearbyCount != lastHeard.count { nearbyCount = lastHeard.count }
     }
 

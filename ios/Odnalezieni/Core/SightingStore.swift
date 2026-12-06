@@ -104,9 +104,9 @@ struct SightingBook {
     }
 
     // Najświeższy ślad osoby. Przy tym samym czasie wygrywa mniej skoków.
-    func latest(matching ids: Set<String>) -> Sighting? {
+    func latest(matching ids: Set<String>, withStatusOnly: Bool = false) -> Sighting? {
         var best: Sighting?
-        for s in byId.values where ids.contains(s.beaconIdHex) {
+        for s in byId.values where ids.contains(s.beaconIdHex) && (!withStatusOnly || s.status != nil) {
             guard let b = best else { best = s; continue }
             if s.seenAt > b.seenAt || (s.seenAt == b.seenAt && s.hops < b.hops) { best = s }
         }

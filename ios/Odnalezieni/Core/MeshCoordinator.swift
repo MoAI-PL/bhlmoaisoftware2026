@@ -30,6 +30,8 @@ final class MeshCoordinator: ObservableObject {
     @Published private(set) var followed: [FollowedPerson]
     @Published private(set) var log: [LogEntry] = []
     @Published var toast: Toast?
+    // ostatni status wysłany przyciskiem „Daj znać bliskim”: co i kiedy
+    @Published private(set) var lastSentStatus: (status: PersonStatus, at: Int)?
 
     let store: SightingStore
     let location: LocationManager
@@ -258,6 +260,57 @@ final class MeshCoordinator: ObservableObject {
             return store.book.latest(matching: ids)
         }
         return store.latest(for: person, demo: profile.demoMode)
+    }
+
+    // Najświeższy status, który osoba wysłała sama (może być starszy niż ostatnie „widziano”)
+    func latestStatus(for person: FollowedPerson) -> Sighting? {
+        guard let ids = matchIndex[person.id] else { return nil }
+        return store.book.latest(matching: ids, withStatusOnly: true)
+    }
+
+    // Sygnał osoby słyszany teraz bezpośrednio przez ten telefon, do „Szukaj w pobliżu”.
+    // nil, gdy od 10 s nic nie słychać.
+    func liveSignal(for person: FollowedPerson) -> (meters: Double, rssi: Double, secondsAgo: Double)? {
+        guard let ids = matchIndex[person.id] else { return nil }
+        let now = Date()
+        let heard = beacon.liveSignal
+            .filter { ids.contains($0.key) && now.timeIntervalSince($0.value.at) < 10 }
+            .max { $0.value.at < $1.value.at }
+        guard let signal = heard?.value else { return nil }
+        return (CryptoEngine.distanceMeters(rssi: signal.rssi), signal.rssi, now.timeIntervalSince(signal.at))
+    }
+
+    // „Daj znać bliskim”: wpis z moim bieżącym hashem, moją pozycją i statusem.
+    // Idzie siatką jak każdy ślad, więc po drodze nikt nie wie, czyj to status.
+    @discardableResult
+    func sendStatus(_ status: PersonStatus) -> Bool {
+        guard let hex = beacon.currentBeaconIdHex else {
+            addLog(.error, "Status nie wysłany: beacon jeszcze nie nadaje")
+            showToast("Nie wysłano", "Włącz Bluetooth i spróbuj za chwilę", haptic: .error)
+            return false
+        }
+        let fix = location.currentFix
+        let now = Clock.now
+        let sighting = Sighting.make(
+            beaconIdHex: hex,
+            seenAt: now,
+            lat: fix.lat,
+            lon: fix.lon,
+            accuracyM: fix.accuracyM,
+            rssi: -40,
+            status: status
+        )
+        guard store.addOwn(sighting) != nil else {
+            // ten sam status w tej samej minucie ma to samo id i już jest w bazie
+            showToast("Już wysłane", "Ten status poszedł przed chwilą")
+            return false
+        }
+        lastSentStatus = (status, now)
+        addLog(.info, "Wysłano status „\(status.buttonTitle)” #\(hex.prefix(4))")
+        showToast("Status wysłany", "Pójdzie do bliskich przez telefony obok")
+        mesh.broadcastDigest()
+        if online.isOnline { syncOnline() }
+        return true
     }
 
     func statusText(for person: FollowedPerson) -> String {
