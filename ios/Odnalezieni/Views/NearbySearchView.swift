@@ -80,6 +80,13 @@ struct NearbySearchView: View {
 
     private func distanceBlock(_ signal: (meters: Double, rssi: Double, secondsAgo: Double)) -> some View {
         VStack(spacing: 12) {
+            // wyraźne odróżnienie od trybu „ostatni zapis”
+            Label("NA ŻYWO: słyszę telefon tej osoby", systemImage: "dot.radiowaves.left.and.right")
+                .font(.headline.weight(.black))
+                .foregroundStyle(.black)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(Color.green, in: Capsule())
             Text(Self.distanceText(signal.meters))
                 .font(.system(size: 96, weight: .heavy, design: .rounded))
                 .minimumScaleFactor(0.4)
