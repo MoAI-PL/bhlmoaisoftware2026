@@ -1,70 +1,84 @@
 # Prezentacja: Odnalezieni
 
-Maksymalnie 5 minut, 8 slajdów, ciemne tło, duży tekst. Mówimy we troje, każdy ma swój kawałek.
+Maksymalnie 5 minut, 10 slajdów, ciemne tło, duży tekst. Mówimy we troje. Kolejność: najpierw historia i problem, potem proste rozwiązanie, pokaz, a dopiero na końcu szczegóły techniczne i wdrożenie.
 
 | Czas | Slajd | Kto mówi |
 |---|---|---|
-| 0:00–0:30 | 1. Problem | Kamila |
-| 0:30–1:00 | 2. Rozwiązanie w jednym zdaniu | Kamila |
-| 1:00–1:40 | 3. Jak to działa: A → B → C | Zuzanna |
-| 1:40–3:20 | 4. Pokaz na żywo (filmik jako plan awaryjny) | Zuzanna prowadzi, Kamila i Łukasz grają |
-| 3:20–3:45 | 5. Prywatność: haszowanie | Zuzanna |
-| 3:45–4:10 | 6. Drabina łączności | Łukasz |
-| 4:10–4:35 | 7. Skala: symulator | Łukasz |
-| 4:35–5:00 | 8. Na co dzień i wdrożenie | Kamila |
+| 0:00–0:15 | 1. Otwarcie: jeden alarm | Kamila |
+| 0:15–0:50 | 2. Problem: gdy sieć pada | Kamila |
+| 0:50–1:15 | 3. Rozwiązanie w jednym zdaniu | Zuzanna |
+| 1:15–1:40 | 4. Ten sam alarm z Odnalezionymi | Zuzanna |
+| 1:40–3:20 | 5. Pokaz na żywo (filmik jako plan awaryjny) | Zuzanna prowadzi, Kamila i Łukasz grają |
+| 3:20–3:40 | 6. Prywatność: haszowanie | Zuzanna |
+| 3:40–4:00 | 7. Drabina łączności | Łukasz |
+| 4:00–4:25 | 8. Skala: symulator | Łukasz |
+| 4:25–4:40 | 9. Czym się różnimy | Kamila |
+| 4:40–5:00 | 10. Na co dzień i wdrożenie | Kamila |
 
-Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego slajd 4 ma link do filmiku, a slajdy mają screeny z prawdziwych telefonów, żeby jury bez nas zobaczyło, że to działa.
+Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego slajd 5 ma link do filmiku, a slajdy mają screeny z prawdziwych telefonów, żeby jury bez nas zobaczyło, że to działa. Tekst do mówienia jest też w notatkach prelegenta w pliku PPTX.
 
 ## Slajdy
 
-### 1. Problem
+### 1. Otwarcie: jeden alarm
 
-**Na slajdzie:**
-- Blackout, powódź, ewakuacja: sieć komórkowa i internet padają.
-- Rodziny się rozdzielają: dzieci, osoby starsze.
-- Find My szuka rzeczy, nie ludzi, i potrzebuje internetu.
+**Na slajdzie:** trzy godziny jak w dzienniku i jedno duże pytanie.
+- 12:04 Alert RCB. Syreny.
+- 12:06 Sieć przeciążona. „Brak połączenia”.
+- 12:10 Twoje dziecko w schronie przy szkole. Ty w innym.
+- **Gdzie jest moje dziecko?**
 
-**Mówimy:** „Wyobraźcie sobie ewakuację dworca w czasie blackoutu. Telefony nie mają zasięgu, a mama nie wie, gdzie jest jej córka. Dziś żadna popularna apka jej nie pomoże, bo wszystkie potrzebują internetu.”
+**Mówimy (spokojnie, z pauzami):** „Dwunasta cztery: alert i syreny. Dwie minuty później sieć jest przeciążona. Twoje dziecko jest w schronie przy szkole, Ty w innym. Gdzie ono jest?”
 
-### 2. Rozwiązanie
+### 2. Problem: gdy sieć pada, bliscy tracą się z oczu
+
+**Na slajdzie:** trzy karty z dużymi liczbami i źródła małym drukiem.
+- **34 h:** Strefa Gazy, październik 2023, bez telefonu i internetu. Rodziny czekały dni, żeby dowiedzieć się, czy bliscy żyją.
+- **3 województwa:** 10 września 2025 Alert RCB w lubelskim, podkarpackim i podlaskim po naruszeniu przestrzeni powietrznej przez drony. We wrześniu 2026 syreny w Lublinie.
+- **4 osoby, 4 miejsca:** dzieci w szkole, rodzice w pracy, dziadkowie w domu. W alarmie każdy trafia do innego schronu.
+- Pod spodem: „Find My, Life360 i komunikatory potrzebują internetu. Gdy go nie ma, nie wiesz, gdzie są Twoi bliscy.”
+- Źródła: NPR, 31.10.2023 („Gaza’s 34-hour phone and internet blackout”); Polsat News, 10.09.2025; Euronews, 17.09.2026.
+
+**Mówimy:** „To nie jest wymyślony scenariusz. W Strefie Gazy w październiku 2023 roku przez 34 godziny nie działał ani telefon, ani internet, a rodziny przez kilka dni nie wiedziały, czy ich bliscy żyją. W Polsce we wrześniu 2025 roku Alert RCB dostali mieszkańcy trzech województw, gdy nad wschodem kraju były drony. A zwykła rodzina w ciągu dnia jest w czterech różnych miejscach. W alarmie każdy trafia do innego schronu, a apki, które znamy, bez internetu milczą.”
+
+O Gazie mówimy tylko o skutku dla rodzin (brak łączności, niepewność), bez polityki.
+
+### 3. Rozwiązanie w jednym zdaniu
 
 **Na slajdzie (duże litery):**
-> Odnalezieni: siatka telefonów, która odnajduje ludzi bez internetu.
+> Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Bez internetu. Bez masztów.
 
-**Mówimy:** „Każdy telefon z naszą apką jest małą latarnią i jednocześnie skrzynką pocztową. Nadaje anonimowy sygnał i zapisuje sygnały innych, a potem podaje je dalej, aż dotrą do rodziny.”
+Pod spodem schemat z trzema telefonami: Twoje dziecko (nadaje sygnał) → obcy przechodzień (niesie ślad, nie wie czyj) → Ty (widzisz, gdzie i kiedy je widziano). Na dole: jednym dotknięciem „Wszystko w porządku”, „Potrzebuję pomocy”, „Potrzebna pomoc medyczna” idzie tą samą drogą.
 
-### 3. Jak to działa
+**Mówimy:** „Nasz pomysł jest prosty. Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Telefon dziecka nadaje sygnał. Obcy człowiek przechodzi obok i jego telefon zabiera ślad, nie wiedząc czyj. Gdy dojdzie do Ciebie, widzisz, gdzie i kiedy widziano Twoje dziecko. Bez internetu i bez masztów.”
 
-**Na slajdzie:** schemat z trzema telefonami.
-```
-A (szukana) ──Bluetooth──▶ B (przechodzień) ──telefon–telefon──▶ C (rodzina)
-nadaje zmienny hash        zapisuje „widziałem” + GPS          zna sekret A, rozpoznaje ślad
-```
-- Przed kryzysem: A daje bliskim swój kod QR (sekret).
-- B nie wie, kogo minął. Widzi tylko losowe bajty.
-- C przelicza hashe i znajduje A na mapie.
-- A może jednym dotknięciem dać znać: „Wszystko w porządku”, „Potrzebuję pomocy” albo „Potrzebna pomoc medyczna”. Ta wiadomość idzie tą samą drogą.
-- C idzie do A: „Szukaj w pobliżu” prowadzi po sile sygnału (ciepło-zimno), a bez sygnału strzałką do ostatniego zapisu lokalizacji.
+### 4. Ten sam alarm z Odnalezionymi
 
-**Mówimy:** „Kamila przed kryzysem daje rodzinie kod QR. Jej telefon nadaje hash, który zmienia się co kwadrans. Przechodzień zapisuje, że go widział i gdzie, ale nie wie, kogo minął. Rodzina zna sekret, więc rozpoznaje ślad i wie, gdzie szukać. Tą samą drogą idzie jedno dotknięcie: «Potrzebuję pomocy».”
+**Na slajdzie:** trzy kroki na osi czasu i karta „Tak widzi to rodzic” (schemat, nie zrzut ekranu).
+- 12:06 Dziecko stuka „Wszystko w porządku”.
+- 12:15 Ludzie w schronie i na ulicy niosą ślad, ich telefony nie wiedzą, kogo minęły.
+- 12:21 Rodzic widzi status i miejsce, „Szukaj w pobliżu” prowadzi na miejscu.
+- Karta: „Wszystko w porządku”, „Widziano 3 min temu”, „ok. 400 m na północ, 1 skok”, przycisk „Szukaj w pobliżu”.
 
-### 4. Pokaz na żywo
+**Mówimy:** „Ten sam alarm z Odnalezionymi. Dziecko stuka «Wszystko w porządku». Ludzie w schronie i na ulicy niosą ten ślad dalej. Kilkanaście minut później rodzic widzi status, czas i miejsce, a «Szukaj w pobliżu» prowadzi go do dziecka. Pokażemy to teraz na prawdziwych telefonach.”
 
-**Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, 2–3 screeny (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście) i link do filmiku. W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
+### 5. Pokaz na żywo
+
+**Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, 3 screeny (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście) i link do filmiku. W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
 
 Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 
-### 5. Prywatność: haszowanie
+### 6. Prywatność: obcy pomagają, nie wiedząc komu
 
 **Na slajdzie:**
-- Identyfikator = HMAC(sekret, czas), zmienia się co 15 minut.
-- Obcy nie wiedzą, kto to, i nie połączą dwóch sygnałów jednej osoby.
-- Ślady znikają po 48 h. Nie ma centralnej bazy.
-- Ratownicy dostają token tylko z wybranych 6 godzin, nie stały sekret.
+- Sygnał telefonu = HMAC(sekret, czas). Sekret zna tylko rodzina (kod QR).
+- 15 min: co tyle zmienia się sygnał. 48 h: po tylu ślady znikają. 0 centralnych baz w trybie offline. 6 h: tylko tyle śladów dostaje ratownik w tokenie.
+- „Zgodnie z radą mentorów: haszowanie.”
 
-**Mówimy:** „Haszowanie zrobiliśmy tak, jak radzili mentorzy: przechodzień pomaga, nie wiedząc komu, a nikt nie może nikogo śledzić.”
+**Na początku slajdu Łukasz** w osobnej karcie klika „Scenariusz: ewakuacja dworca” i przesuwa „Przyspieszenie” na 20×. Ślad dociera do rodziny po ok. 45 s, więc na slajdzie 8 komunikat już będzie.
 
-### 6. Drabina łączności
+**Mówimy:** „Apka nie może służyć do śledzenia. Sygnał to hash z sekretu i czasu, zmienia się co 15 minut. Sekret zna tylko rodzina. Ślady znikają po 48 godzinach i nie ma centralnej bazy.”
+
+### 7. Drabina łączności
 
 **Na slajdzie:**
 
@@ -75,17 +89,30 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 | 3. Skrzynka online (tylko hashe) | ktoś złapie internet |
 | 4. Kody QR z paczką śladów | nic innego nie działa |
 
-**Mówimy:** „Każdy szczebel działa bez masztów. Gdy jeden zawiedzie, ślad idzie następnym, zawsze jako ten sam anonimowy JSON.”
+**Mówimy:** „Ślad ma cztery drogi i żadna nie potrzebuje masztów. Telefon do telefonu, sam Bluetooth, skrzynka online, gdy ktoś na chwilę złapie internet, i kody QR. Gdy jedna zawiedzie, ślad idzie następną.”
 
-### 7. Skala
+### 8. Skala
 
-**Na slajdzie:** zrzut symulatora i link https://moai-pl.github.io/bhlmoaisoftware2026/
+**Na slajdzie:** zrzut symulatora (ewakuacja dworca, 150 osób, ślad u rodziny po 15 min), duże liczby 15 min, 150, 0 i link https://moai-pl.github.io/bhlmoaisoftware2026/
 
-**Pokazujemy:** symulator ze 150 osobami, scenariusz „ewakuacja dworca”, przyspieszenie 20×. Ślad dociera do rodziny po ok. 15 min symulacji, czyli po ok. 45 s na ekranie, a slajd ma 25 s. Dlatego Łukasz klika „Scenariusz: ewakuacja dworca” i przesuwa „Przyspieszenie” na 20× w osobnej karcie na początku slajdu 6 (3:45). Na slajdzie 7 przełącza kartę i komunikat „Ślad dotarł do rodziny po 15 min” już jest. Gdy coś nie zadziała, zostaje zrzut na slajdzie.
+**Pokazujemy:** kartę z symulatorem uruchomionym na slajdzie 6. Gdy coś nie zadziała, zostaje zrzut na slajdzie.
 
-**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje, że przy 150 osobach na Pradze ślad dociera do rodziny w kwadrans, bez jednego masztu.”
+**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje, że przy 150 osobach w czasie ewakuacji dworca ślad dociera do rodziny w kwadrans, bez jednego masztu.”
 
-### 8. Wdrożenie
+### 9. Czym się różnimy
+
+**Na slajdzie:** tabela.
+
+| | Działa bez internetu | Pokazuje, gdzie i kiedy widziano bliskiego | Obcy nie wiedzą, kogo mijają |
+|---|---|---|---|
+| Life360, udostępnianie lokalizacji | ✗ | ✓ | – |
+| Find My | ✗ | ✗ | ✓ |
+| Bridgefy i komunikatory mesh | ✓ | ✗ | – |
+| **Odnalezieni** | ✓ | ✓ | ✓ |
+
+**Mówimy:** „Apki lokalizacyjne potrzebują internetu. Komunikatory mesh działają bez niego, ale nie powiedzą, gdzie jest Twoje dziecko. Odnalezieni robią jedno i drugie, a obcy nie wiedzą, komu pomagają.”
+
+### 10. Na co dzień i wdrożenie
 
 **Na slajdzie:**
 - Na co dzień: koncerty, juwenalia, festiwale, maratony, stadiony, góry bez zasięgu. Tam sieć pada z przeciążenia, a ludzie gubią znajomych i dzieci.
@@ -95,7 +122,7 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 - Kod, README i symulator: github.com/MoAI-PL/bhlmoaisoftware2026
 - Moai Software: Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny
 
-**Mówimy:** „Apka, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni działają na co dzień: na juwenaliach czy koncercie, gdzie sieć i tak pada, znajomi i dzieci odnajdują się tą samą siatką. Kiedy przyjdzie blackout, apka już jest na telefonach. Dziękujemy.”
+**Mówimy:** „Apka, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni działają na co dzień: na juwenaliach czy koncercie, gdzie sieć i tak pada, znajomi i dzieci odnajdują się tą samą siatką. Kiedy przyjdzie alarm, apka już jest na telefonach. Dziękujemy.”
 
 ## Pokaz na żywo (1:40–3:20)
 
@@ -119,7 +146,7 @@ Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu
 | 2:25 | Łukasz idzie powoli do Kamili. Ekran zmienia się z niebieskiego przez żółty na czerwony, liczba metrów spada. | „Kolor i wibracje mówią, czy jest bliżej. Ciepło, cieplej…” |
 | 2:50 | Przy Kamili czerwony ekran „Tuż obok, rozejrzyj się”. | „Znalazł ją.” |
 | 2:55 | Na rzutniku 20 s filmiku: obcy przechodzień przenosi ślad, u rodziny „Prosi o pomoc… (1 skok)” i pinezka na mapie. | „A gdy rodzina jest daleko, ślad przenoszą obcy ludzie. Ich telefony nie wiedzą, kogo minęły. Jeden skok, jeden przechodzień.” |
-| 3:20 | Koniec pokazu, slajd 5. | |
+| 3:20 | Koniec pokazu, slajd 6. | |
 
 **Ekran telefonu Łukasza na rzutniku (sprawdzić rano):**
 - Najprościej: rozmowa na Discordzie. Na laptopie przy rzutniku Łukasz (albo Zuzanna) jest zalogowany w Discordzie na komputerze, na telefonie Łukasza apka Discord.
@@ -135,7 +162,7 @@ Pokazujemy na żywo to, co działa w każdej sali: status i „Szukaj w pobliżu
 
 ## Filmik (O20)
 
-Do prezentacji wysyłanej mailem (link na slajdzie 4) i jako plan awaryjny w finale.
+Do prezentacji wysyłanej mailem (link na slajdzie 5) i jako plan awaryjny w finale.
 
 - Długość 60–90 s, poziomo. Nagrania ekranu telefonów (Centrum sterowania → Nagrywanie ekranu) obok obrazu z kamery.
 - Telefony biorące udział w siatce nie filmują aparatem, bo apka schodzi wtedy w tło i iOS ogranicza Bluetooth. Scenę z boku filmuje osoba, której telefon akurat nie bierze udziału.
@@ -152,7 +179,7 @@ Do prezentacji wysyłanej mailem (link na slajdzie 4) i jako plan awaryjny w fin
 | 7 | Bez sygnału: żółty „OSTATNI ZAPIS LOKALIZACJI” ze strzałką | „Bez sygnału: strzałka do ostatniego zapisu” | nagranie ekranu |
 | 8 | Plansza „Odnalezieni” i link do repo | | |
 
-- Plik: na laptopie, na pendrivie i jako link (YouTube niepubliczny albo dysk z dostępem przez link) na slajdzie 4.
+- Plik: na laptopie, na pendrivie i jako link (YouTube niepubliczny albo dysk z dostępem przez link) na slajdzie 5.
 
 ## Testy przed prezentacją
 
@@ -170,8 +197,9 @@ Na wszystkich telefonach Tryb demo (30 s) i apka otwarta na ekranie. Komunikat o
 - **Co, gdy jeden kanał nie działa?** Drabina łączności: telefon–telefon, sam Bluetooth, skrzynka online, kody QR. Każdy szczebel działa bez masztów.
 - **Ograniczenia?** W prototypie apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - **Czym różnicie się od Bridgefy i Briar?** Tamte to komunikatory. My odnajdujemy ludzi i chronimy ich tożsamość, a przechodzień nie musi nic robić.
-- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 4. Symulator pokazuje to samo przy 150 osobach.
+- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 5. Symulator pokazuje to samo przy 150 osobach.
 - **Telefon na rzutniku ma internet?** Tylko po to, żeby pokazać ekran na rzutniku. Telefon Kamili jest w trybie samolotowym, a wiadomość idzie przez Bluetooth.
 - **A GPS w budynku?** Bywa niedokładny o setki metrów, więc apka mówi to wprost. „Szukaj w pobliżu” prowadzi wtedy po sile sygnału Bluetooth, które działa wszędzie.
 - **Kto to zainstaluje przed kryzysem?** Ludzie instalują to, czego używają. Na koncertach, juwenaliach, festiwalach, maratonach i w górach sieć pada z przeciążenia albo jej nie ma, a ludzie gubią znajomych i dzieci. Organizator wydarzenia może polecić apkę na bilecie. Tak apka trafia na telefony, zanim przyjdzie blackout.
+- **Skąd przykłady na slajdzie 2?** Gaza: NPR, 31.10.2023, 34 godziny bez telefonu i internetu, rodziny dniami nie wiedziały, czy bliscy żyją. Polska: Alert RCB 10.09.2025 dla lubelskiego, podkarpackiego i podlaskiego (drony), syreny w Lublinie 17.09.2026 (Euronews). Nie twierdzimy, że ogłoszono ewakuację, tylko że ludzie dostali alarm i szukali bezpiecznego miejsca.
 - **Ile kosztuje wdrożenie?** Apka działa na telefonach, które ludzie już mają. Serwer skrzynki to jedna mała usługa, a cała reszta działa bez infrastruktury.
