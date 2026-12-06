@@ -17,7 +17,7 @@ Maksymalnie 5 minut, 10 slajdów, ciemne tło, duży tekst. Mówi Zuzanna przez 
 
 Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego film 3D idzie w mailu jako osobny plik, a slajd 5 pokazuje kadry z tego filmu. Gdy po teście będą zrzuty z prawdziwych telefonów, wystarczy zapisać je w folderze prezentacji jako screen-1.png, screen-2.png i screen-3.png i przebudować slajdy: skrypt sam podmieni kadry na zrzuty. Tekst do mówienia jest też w notatkach prelegenta w pliku PPTX.
 
-To samo hasło otwiera i zamyka prezentację: „Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny”. Przykład z tramwajem pojawia się dwa razy: przy rozwiązaniu (slajd 3) i przy skali (slajd 8).
+To samo hasło otwiera i zamyka prezentację: „Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny”. Przykład z przechodniem, który łączy skupiska ludzi, pojawia się dwa razy: przy rozwiązaniu (slajd 3) i przy skali (slajd 8).
 
 ### Pliki i format (zgodnie z FAQ organizatorów)
 
@@ -67,9 +67,9 @@ O Gazie mówimy tylko o skutku dla rodzin (brak łączności, niepewność), bez
 **Na slajdzie (duże litery):**
 > Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Bez internetu. Bez masztów.
 
-Pod spodem schemat z trzema telefonami: Twoje dziecko (nadaje sygnał) → obcy przechodzień (niesie ślad, nie wie czyj) → Ty (widzisz, gdzie i kiedy je widziano). Na dole pasek: „Na przykład: jeden pasażer tramwaju przez Wisłę łączy cały stadion z miastem” i jednym dotknięciem „Wszystko w porządku”, „Potrzebuję pomocy”, „Potrzebna pomoc medyczna” idzie tą samą drogą.
+Pod spodem schemat z trzema telefonami: Twoje dziecko (nadaje sygnał) → obcy przechodzień (niesie ślad, nie wie czyj) → Ty (widzisz, gdzie i kiedy je widziano). Na dole pasek: „Na przykład: jeden przechodzień łączy dwa skupiska ludzi w jedną siatkę” i jednym dotknięciem „Wszystko w porządku”, „Potrzebuję pomocy”, „Potrzebna pomoc medyczna” idzie tą samą drogą.
 
-**Mówimy:** „Nasz pomysł jest prosty. Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Telefon dziecka nadaje sygnał. Obcy człowiek przechodzi obok i jego telefon zabiera ślad, nie wiedząc czyj. Gdy dojdzie do Ciebie, widzisz, gdzie i kiedy widziano Twoje dziecko. Bez internetu i bez masztów. Wystarczy jeden pasażer tramwaju, żeby połączyć cały stadion z resztą miasta.”
+**Mówimy:** „Nasz pomysł jest prosty. Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Telefon dziecka nadaje sygnał. Obcy człowiek przechodzi obok i jego telefon zabiera ślad, nie wiedząc czyj. Gdy dojdzie do Ciebie, widzisz, gdzie i kiedy widziano Twoje dziecko. Bez internetu i bez masztów. Wystarczy jeden przechodzień, żeby połączyć dwa skupiska ludzi w jedną siatkę.”
 
 ### 4. Ten sam alarm z Odnalezionymi
 
@@ -83,7 +83,7 @@ Pod spodem schemat z trzema telefonami: Twoje dziecko (nadaje sygnał) → obcy 
 
 ### 5. Pokaz na żywo
 
-**Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, trzy kadry z filmu 3D (sygnał z kieszeni, obcy łapią ślad, cały stadion w siatce) i karta z filmem 3D. Po teście kadry zamieniamy na zrzuty z telefonów (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście). W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
+**Na slajdzie:** tytuł „Pokaz: prawdziwe iPhone’y, telefon Kamili bez sieci”, dwa kadry z filmu 3D i kadr z symulatora (sygnał z kieszeni, obcy łapią ślad, skupiska w siatce) i karta z filmem 3D. Po teście kadry zamieniamy na zrzuty z telefonów (status u rodziny, czerwony ekran „Tuż obok”, „1 skok” na liście). W finale puszczamy filmik tylko, gdy pokaz na żywo nie ruszy.
 
 Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 
@@ -91,10 +91,10 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 
 **Na slajdzie:**
 - Sygnał telefonu = HMAC(sekret, czas). Sekret zna tylko rodzina (kod QR).
-- 15 min: co tyle zmienia się sygnał. 48 h: po tylu ślady znikają. 0 centralnych baz w trybie offline. 6 h: tylko tyle śladów dostaje ratownik w tokenie.
-- „Zgodnie z radą mentorów: haszowanie.”
+- 15 min: co tyle zmienia się sygnał. 48 h: po tylu ślady znikają. 0 centralnych baz w trybie offline.
+- Token ratownika (ślady tylko z ostatnich 6 h) jest w odpowiedziach na pytania jury, nie na slajdzie.
 
-**Na początku slajdu Łukasz** otwiera w osobnej karcie https://moai-pl.github.io/bhlmoaisoftware2026/. Domyślny scenariusz „Miasto w czasie alarmu” rusza sam (600 osób, 10×).
+**Na początku slajdu Łukasz** otwiera w osobnej karcie https://moai-pl.github.io/bhlmoaisoftware2026/. Domyślny scenariusz „Skupiska ludzi w mieście” rusza sam.
 
 **Mówimy:** „Apka nie może służyć do śledzenia. Sygnał to hash z sekretu i czasu, zmienia się co 15 minut. Sekret zna tylko rodzina. Ślady znikają po 48 godzinach i nie ma centralnej bazy.”
 
@@ -109,19 +109,19 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 | 3. Skrzynka online (tylko hashe) | ktoś złapie internet |
 | 4. Kody QR z paczką śladów | nic innego nie działa |
 
-**Na początku slajdu Łukasz** w karcie symulatora klika „Scenariusz: miasto w czasie alarmu” (symulacja zaczyna się od nowa). Tramwaj dojeżdża pod stadion po ok. 23 s, czyli na początku slajdu 8.
+**Na początku slajdu Łukasz** w karcie symulatora klika „Scenariusz: skupiska ludzi w mieście” (symulacja zaczyna się od nowa). Na slajdzie 8 przechodnie łączą już skupiska, a ślad zbliża się do rodziny.
 
 **Mówimy:** „Ślad ma cztery drogi i żadna nie potrzebuje masztów. Telefon do telefonu, sam Bluetooth, skrzynka online, gdy ktoś na chwilę złapie internet, i kody QR. Gdy jedna zawiedzie, ślad idzie następną.”
 
 ### 8. Skala
 
-**Na slajdzie:** zrzut symulatora „Miasto w czasie alarmu” (baner „Tramwaj połączył stadion: +360 osób w siatce” i „Ślad dotarł do rodziny po 4 min”), duże liczby 600, +360, 4 min i link https://moai-pl.github.io/bhlmoaisoftware2026/. W wersji HTML w miejscu zrzutu gra film 3D.
+**Na slajdzie:** duży zrzut symulatora „Skupiska ludzi w mieście” (skupiska połączone pomarańczowymi liniami i baner „Ślad dotarł do rodziny”), hasło „Jeden przechodzień łączy skupiska”, liczby 220 osób, ≤ 10 skoków, 0 masztów i link https://moai-pl.github.io/bhlmoaisoftware2026/.
 
-**Pokazujemy:** kartę z symulatorem (Łukasz uruchomił scenariusz od nowa na początku slajdu 7, więc tramwaj właśnie dojeżdża pod stadion). Gdy coś nie zadziała, zostaje zrzut albo film 3D.
+**Pokazujemy:** kartę z symulatorem (Łukasz uruchomił scenariusz od nowa na początku slajdu 7, więc przechodnie właśnie łączą skupiska). Gdy coś nie zadziała, zostaje zrzut albo film 3D.
 
-**Co jest w symulatorze:** 600 osób w skupiskach po obu stronach Wisły: przystanek przy Muzeum Narodowym, szkoła, schron, osiedle, ulice i Stadion Narodowy z meczem. Szukana osoba czeka na przystanku, rodzina siedzi na trybunie od strony mostu. Każde skupisko to osobna siatka, dopóki tramwaj nie przejedzie Mostem Poniatowskiego pod stadion. Wtedy stadion dołącza do siatki, a ślad dociera do rodziny w kilka sekund, w 8–9 skokach (protokół pozwala na najwyżej 10).
+**Co jest w symulatorze:** ludzie w kilku skupiskach w losowych miejscach Pragi (przystanek, szkoła, schron, sklep, park, osiedle) i przechodnie, którzy chodzą między nimi. Mapa jest blisko, więc każda pomarańczowa linia to widoczne połączenie dwóch telefonów w zasięgu Bluetooth. Szukana osoba jest w jednym skupisku, rodzina w innym. Każde skupisko to osobna siatka, dopóki przechodzień nie przeniesie śladu dalej. Ślad dociera do rodziny po kilkunastu minutach czasu symulacji (protokół pozwala na najwyżej 10 skoków).
 
-**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje skalę: 600 osób w skupiskach w Warszawie. Szukana osoba czeka na przystanku przy Muzeum Narodowym, rodzina jest na meczu na Stadionie Narodowym. Stadion to osobna siatka, dopóki jeden tramwaj nie przejedzie przez Most Poniatowskiego. Wtedy 360 osób dołącza do siatki, a ślad jest u rodziny po kilku sekundach. Bez jednego masztu.”
+**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje skalę: kilkaset osób w skupiskach w różnych miejscach miasta. Każda pomarańczowa linia to dwa telefony w zasięgu Bluetooth. Skupiska są od siebie za daleko, więc to osobne siatki. Łączą je przechodnie: kto przejdzie z jednego skupiska do drugiego, przenosi ślad. Po kilkunastu minutach ślad jest u rodziny. Bez jednego masztu.”
 
 ### 9. Czym się różnimy
 
@@ -240,7 +240,7 @@ Na wszystkich telefonach Tryb demo (30 s) i apka otwarta na ekranie. Komunikat o
 - **Co, gdy jeden kanał nie działa?** Drabina łączności: telefon–telefon, sam Bluetooth, skrzynka online, kody QR. Każdy szczebel działa bez masztów.
 - **Ograniczenia?** W prototypie apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - **Czym różnicie się od Bridgefy i Briar?** Tamte to komunikatory. My odnajdujemy ludzi i chronimy ich tożsamość, a przechodzień nie musi nic robić.
-- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 5. Symulator pokazuje to samo w skali miasta: 600 osób, a ślad z drugiego brzegu Wisły dociera do rodziny na stadionie.
+- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 5. Symulator pokazuje to samo w skali miasta: przechodnie łączą skupiska ludzi w jedną siatkę, a ślad dociera do rodziny w innym skupisku.
 - **Telefon na rzutniku ma internet?** Tylko po to, żeby pokazać ekran na rzutniku. Telefon Kamili jest w trybie samolotowym, a wiadomość idzie przez Bluetooth.
 - **A GPS w budynku?** Bywa niedokładny o setki metrów, więc apka mówi to wprost. „Szukaj w pobliżu” prowadzi wtedy po sile sygnału Bluetooth, które działa wszędzie.
 - **Kto to zainstaluje przed kryzysem?** Ludzie instalują to, czego używają. Na koncertach, juwenaliach, festiwalach, maratonach i w górach sieć pada z przeciążenia albo jej nie ma, a ludzie gubią znajomych i dzieci. Organizator wydarzenia może polecić apkę na bilecie. Tak apka trafia na telefony, zanim przyjdzie blackout.
