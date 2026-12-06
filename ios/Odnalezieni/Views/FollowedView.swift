@@ -13,6 +13,7 @@ struct FollowedView: View {
     @State private var scan: Scan?
     @State private var shareFor: FollowedPerson?
     @State private var removeCandidate: FollowedPerson?
+    @State private var searchFor: FollowedPerson?
     // co 10 s odświeża „N min temu”
     @State private var now = Clock.now
     private let tick = Timer.publish(every: 10, on: .main, in: .common).autoconnect()
@@ -41,10 +42,12 @@ struct FollowedView: View {
                             PersonRow(
                                 person: person,
                                 sighting: coordinator.latestSighting(for: person),
+                                statusSighting: coordinator.latestStatus(for: person),
                                 now: now,
                                 me: coordinator.location.currentFix,
                                 locationDenied: Permissions.locationDenied(coordinator.location.authorization),
                                 onShare: { shareFor = person },
+                                onSearch: { searchFor = person },
                                 onRemove: { removeCandidate = person }
                             )
                         }
@@ -64,6 +67,9 @@ struct FollowedView: View {
             }
             .sheet(item: $shareFor) { person in
                 RescueShareSheet(person: person)
+            }
+            .fullScreenCover(item: $searchFor) { person in
+                NearbySearchView(person: person)
             }
             .confirmationDialog(
                 "Usunąć \(removeCandidate?.name ?? "tę osobę") z bliskich?",
@@ -161,10 +167,12 @@ struct FollowedView: View {
 private struct PersonRow: View {
     let person: FollowedPerson
     let sighting: Sighting?
+    let statusSighting: Sighting?
     let now: Int
     let me: LocationFix
     let locationDenied: Bool
     let onShare: () -> Void
+    let onSearch: () -> Void
     let onRemove: () -> Void
 
     private var isFresh: Bool {
@@ -200,14 +208,29 @@ private struct PersonRow: View {
                 }
             }
 
-            Text(Labels.status(sighting, now: now))
-                .font(.title3)
-                .foregroundStyle(sighting == nil ? Color.secondary : Color.primary)
-                .fixedSize(horizontal: false, vertical: true)
+            if let statusSighting, let status = statusSighting.status {
+                PersonStatusBadge(status: status, sighting: statusSighting, now: now)
+            }
+
+            // gdy ostatni ślad to sam status, plakietka wyżej już go pokazuje
+            if sighting?.id != statusSighting?.id || statusSighting == nil {
+                Text(Labels.status(sighting, now: now))
+                    .font(.title3)
+                    .foregroundStyle(sighting == nil ? Color.secondary : Color.primary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             if let s = sighting, s.hasLocation {
                 RelativePositionView(me: me, sighting: s, locationDenied: locationDenied)
             }
+
+            Button(action: onSearch) {
+                Label("Szukaj w pobliżu", systemImage: "dot.radiowaves.left.and.right")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.blue)
 
             HStack {
                 Text(sourceText)
@@ -222,6 +245,33 @@ private struct PersonRow: View {
             }
         }
         .padding(.vertical, 6)
+    }
+}
+
+// Status, który osoba wysłała sama przyciskiem „Daj znać bliskim”
+private struct PersonStatusBadge: View {
+    let status: PersonStatus
+    let sighting: Sighting
+    let now: Int
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: status.systemImage)
+                .font(.system(size: 28, weight: .bold))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(status.familyText)
+                    .font(.title3.weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("\(Labels.ago(seconds: max(0, now - sighting.seenAt))), \(Labels.hops(sighting.hops))")
+                    .font(.callout)
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(status.textColor)
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(status.color, in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -6,6 +6,7 @@ import UIKit
 struct StatusView: View {
     @EnvironmentObject private var coordinator: MeshCoordinator
     @State private var showMyQR = false
+    @State private var sendFailed = false
 
     private var beacon: BeaconManager { coordinator.beacon }
 
@@ -19,6 +20,7 @@ struct StatusView: View {
                 VStack(spacing: 16) {
                     permissionBanners
                     heroCard
+                    tellFamilyCard
                     countersRow
                     myCodeButton
                     demoCard
@@ -29,6 +31,55 @@ struct StatusView: View {
             .navigationTitle("Odnalezieni")
             .sheet(isPresented: $showMyQR) { MyQRSheet() }
         }
+    }
+
+    // MARK: - Daj znać bliskim
+
+    private var tellFamilyCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Daj znać bliskim")
+                .font(.title2.bold())
+            Text("Jedno dotknięcie wysyła anonimowy wpis z Twoją pozycją. Telefony obok podadzą go dalej, a przeczytają go tylko bliscy.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            ForEach(PersonStatus.allCases, id: \.self) { status in
+                Button {
+                    sendFailed = !coordinator.sendStatus(status)
+                    if !sendFailed {
+                        UINotificationFeedbackGenerator().notificationOccurred(status.isUrgent ? .warning : .success)
+                    }
+                } label: {
+                    Label(status.buttonTitle, systemImage: status.systemImage)
+                        .font(.title3.weight(.bold))
+                        .frame(maxWidth: .infinity, minHeight: 60)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(status.color)
+                .foregroundStyle(status.textColor)
+            }
+
+            if sendFailed {
+                Label("Nie wysłano: telefon jeszcze nie nadaje. Włącz Bluetooth i spróbuj za chwilę.", systemImage: "exclamationmark.triangle.fill")
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(.orange)
+            } else if let sent = coordinator.lastSentStatus {
+                HStack(spacing: 8) {
+                    Circle()
+                        .fill(sent.status.color)
+                        .frame(width: 12, height: 12)
+                    Text("Wysłano: \(sent.status.buttonTitle) o \(Self.clock(sent.at))")
+                        .font(.callout.weight(.semibold))
+                }
+            }
+        }
+        .padding(18)
+        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 22))
+    }
+
+    static func clock(_ unixSeconds: Int) -> String {
+        Date(timeIntervalSince1970: TimeInterval(unixSeconds)).formatted(date: .omitted, time: .shortened)
     }
 
     // Co trzeba włączyć, żeby siatka działała. Bez zgód apka działa dalej, tylko mniej potrafi.
@@ -236,6 +287,31 @@ struct StatusView: View {
             return "Ostatnia wymiana ze skrzynką: \(last.formatted(date: .omitted, time: .shortened)). Siatka działa też bez internetu."
         }
         return "Gdy złapiesz internet, ślady same trafią do skrzynki online. Siatka działa też bez internetu."
+    }
+}
+
+// MARK: - Wygląd statusu osoby
+
+extension PersonStatus {
+    var color: Color {
+        switch self {
+        case .ok: return .green
+        case .help: return .orange
+        case .medical: return .red
+        }
+    }
+
+    // czarny na pomarańczowym czyta się lepiej niż biały
+    var textColor: Color {
+        self == .help ? .black : .white
+    }
+
+    var systemImage: String {
+        switch self {
+        case .ok: return "checkmark.circle.fill"
+        case .help: return "hand.raised.fill"
+        case .medical: return "cross.case.fill"
+        }
     }
 }
 
