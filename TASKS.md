@@ -69,6 +69,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O41 | P0 | Prezentacja i filmik na papierze: w `docs/prezentacja.md` prawdziwe imiona, nowa scenka (status, „Szukaj w pobliżu”, 1 skok), scenariusz filmiku i testów; w README miejsce na screeny | O40 | `docs/prezentacja.md`, `README.md`, nowy `docs/screenshots/` | w trakcie | Kamila | 05:13 | |
 | O42 | P1 | Symulator: skupiska ludzi w mieście, siatka wszyscy-ze-wszystkimi, tramwaj przez Most Poniatowskiego łączy stadion z resztą siatki; nowy scenariusz „Miasto w czasie alarmu”, stare bez zmian | O41 | `app/src/sim/engine.ts`, `app/src/sim/scenarios.ts`, `app/src/sim/engine.test.ts`, `app/src/components/**`, `app/src/App.tsx`, `app/src/styles.css`, `docs/prezentacja.md`, `README.md` (symulator) | gotowe | Zuzanna | 06:32 | 07:04 |
 | O43 | P1 | README przyjazny dla każdego: wstęp z historią, „jak to działa” w trzech krokach prostym językiem, zrzut symulatora na górze; część techniczna bez zmian w treści, niżej | O42 | `README.md`, nowy `docs/screenshots/symulator-miasto.jpg` | gotowe | Zuzanna | 07:19 | 07:21 |
+| O44 | P1 | Plan prezentacji: przez cały czas mówi Zuzanna (Kamila i Łukasz grają w pokazie i obsługują symulator), slajd 5 z kadrami z filmu 3D, dopóki nie ma zrzutów z testu | O43 | `docs/prezentacja.md` | w trakcie | Zuzanna | 07:23 | |
 
 ## Kiedy zadanie jest gotowe
 
@@ -117,3 +118,4 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O41 | prezentacja i scenariusz bez fikcyjnych imion, mieszczą się w 5 min, README ma sekcję ze screenami |
 | O42 | na GitHub Pages symulator pokazuje skupiska i tramwaj, który łączy stadion z resztą siatki; stare scenariusze działają jak wcześniej, testy przechodzą |
 | O43 | osoba nietechniczna po pierwszym ekranie README wie, jaki problem rozwiązujemy i jak; linki do symulatora działają, część techniczna jest kompletna |
+| O44 | tabela „Kto mówi” i opisy slajdów zgadzają się z notatkami w PPTX; jasne, co zrobić ze zrzutami po teście |
