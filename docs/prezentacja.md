@@ -11,11 +11,30 @@ Maksymalnie 5 minut, 10 slajdów, ciemne tło, duży tekst. Mówimy we troje. Ko
 | 1:40–3:20 | 5. Pokaz na żywo (filmik jako plan awaryjny) | Zuzanna prowadzi, Kamila i Łukasz grają |
 | 3:20–3:40 | 6. Prywatność: haszowanie | Zuzanna |
 | 3:40–4:00 | 7. Drabina łączności | Łukasz |
-| 4:00–4:25 | 8. Skala: symulator | Łukasz |
+| 4:00–4:25 | 8. Skala: symulator i film 3D | Łukasz |
 | 4:25–4:40 | 9. Czym się różnimy | Kamila |
 | 4:40–5:00 | 10. Na co dzień i wdrożenie | Kamila |
 
 Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezentacji z maila i kodu. Dlatego slajd 5 ma link do filmiku, a slajdy mają screeny z prawdziwych telefonów, żeby jury bez nas zobaczyło, że to działa. Tekst do mówienia jest też w notatkach prelegenta w pliku PPTX.
+
+To samo hasło otwiera i zamyka prezentację: „Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny”. Przykład z tramwajem pojawia się dwa razy: przy rozwiązaniu (slajd 3) i przy skali (slajd 8).
+
+### Pliki i format (zgodnie z FAQ organizatorów)
+
+Organizatorzy zalecają PDF albo PPTX, a HTML tylko na własne ryzyko. Filmiki trzeba wysłać też osobno (załącznik albo link w mailu), żeby jury mogło je odpalić poza prezentacją. Pliki leżą w folderze z prezentacją, poza repozytorium:
+
+| Plik | Do czego |
+|---|---|
+| `Odnalezieni.pptx` | główna wersja: przejścia między slajdami i elementy pojawiające się po kolei same, bez klikania; notatki prelegenta |
+| `Odnalezieni.pdf` | do maila: końcowy wygląd każdego slajdu |
+| `film-3d/odnalezieni-3d.mp4` | film 3D (52 s) do slajdu 8 i jako osobny załącznik do maila |
+| `prezentacja-html/index.html` | zapasowa wersja HTML z animacjami, tylko na naszym laptopie |
+
+💻 **PowerPoint w finale:** otwórz `Odnalezieni.pptx`, F5. Strzałka w prawo przechodzi dalej, elementy slajdu pojawiają się same w ciągu kilku sekund. Notatki: Pokaz slajdów → „Użyj widoku prezentera”.
+
+💻 **Wersja HTML:** skopiuj `film-3d/odnalezieni-3d.mp4` do folderu `prezentacja-html/` (obok `index.html`), otwórz `index.html` w Chrome, F11 albo F na pełny ekran, strzałki albo spacja przełączają slajdy, S otwiera okno z notatkami i zegarem (przeciągnij je na laptop). Działa bez internetu poza linkami.
+
+💻 **Mail (wysyła człowiek):** w załączniku `Odnalezieni.pdf` i `Odnalezieni.pptx`, osobno filmik z testu i `odnalezieni-3d.mp4` (albo linki do nich).
 
 ## Slajdy
 
@@ -26,6 +45,7 @@ Preeliminacje (12:00–13:00) odbywają się bez nas, tylko na podstawie prezent
 - 12:06 Sieć przeciążona. „Brak połączenia”.
 - 12:10 Twoje dziecko w schronie przy szkole. Ty w innym.
 - **Gdzie jest moje dziecko?**
+- Mały napis pod logo: hasło „Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny”.
 
 **Mówimy (spokojnie, z pauzami):** „Dwunasta cztery: alert i syreny. Dwie minuty później sieć jest przeciążona. Twoje dziecko jest w schronie przy szkole, Ty w innym. Gdzie ono jest?”
 
@@ -47,9 +67,9 @@ O Gazie mówimy tylko o skutku dla rodzin (brak łączności, niepewność), bez
 **Na slajdzie (duże litery):**
 > Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Bez internetu. Bez masztów.
 
-Pod spodem schemat z trzema telefonami: Twoje dziecko (nadaje sygnał) → obcy przechodzień (niesie ślad, nie wie czyj) → Ty (widzisz, gdzie i kiedy je widziano). Na dole: jednym dotknięciem „Wszystko w porządku”, „Potrzebuję pomocy”, „Potrzebna pomoc medyczna” idzie tą samą drogą.
+Pod spodem schemat z trzema telefonami: Twoje dziecko (nadaje sygnał) → obcy przechodzień (niesie ślad, nie wie czyj) → Ty (widzisz, gdzie i kiedy je widziano). Na dole pasek: „Na przykład: jeden pasażer tramwaju przez Wisłę łączy cały stadion z miastem” i jednym dotknięciem „Wszystko w porządku”, „Potrzebuję pomocy”, „Potrzebna pomoc medyczna” idzie tą samą drogą.
 
-**Mówimy:** „Nasz pomysł jest prosty. Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Telefon dziecka nadaje sygnał. Obcy człowiek przechodzi obok i jego telefon zabiera ślad, nie wiedząc czyj. Gdy dojdzie do Ciebie, widzisz, gdzie i kiedy widziano Twoje dziecko. Bez internetu i bez masztów.”
+**Mówimy:** „Nasz pomysł jest prosty. Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Telefon dziecka nadaje sygnał. Obcy człowiek przechodzi obok i jego telefon zabiera ślad, nie wiedząc czyj. Gdy dojdzie do Ciebie, widzisz, gdzie i kiedy widziano Twoje dziecko. Bez internetu i bez masztów. Wystarczy jeden pasażer tramwaju, żeby połączyć cały stadion z resztą miasta.”
 
 ### 4. Ten sam alarm z Odnalezionymi
 
@@ -74,7 +94,7 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 - 15 min: co tyle zmienia się sygnał. 48 h: po tylu ślady znikają. 0 centralnych baz w trybie offline. 6 h: tylko tyle śladów dostaje ratownik w tokenie.
 - „Zgodnie z radą mentorów: haszowanie.”
 
-**Na początku slajdu Łukasz** w osobnej karcie klika „Scenariusz: ewakuacja dworca” i przesuwa „Przyspieszenie” na 20×. Ślad dociera do rodziny po ok. 45 s, więc na slajdzie 8 komunikat już będzie.
+**Na początku slajdu Łukasz** otwiera w osobnej karcie https://moai-pl.github.io/bhlmoaisoftware2026/. Domyślny scenariusz „Miasto w czasie alarmu” rusza sam (600 osób, 10×).
 
 **Mówimy:** „Apka nie może służyć do śledzenia. Sygnał to hash z sekretu i czasu, zmienia się co 15 minut. Sekret zna tylko rodzina. Ślady znikają po 48 godzinach i nie ma centralnej bazy.”
 
@@ -89,15 +109,19 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 | 3. Skrzynka online (tylko hashe) | ktoś złapie internet |
 | 4. Kody QR z paczką śladów | nic innego nie działa |
 
+**Na początku slajdu Łukasz** w karcie symulatora klika „Scenariusz: miasto w czasie alarmu” (symulacja zaczyna się od nowa). Tramwaj dojeżdża pod stadion po ok. 23 s, czyli na początku slajdu 8.
+
 **Mówimy:** „Ślad ma cztery drogi i żadna nie potrzebuje masztów. Telefon do telefonu, sam Bluetooth, skrzynka online, gdy ktoś na chwilę złapie internet, i kody QR. Gdy jedna zawiedzie, ślad idzie następną.”
 
 ### 8. Skala
 
-**Na slajdzie:** zrzut symulatora (ewakuacja dworca, 150 osób, ślad u rodziny po 15 min), duże liczby 15 min, 150, 0 i link https://moai-pl.github.io/bhlmoaisoftware2026/
+**Na slajdzie:** zrzut symulatora „Miasto w czasie alarmu” (baner „Tramwaj połączył stadion: +360 osób w siatce” i „Ślad dotarł do rodziny po 4 min”), duże liczby 600, +360, 4 min i link https://moai-pl.github.io/bhlmoaisoftware2026/. W wersji HTML w miejscu zrzutu gra film 3D.
 
-**Pokazujemy:** kartę z symulatorem uruchomionym na slajdzie 6. Gdy coś nie zadziała, zostaje zrzut na slajdzie.
+**Pokazujemy:** kartę z symulatorem (Łukasz uruchomił scenariusz od nowa na początku slajdu 7, więc tramwaj właśnie dojeżdża pod stadion). Gdy coś nie zadziała, zostaje zrzut albo film 3D.
 
-**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje, że przy 150 osobach w czasie ewakuacji dworca ślad dociera do rodziny w kwadrans, bez jednego masztu.”
+**Co jest w symulatorze:** 600 osób w skupiskach po obu stronach Wisły: przystanek przy Muzeum Narodowym, szkoła, schron, osiedle, ulice i Stadion Narodowy z meczem. Szukana osoba czeka na przystanku, rodzina siedzi na trybunie od strony mostu. Każde skupisko to osobna siatka, dopóki tramwaj nie przejedzie Mostem Poniatowskiego pod stadion. Wtedy stadion dołącza do siatki, a ślad dociera do rodziny w kilka sekund, w 8–9 skokach (protokół pozwala na najwyżej 10).
+
+**Mówimy:** „Trzy telefony pokazują, że to działa. Symulator pokazuje skalę: 600 osób w skupiskach w Warszawie. Szukana osoba czeka na przystanku przy Muzeum Narodowym, rodzina jest na meczu na Stadionie Narodowym. Stadion to osobna siatka, dopóki jeden tramwaj nie przejedzie przez Most Poniatowskiego. Wtedy 360 osób dołącza do siatki, a ślad jest u rodziny po kilku sekundach. Bez jednego masztu.”
 
 ### 9. Czym się różnimy
 
@@ -120,9 +144,10 @@ Przebieg co do sekundy jest niżej w sekcji „Pokaz na żywo”.
 - Służby (policja, PCK) dostają token ratownika, nie konkurujemy z nimi.
 - Następne kroki: praca w tle, wersja na Androida, szyfrowanie pozycji.
 - Kod, README i symulator: github.com/MoAI-PL/bhlmoaisoftware2026
+- Na dole to samo hasło co na początku: „Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny”.
 - Moai Software: Kamila Bąk, Zuzanna Marciniak, Łukasz Konieczny
 
-**Mówimy:** „Apka, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni działają na co dzień: na juwenaliach czy koncercie, gdzie sieć i tak pada, znajomi i dzieci odnajdują się tą samą siatką. Kiedy przyjdzie alarm, apka już jest na telefonach. Dziękujemy.”
+**Mówimy:** „Apka, której nikt nie ma w telefonie, w kryzysie nie pomoże. Dlatego Odnalezieni działają na co dzień: na juwenaliach czy koncercie, gdzie sieć i tak pada, znajomi i dzieci odnajdują się tą samą siatką. Kiedy przyjdzie alarm, apka już jest na telefonach. Telefony obok siebie podają sobie ślad, aż dotrze do Twojej rodziny. Dziękujemy.”
 
 ## Pokaz na żywo (1:40–3:20)
 
@@ -181,6 +206,24 @@ Do prezentacji wysyłanej mailem (link na slajdzie 5) i jako plan awaryjny w fin
 
 - Plik: na laptopie, na pendrivie i jako link (YouTube niepubliczny albo dysk z dostępem przez link) na slajdzie 5.
 
+### Film 3D (O42)
+
+Osobny, krótki film (52 s, 1920×1080, bez dźwięku) zrobiony w three.js, poza repozytorium: `film-3d/odnalezieni-3d.mp4` w folderze z prezentacją. Szare manekiny, szare bloki, ciemna Wisła i jeden pomarańczowy kolor dla siatki.
+
+| Nr | Czas | Ujęcie | Napis |
+|---|---|---|---|
+| 1 | 0–9 s | Manekin na przystanku po drugiej stronie Wisły wsiada do tramwaju, ludzie obok łapią jego sygnał | „Jeden człowiek wsiada do tramwaju” |
+| 2 | 9–20 s | Tramwaj jedzie Mostem Poniatowskiego, nad nim pulsuje sygnał telefonu | „Bez internetu. Telefon w kieszeni nadaje sygnał” |
+| 3 | 20–30 s | Tramwaj dojeżdża pod stadion w trakcie meczu, zapalają się pierwsze linie do kibiców | „Pod stadionem trwa mecz. Telefony łapią ślad” |
+| 4 | 30–43 s | Kamera się oddala, siatka rozchodzi się falą po stadionie, licznik „+N osób w siatce” | „Cały stadion połączony z miastem” |
+| 5 | 43–52 s | Widok z góry: Wisła, most, cały stadion w siatce | „Odnalezieni. Siatka, która odnajduje bliskich bez internetu” i adres repozytorium |
+
+**Montaż (robi człowiek):**
+- 💻 PowerPoint: na slajdzie 8 Wstaw → Wideo → To urządzenie → `odnalezieni-3d.mp4`, ustaw w miejscu zrzutu symulatora, karta Odtwarzanie → Uruchom: Automatycznie. Zapisz kopię i sprawdź F5, czy film rusza sam.
+- 💻 Filmik z testu: ujęcia 3–4 (20–43 s) pasują na koniec filmiku z telefonów jako „a tak to wygląda w skali miasta”. Wystarczy przyciąć w Clipchamp albo Zdjęciach Windows i dokleić po ujęciu 7.
+- 💻 Mail: film jako osobny załącznik albo link (dysk z dostępem przez link), zgodnie z FAQ.
+- Ponowne wygenerowanie: w folderze `film-3d` polecenie `node render.js` (około kilku minut); `node render.js 3 13 25 40` zapisuje tylko klatki kontrolne do `kontrola/`.
+
 ## Testy przed prezentacją
 
 Na wszystkich telefonach Tryb demo (30 s) i apka otwarta na ekranie. Komunikat o statusie bliskiego to baner w apce, nie powiadomienie systemowe.
@@ -197,7 +240,7 @@ Na wszystkich telefonach Tryb demo (30 s) i apka otwarta na ekranie. Komunikat o
 - **Co, gdy jeden kanał nie działa?** Drabina łączności: telefon–telefon, sam Bluetooth, skrzynka online, kody QR. Każdy szczebel działa bez masztów.
 - **Ograniczenia?** W prototypie apka działa na pierwszym planie, bo iOS ogranicza Bluetooth w tle. Do wdrożenia potrzebna jest praca w tle i wersja na Androida (Nearby Connections).
 - **Czym różnicie się od Bridgefy i Briar?** Tamte to komunikatory. My odnajdujemy ludzi i chronimy ich tożsamość, a przechodzień nie musi nic robić.
-- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 5. Symulator pokazuje to samo przy 150 osobach.
+- **Skąd pewność, że to działa?** Testowaliśmy na trzech iPhone’ach w trybie samolotowym: rodzina zobaczyła ślad „Widziano przed chwilą (1 skok)” na mapie, a status „Prosi o pomoc” doszedł przez przechodnia. Filmik z testu jest na slajdzie 5. Symulator pokazuje to samo w skali miasta: 600 osób, a ślad z drugiego brzegu Wisły dociera do rodziny na stadionie.
 - **Telefon na rzutniku ma internet?** Tylko po to, żeby pokazać ekran na rzutniku. Telefon Kamili jest w trybie samolotowym, a wiadomość idzie przez Bluetooth.
 - **A GPS w budynku?** Bywa niedokładny o setki metrów, więc apka mówi to wprost. „Szukaj w pobliżu” prowadzi wtedy po sile sygnału Bluetooth, które działa wszędzie.
 - **Kto to zainstaluje przed kryzysem?** Ludzie instalują to, czego używają. Na koncertach, juwenaliach, festiwalach, maratonach i w górach sieć pada z przeciążenia albo jej nie ma, a ludzie gubią znajomych i dzieci. Organizator wydarzenia może polecić apkę na bilecie. Tak apka trafia na telefony, zanim przyjdzie blackout.
