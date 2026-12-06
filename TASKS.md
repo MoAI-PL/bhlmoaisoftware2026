@@ -58,7 +58,7 @@ Po O01 równolegle idą O02, O03 i O04. Potem równolegle iOS (O05–O10) i symu
 | O30 | P0 | Niezawodność: po powrocie do apki (blokada ekranu, inna apka) Bluetooth, Multipeer i GPS same startują od nowa; stara pozycja GPS dostaje większy okrąg niepewności zamiast udawać świeżą | O13 | `ios/Odnalezieni/Core/MeshCoordinator.swift`, `ios/Odnalezieni/Mesh/LocationManager.swift` | do wzięcia | Kamila | | |
 | O31 | P0 | Niezawodność wymiany: paczki tylko z 200 najnowszymi brakującymi wpisami (dziś przy ponad 200 wpisach telefon wysyła wszystko i GATT nie mieści się w 15 s), w trybie demo GATT ponawia połączenie po 10 s zamiast 30 s; ta sama zmiana w `shared/` z testem | O21 | `ios/Odnalezieni/Core/SightingStore.swift`, `ios/Odnalezieni/Mesh/GattSyncManager.swift`, `shared/src/sync.ts`, `shared/test/sync.test.ts` | do sprawdzenia | Zuzanna | 00:38 | 00:41 |
 | O32 | P1 | Odporność na odmowy: bez zgody na Bluetooth, lokalizację albo aparat apka się nie wysypuje i mówi po polsku, co włączyć (Status, Bliscy, skaner QR); test na telefonie z odmowami | O24 | `ios/Odnalezieni/Views/StatusView.swift`, `FollowedView.swift`, `QRCodeViews.swift` | zablokowane | Łukasz | | |
-| O33 | P1 | Test wymiany bez telefonów: model zasad z O21 i O31 (digest tylko przy brakach, zbieranie zmian przez 1 s, limit 200) na 3–5 telefonach w Node | O21, O31 | `shared/test/mesh.test.ts` | w trakcie | Zuzanna | 00:58 | |
+| O33 | P1 | Test wymiany bez telefonów: model zasad z O21 i O31 (digest tylko przy brakach, zbieranie zmian przez 1 s, limit 200) na 3–5 telefonach w Node | O21, O31 | `shared/test/mesh.test.ts` | gotowe | Zuzanna | 00:58 | 01:01 |
 
 ## Kiedy zadanie jest gotowe
 
