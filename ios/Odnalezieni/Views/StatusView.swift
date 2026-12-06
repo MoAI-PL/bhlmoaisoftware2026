@@ -1,5 +1,7 @@
 import CoreBluetooth
+import CoreLocation
 import SwiftUI
+import UIKit
 
 struct StatusView: View {
     @EnvironmentObject private var coordinator: MeshCoordinator
@@ -15,6 +17,7 @@ struct StatusView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    permissionBanners
                     heroCard
                     countersRow
                     myCodeButton
@@ -25,6 +28,45 @@ struct StatusView: View {
             }
             .navigationTitle("Odnalezieni")
             .sheet(isPresented: $showMyQR) { MyQRSheet() }
+        }
+    }
+
+    // Co trzeba włączyć, żeby siatka działała. Bez zgód apka działa dalej, tylko mniej potrafi.
+    @ViewBuilder
+    private var permissionBanners: some View {
+        switch beacon.bluetoothState {
+        case .unauthorized:
+            PermissionBanner(
+                systemImage: "antenna.radiowaves.left.and.right.slash",
+                title: "Brak zgody na Bluetooth",
+                text: "Bez Bluetootha telefon nie nadaje sygnału i nie zapisuje śladów innych. Włącz go w Ustawienia → Odnalezieni → Bluetooth.",
+                showsSettingsButton: true
+            )
+        case .poweredOff:
+            PermissionBanner(
+                systemImage: "antenna.radiowaves.left.and.right.slash",
+                title: "Bluetooth jest wyłączony",
+                text: "Włącz Bluetooth w Centrum sterowania (przesuń palcem z prawego górnego rogu ekranu).",
+                showsSettingsButton: false
+            )
+        case .unsupported:
+            PermissionBanner(
+                systemImage: "exclamationmark.triangle",
+                title: "Ten telefon nie obsługuje Bluetooth LE",
+                text: "Siatka nie zadziała na tym urządzeniu.",
+                showsSettingsButton: false
+            )
+        default:
+            EmptyView()
+        }
+
+        if Permissions.locationDenied(coordinator.location.authorization) {
+            PermissionBanner(
+                systemImage: "location.slash.fill",
+                title: "Brak zgody na lokalizację",
+                text: "Ślady zapiszą się bez pozycji, więc bliscy nie zobaczą, gdzie Cię minięto. Włącz w Ustawienia → Odnalezieni → Lokalizacja → Podczas używania aplikacji.",
+                showsSettingsButton: true
+            )
         }
     }
 
@@ -48,7 +90,7 @@ struct StatusView: View {
 
             statusLine("Nadaję", beacon.isAdvertising, detail: beaconText)
             statusLine("Skanuję", beacon.isScanning, detail: nil)
-            statusLine("GPS", coordinator.location.hasFix, detail: coordinator.location.hasFix ? nil : "brak pozycji")
+            statusLine("GPS", coordinator.location.hasFix, detail: gpsDetail)
         }
         .padding(18)
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 22))
@@ -62,9 +104,17 @@ struct StatusView: View {
             return "Włącz Bluetooth w Centrum sterowania."
         case .unauthorized:
             return "Zezwól na Bluetooth w Ustawienia → Odnalezieni."
+        case .unsupported:
+            return "Ten telefon nie obsługuje Bluetooth LE."
         default:
             return "Czekam na Bluetooth…"
         }
+    }
+
+    private var gpsDetail: String? {
+        if coordinator.location.hasFix { return nil }
+        if Permissions.locationDenied(coordinator.location.authorization) { return "brak zgody" }
+        return "szukam pozycji"
     }
 
     // Skrócony hash, ten sam, który widzą inni w Diagnostyce
@@ -184,5 +234,53 @@ struct StatusView: View {
             return "Ostatnia wymiana ze skrzynką: \(last.formatted(date: .omitted, time: .shortened)). Siatka działa też bez internetu."
         }
         return "Gdy złapiesz internet, ślady same trafią do skrzynki online. Siatka działa też bez internetu."
+    }
+}
+
+// MARK: - Zgody
+
+enum Permissions {
+    static func locationDenied(_ status: CLAuthorizationStatus) -> Bool {
+        status == .denied || status == .restricted
+    }
+
+    static func openSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(url)
+    }
+}
+
+// Wspólny komunikat „czego brakuje i co zrobić”, używany też w Bliskich i skanerze QR
+struct PermissionBanner: View {
+    let systemImage: String
+    let title: String
+    let text: String
+    let showsSettingsButton: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(title, systemImage: systemImage)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.orange)
+            Text(text)
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+            if showsSettingsButton {
+                Button {
+                    Permissions.openSettings()
+                } label: {
+                    Label("Otwórz Ustawienia", systemImage: "gearshape.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(.orange)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.orange.opacity(0.6), lineWidth: 1))
+        .accessibilityElement(children: .combine)
     }
 }

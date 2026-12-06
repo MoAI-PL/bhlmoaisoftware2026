@@ -150,24 +150,46 @@ struct ScanSheet: View {
     // zwraca komunikat błędu albo nil, gdy kod przyjęty
     let onPayload: (QrPayload) -> String?
 
+    private enum Camera {
+        case checking, ready, denied, restricted, failed
+    }
+
     @State private var error: String?
-    @State private var cameraDenied = false
+    @State private var camera = Camera.checking
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                if cameraDenied {
-                    Spacer()
-                    Label("Brak dostępu do aparatu. Włącz go w Ustawienia → Odnalezieni → Aparat.", systemImage: "camera.fill")
-                        .font(.title3)
-                        .multilineTextAlignment(.center)
-                        .padding()
-                    Spacer()
-                } else {
-                    QRScannerView { text in handle(text) }
+                switch camera {
+                case .checking:
+                    ProgressView()
+                        .frame(maxWidth: .infinity, minHeight: 200)
+                case .ready:
+                    QRScannerView(onCode: { text in handle(text) }, onFailure: { camera = .failed })
                         .clipShape(RoundedRectangle(cornerRadius: 20))
                         .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.orange, lineWidth: 3))
                         .aspectRatio(1, contentMode: .fit)
+                case .denied:
+                    PermissionBanner(
+                        systemImage: "camera.fill",
+                        title: "Brak zgody na aparat",
+                        text: "Aparat jest potrzebny tylko do skanowania kodów QR. Włącz go w Ustawienia → Odnalezieni → Aparat.",
+                        showsSettingsButton: true
+                    )
+                case .restricted:
+                    PermissionBanner(
+                        systemImage: "camera.fill",
+                        title: "Aparat jest zablokowany",
+                        text: "Na tym telefonie aparat blokują ograniczenia (Czas przed ekranem albo profil firmowy). Zeskanuj kod innym telefonem.",
+                        showsSettingsButton: false
+                    )
+                case .failed:
+                    PermissionBanner(
+                        systemImage: "camera.metering.unknown",
+                        title: "Nie udało się uruchomić aparatu",
+                        text: "Zamknij inne aplikacje, które używają aparatu, i spróbuj ponownie.",
+                        showsSettingsButton: false
+                    )
                 }
 
                 Text(error ?? hint)
@@ -205,11 +227,13 @@ struct ScanSheet: View {
     private func checkCamera() async {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
-            cameraDenied = false
+            camera = .ready
         case .notDetermined:
-            cameraDenied = !(await AVCaptureDevice.requestAccess(for: .video))
+            camera = await AVCaptureDevice.requestAccess(for: .video) ? .ready : .denied
+        case .restricted:
+            camera = .restricted
         default:
-            cameraDenied = true
+            camera = .denied
         }
     }
 }
@@ -217,19 +241,23 @@ struct ScanSheet: View {
 // Podgląd z aparatu, który zgłasza odczytane kody QR
 struct QRScannerView: UIViewControllerRepresentable {
     let onCode: (String) -> Void
+    var onFailure: () -> Void = {}
 
     func makeUIViewController(context: Context) -> ScannerController {
         let controller = ScannerController()
         controller.onCode = onCode
+        controller.onFailure = onFailure
         return controller
     }
 
     func updateUIViewController(_ controller: ScannerController, context: Context) {
         controller.onCode = onCode
+        controller.onFailure = onFailure
     }
 
     final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
         var onCode: ((String) -> Void)?
+        var onFailure: (() -> Void)?
 
         private let session = AVCaptureSession()
         private var preview: AVCaptureVideoPreviewLayer?
@@ -242,11 +270,11 @@ struct QRScannerView: UIViewControllerRepresentable {
 
             guard let device = AVCaptureDevice.default(for: .video),
                   let input = try? AVCaptureDeviceInput(device: device),
-                  session.canAddInput(input) else { return }
+                  session.canAddInput(input) else { return fail() }
             session.addInput(input)
 
             let output = AVCaptureMetadataOutput()
-            guard session.canAddOutput(output) else { return }
+            guard session.canAddOutput(output) else { return fail() }
             session.addOutput(output)
             output.setMetadataObjectsDelegate(self, queue: .main)
             output.metadataObjectTypes = [.qr]
@@ -257,6 +285,11 @@ struct QRScannerView: UIViewControllerRepresentable {
             preview = layer
         }
 
+        // zgłaszamy po załadowaniu widoku, żeby SwiftUI nie zmieniał stanu w trakcie budowania
+        private func fail() {
+            DispatchQueue.main.async { [weak self] in self?.onFailure?() }
+        }
+
         override func viewDidLayoutSubviews() {
             super.viewDidLayoutSubviews()
             preview?.frame = view.bounds
@@ -265,6 +298,7 @@ struct QRScannerView: UIViewControllerRepresentable {
         override func viewWillAppear(_ animated: Bool) {
             super.viewWillAppear(animated)
             let session = self.session
+            guard !session.inputs.isEmpty else { return }
             DispatchQueue.global(qos: .userInitiated).async { session.startRunning() }
         }
 

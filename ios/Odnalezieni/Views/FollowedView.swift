@@ -1,3 +1,4 @@
+import CoreBluetooth
 import CryptoKit
 import SwiftUI
 
@@ -19,6 +20,12 @@ struct FollowedView: View {
     var body: some View {
         NavigationStack {
             List {
+                if let banner = permissionBanner {
+                    Section { banner }
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+
                 Section {
                     addButton("Dodaj bliskiego (QR)", systemImage: "qrcode.viewfinder", tint: .orange) { scan = .person }
                     addButton("Importuj token ratownika", systemImage: "cross.case.fill", tint: .blue) { scan = .rescue }
@@ -36,6 +43,7 @@ struct FollowedView: View {
                                 sighting: coordinator.latestSighting(for: person),
                                 now: now,
                                 me: coordinator.location.currentFix,
+                                locationDenied: Permissions.locationDenied(coordinator.location.authorization),
                                 onShare: { shareFor = person },
                                 onRemove: { removeCandidate = person }
                             )
@@ -69,6 +77,37 @@ struct FollowedView: View {
                 Button("Anuluj", role: .cancel) { removeCandidate = nil }
             }
         }
+    }
+
+    // Bez Bluetootha nie odbierzemy śladów bliskich, bez lokalizacji nie pokażemy kierunku
+    private var permissionBanner: PermissionBanner? {
+        switch coordinator.beacon.bluetoothState {
+        case .unauthorized:
+            return PermissionBanner(
+                systemImage: "antenna.radiowaves.left.and.right.slash",
+                title: "Brak zgody na Bluetooth",
+                text: "Bez Bluetootha telefon nie odbierze śladów bliskich z siatki. Włącz go w Ustawienia → Odnalezieni → Bluetooth.",
+                showsSettingsButton: true
+            )
+        case .poweredOff:
+            return PermissionBanner(
+                systemImage: "antenna.radiowaves.left.and.right.slash",
+                title: "Bluetooth jest wyłączony",
+                text: "Włącz Bluetooth w Centrum sterowania, żeby odbierać ślady bliskich.",
+                showsSettingsButton: false
+            )
+        default:
+            break
+        }
+        if Permissions.locationDenied(coordinator.location.authorization) && !coordinator.followed.isEmpty {
+            return PermissionBanner(
+                systemImage: "location.slash.fill",
+                title: "Brak zgody na lokalizację",
+                text: "Bez Twojej pozycji nie pokażemy, w którą stronę iść do bliskich. Status i czas ostatniego śladu działają dalej.",
+                showsSettingsButton: true
+            )
+        }
+        return nil
     }
 
     private func addButton(_ title: String, systemImage: String, tint: Color, action: @escaping () -> Void) -> some View {
@@ -121,6 +160,7 @@ private struct PersonRow: View {
     let sighting: Sighting?
     let now: Int
     let me: LocationFix
+    let locationDenied: Bool
     let onShare: () -> Void
     let onRemove: () -> Void
 
@@ -163,7 +203,7 @@ private struct PersonRow: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if let s = sighting, s.hasLocation {
-                RelativePositionView(me: me, sighting: s)
+                RelativePositionView(me: me, sighting: s, locationDenied: locationDenied)
             }
 
             HStack {
@@ -187,9 +227,14 @@ private struct PersonRow: View {
 private struct RelativePositionView: View {
     let me: LocationFix
     let sighting: Sighting
+    let locationDenied: Bool
 
     var body: some View {
-        if me.accuracyM < 0 {
+        if locationDenied {
+            Label("Włącz lokalizację, żeby zobaczyć kierunek do tej osoby", systemImage: "location.slash")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        } else if me.accuracyM < 0 {
             Label("Czekam na Twoją pozycję GPS, żeby pokazać kierunek", systemImage: "location.slash")
                 .font(.callout)
                 .foregroundStyle(.secondary)
