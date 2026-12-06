@@ -1,0 +1,13 @@
+# Prezentacja i filmy
+
+Aktualna wersja na finał. Edytujemy `Odnalezieni.pptx`, a PDF eksportujemy z niego na nowo.
+
+| Plik | Co to jest |
+|---|---|
+| `Odnalezieni.pptx` | 12 slajdów, zrzuty z testów na slajdzie 5, slajdy 10 i 12 ukryte jako zapasowe na pytania |
+| `Odnalezieni.pdf` | ta sama prezentacja, wszystkie 12 slajdów |
+| `odnalezieni-3d.mp4` | film 3D, 20 s: tramwaj i stadion, 1346 osób w siatce |
+| `odnalezieni-test-na-telefonach.mp4` | test na trzech iPhone’ach, 1:54 |
+| `odnalezieni-demo-szybkie.mp4` | ten sam test dwa razy szybciej, 57 s, na finał |
+
+Na finale filmy puszczamy z odtwarzacza (Alt+Tab), a nie z wnętrza PPTX.
